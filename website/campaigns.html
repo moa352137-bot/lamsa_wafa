@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f82">
+  <meta name="description" content="حملات متطوعي لمسة وفاء فلسطين: إغاثة، كسوة، صحة، تعليم، ورعاية أطفال في قطاع غزة.">
+  <title>حملاتنا | متطوعي لمسة وفاء فلسطين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --b: #0288d1;
+      --bl: #4fc3f7;
+      --bd: #0b4f82;
+      --hd: #063559;
+      --hh: #031320;
+      --bg: #f3f9fd;
+      --sf: #ffffff;
+      --t0: #eaf6fd;
+      --t1: #e1f5fe;
+      --bo: #c7e1f2;
+      --gray: #0f2436;
+      --gold-l: #ffc766;
+      --gold-d: #ffa21f;
+      --br: 2, 136, 209;
+      --dr: 11, 79, 130;
+      --gr: 255, 181, 71;
+      --hr: 159, 208, 238;
+      --hdr: linear-gradient(180deg, rgba(243, 249, 253, .92), rgba(255, 255, 255, .74));
+      --glass: rgba(255, 255, 255, .88);
+      --sh: 0 10px 30px rgba(var(--dr), .12);
+      --bdg-bg: linear-gradient(135deg, #0288d1, #38b6f0);
+      --bdg-fg: #ffffff;
+      --ft-light-bg: linear-gradient(180deg, #0f76b8, #0a5a8f);
+      --ease: cubic-bezier(.2, .7, .2, 1);
+      --spring: cubic-bezier(.22, 1.28, .36, 1);
+      color-scheme: light;
+    }
+
+    html[data-mode="dark"] {
+      --b: #29b6f6;
+      --bl: #81d4fa;
+      --bd: #062944;
+      --hd: #b7e9ff;
+      --hh: #ffffff;
+      --bg: #07131d;
+      --sf: #0d1f2e;
+      --t0: #0a1926;
+      --t1: #102a3f;
+      --bo: #1d3d57;
+      --gray: #e3f4ff;
+      --br: 41, 182, 246;
+      --dr: 0, 0, 0;
+      --hr: 41, 182, 246;
+      --hdr: linear-gradient(180deg, rgba(7, 19, 29, .92), rgba(13, 31, 46, .76));
+      --glass: rgba(13, 31, 46, .88);
+      --sh: 0 14px 34px rgba(0, 0, 0, .45);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', 'Inter', Tahoma, sans-serif; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      background: var(--bg);
+      color: var(--hh);
+      line-height: 1.8;
+      overflow-x: clip;
+      padding-right: 88px;
+      transition: background .3s var(--ease), color .3s var(--ease), padding .35s var(--ease);
+    }
+    body.side-open { padding-right: 244px; }
+    a { text-decoration: none; color: inherit; }
+
+    header.site-header {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--hdr); padding: 10px 4%;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 8px 26px rgba(var(--dr), .05);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      min-height: 76px;
+      border-bottom: 1px solid rgba(var(--br), .08);
+    }
+    .hdr-brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .hdr-section-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(var(--br), .1); border: 1px solid rgba(var(--br), .22);
+      color: var(--hd); font-size: .82rem; font-weight: 800; white-space: nowrap;
+    }
+    .hdr-nav { display: flex; align-items: center; gap: 6px; margin-inline: 8px; }
+    .hdr-nav a {
+      padding: 6px 12px; border-radius: 999px; font-size: .88rem; font-weight: 800;
+      color: var(--hd); white-space: nowrap; transition: background .2s var(--ease), color .2s var(--ease);
+    }
+    .hdr-nav a:hover, .hdr-nav a.is-current { background: rgba(var(--br), .14); color: var(--b); }
+    @media (max-width: 1080px) { .hdr-nav { display: none; } }
+
+    .logo { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--hd); font-weight: 900; font-size: .98rem; line-height: 1.22; }
+    .logo span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .logo img { width: 54px; height: 54px; flex: none; border-radius: 50%; object-fit: contain; background: #fff; border: 2px solid var(--b); }
+
+    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .hb { width: 42px; height: 42px; flex: none; border-radius: 50%; border: 2px solid var(--b); background: var(--sf); color: var(--hd); display: grid; place-items: center; cursor: pointer; transition: transform .36s var(--spring), background .25s var(--ease), color .25s var(--ease); }
+    .hb:hover { transform: translateY(-3px) scale(1.06); background: var(--b); color: #fff; }
+    .hb svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .langbtn { border: 2px solid var(--b); background: var(--sf); color: var(--hd); font-weight: 700; font-size: .88rem; padding: 7px 14px; border-radius: 30px; cursor: pointer; white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; padding: 10px 20px; border-radius: 30px; font-weight: 800; border: 0; cursor: pointer; background: linear-gradient(135deg, var(--gold-l), var(--gold-d)); color: #0b2a44; box-shadow: 0 8px 20px rgba(var(--gr), .38); }
+    .btn.bl2 { background: var(--sf); color: var(--hd); border: 2px solid var(--b); box-shadow: 0 6px 16px rgba(var(--dr), .08); }
+    .btn.sm { padding: 8px 16px; font-size: .9rem; }
+
+    .am { position: fixed; top: 96px; bottom: 20px; right: 14px; width: 72px; z-index: 850; padding: 10px 8px; border-radius: 36px; background: var(--glass); backdrop-filter: blur(14px); border: 1px solid rgba(var(--br), .18); box-shadow: 0 20px 46px rgba(var(--dr), .16); display: flex; flex-direction: column; transition: width .35s var(--ease); direction: rtl; }
+    .am[data-mode="side"] { width: 220px; }
+    .am-list { display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-y: auto; scrollbar-width: none; }
+    .am-i { height: 50px; padding: 0 14px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--hd); font-weight: 700; white-space: nowrap; }
+    .am[data-mode="side"] .am-i { justify-content: flex-start; }
+    .am-i svg { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .am-i .lb { display: none; font-size: .92rem; }
+    .am[data-mode="side"] .am-i .lb { display: inline; }
+    .am-i.on { background: linear-gradient(135deg, var(--b), var(--bl)); color: #fff; box-shadow: 0 10px 22px rgba(var(--br), .32); }
+    .am-i.dnt { margin-top: auto; background: linear-gradient(135deg, var(--gold-l), var(--gold-d)); color: #0b2a44; }
+    .am-pin { margin-top: 10px; height: 44px; border: 0; border-radius: 20px; background: rgba(var(--br), .1); color: var(--hd); display: grid; place-items: center; cursor: pointer; }
+    .am-pin svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .am[data-mode="side"] .am-pin svg { transform: rotate(180deg); }
+
+    .page-hero {
+      background: radial-gradient(circle at 15% 20%, var(--t1), transparent 48%), linear-gradient(180deg, var(--sf), var(--t0));
+      padding: 52px 5% 44px;
+      border-bottom: 1px solid rgba(var(--br), .14);
+    }
+    .page-hero-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .page-hero h1 { font-family: 'Reem Kufi', 'Cairo', sans-serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--hh); line-height: 1.25; }
+    .page-hero p { color: var(--gray); font-weight: 600; max-width: 640px; margin-top: 8px; }
+
+    .campaigns-wrap { max-width: 1180px; margin: 0 auto; padding: 42px 5% 76px; }
+    .filters-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 28px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      border: 1px solid var(--bo); background: var(--sf); color: var(--hd);
+      font-weight: 800; font-size: .9rem; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+    }
+    .filter-btn.is-active { background: linear-gradient(135deg, var(--b), var(--bl)); color: #fff; border-color: transparent; }
+
+    .search-input {
+      min-width: 240px; padding: 10px 16px; border-radius: 999px;
+      border: 1px solid var(--bo); background: var(--sf); color: var(--hh); font-weight: 700; outline: none;
+    }
+    .search-input:focus { border-color: var(--b); box-shadow: 0 0 0 3px rgba(var(--br), .16); }
+
+    .featured-campaign {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 0;
+      background: var(--sf); border: 1px solid var(--bo); border-radius: 28px;
+      overflow: hidden; box-shadow: var(--sh); margin-bottom: 28px;
+    }
+    .featured-media { position: relative; min-height: 320px; background: var(--t0); }
+    .featured-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .featured-body { padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+
+    .campaigns-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .campaign-card {
+      background: var(--sf); border: 1px solid var(--bo); border-radius: 26px;
+      overflow: hidden; box-shadow: var(--sh); display: flex; flex-direction: column;
+    }
+    .campaign-media { position: relative; height: 210px; background: var(--t0); }
+    .campaign-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge-pct {
+      position: absolute; top: 12px; inset-inline-start: 12px;
+      background: linear-gradient(135deg, var(--gold-l), var(--gold-d)); color: #0b2a44;
+      font-weight: 900; font-size: .82rem; padding: 4px 10px; border-radius: 999px;
+    }
+    .badge-cat {
+      position: absolute; top: 12px; inset-inline-end: 12px;
+      background: rgba(6, 53, 89, .88); color: #fff;
+      font-weight: 800; font-size: .8rem; padding: 4px 12px; border-radius: 999px;
+    }
+    .campaign-content { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .campaign-card h2 { font-size: 1.15rem; color: var(--hh); font-weight: 900; line-height: 1.45; }
+    .campaign-card p { color: var(--gray); font-size: .92rem; font-weight: 600; flex: 1; }
+    .progress-box { display: flex; flex-direction: column; gap: 6px; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 800; color: var(--hd); }
+    .progress-track { height: 10px; border-radius: 999px; background: rgba(var(--br), .14); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--b), var(--gold-d)); }
+    .campaign-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 2000; background: rgba(3, 19, 32, .62);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(460px, 100%); max-height: 90vh; overflow-y: auto;
+      background: var(--sf); border: 1px solid var(--bo);
+      border-radius: 26px; padding: 26px; box-shadow: var(--sh); display: flex; flex-direction: column; gap: 16px;
+    }
+    .modal-card.wide { width: min(760px, 100%); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--bo); background: transparent; color: var(--hd); font-weight: 900; cursor: pointer; }
+    .quick-amounts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .amt-btn { padding: 9px; border-radius: 14px; border: 1px solid var(--bo); background: var(--bg); color: var(--hd); font-weight: 800; cursor: pointer; }
+    .amt-btn.selected { background: var(--b); color: #fff; border-color: var(--b); }
+    .field-input { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--bo); background: var(--bg); color: var(--hh); font-weight: 700; }
+
+    .detail-hero-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 18px; border: 1px solid var(--bo); }
+    .detail-thumbs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .detail-thumb { width: 84px; height: 64px; object-fit: cover; border-radius: 12px; border: 2px solid transparent; cursor: pointer; opacity: .75; }
+    .detail-thumb.active { border-color: var(--b); opacity: 1; }
+    .detail-story { color: var(--gray); font-weight: 600; white-space: pre-line; }
+    .detail-impact-title { font-size: 1.05rem; font-weight: 900; color: var(--hd); }
+    .detail-impact-list { padding-inline-start: 20px; display: grid; gap: 6px; color: var(--hh); font-weight: 700; }
+
+    footer { background: var(--ft-light-bg); color: #e2f2fc; padding: 48px 5% 22px; }
+    .fg { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; margin-bottom: 22px; }
+    .fg a { display: block; margin-top: 6px; }
+    .fb { text-align: center; border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 16px; font-size: .86rem; }
+
+    @media (max-width: 960px) {
+      .featured-campaign { grid-template-columns: 1fr; }
+      .campaigns-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      body, body.side-open { padding-right: 0; }
+      .hdr-section-pill { display: none; }
+      .campaigns-grid { grid-template-columns: 1fr; }
+      .am { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto !important; height: 60px; border-radius: 28px; flex-direction: row; padding: 5px; }
+      .am-list { flex-direction: row; justify-content: space-around; align-items: center; }
+      .am-i .lb, .am-pin { display: none !important; }
+      footer { padding-bottom: 88px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="hdr-brand-group">
+      <a href="index.html#home" class="logo">
+        <img src="صور/logo.png" alt="شعار متطوعي لمسة وفاء فلسطين" data-i18n-alt="logo_alt">
+        <span data-i18n-html="brand">متطوعي لمسة وفاء<br>فلسطين</span>
+      </a>
+      <span class="hdr-section-pill" data-i18n="nav_campaigns">حملاتنا</span>
+    </div>
+    <nav class="hdr-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html#home" data-i18n="nav_home">الرئيسية</a>
+      <a href="index.html#about" data-i18n="nav_about">من نحن</a>
+      <a href="index.html#areas" data-i18n="nav_areas">مجالاتنا</a>
+      <a href="campaigns.html" class="is-current" aria-current="page" data-i18n="nav_campaigns">حملاتنا</a>
+      <a href="index.html#transparency" data-i18n="nav_transparency">الشفافية</a>
+    </nav>
+    <div class="hdr-actions">
+      <button type="button" class="hb" id="thb" aria-label="تبديل الوضع الداكن والفاتح" aria-pressed="false">
+        <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path></svg>
+      </button>
+      <button type="button" class="hb" id="mdb" aria-label="تبديل نمط القائمة">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      </button>
+      <button type="button" class="langbtn" id="langbtn" aria-label="Switch to English">EN</button>
+      <a href="https://donate.stripe.com/14A00jgbxbU72820do5c400" class="btn" data-i18n="donate_now">❤ تبرع الآن</a>
+    </div>
+  </header>
+
+  <aside class="am" id="am" data-mode="rail" aria-label="القائمة الجانبية">
+    <nav class="am-list">
+      <a class="am-i" href="index.html#home" data-i18n-key="nav_home">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>
+        <span class="lb">الرئيسية</span>
+      </a>
+      <a class="am-i" href="index.html#about" data-i18n-key="nav_about">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/></svg>
+        <span class="lb">من نحن</span>
+      </a>
+      <a class="am-i" href="index.html#team" data-i18n-key="nav_vision">
+        <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="lb">رؤيتنا</span>
+      </a>
+      <a class="am-i" href="index.html#areas" data-i18n-key="nav_areas">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span class="lb">مجالاتنا</span>
+      </a>
+      <a class="am-i on" href="campaigns.html" aria-current="page" data-i18n-key="nav_campaigns">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>
+        <span class="lb">حملاتنا</span>
+      </a>
+      <a class="am-i" href="index.html#transparency" data-i18n-key="nav_transparency">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <span class="lb">الشفافية</span>
+      </a>
+      <a class="am-i" href="index.html#siteFooter" data-i18n-key="nav_contact">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span class="lb">اتصل بنا</span>
+      </a>
+      <a class="am-i dnt" href="https://donate.stripe.com/14A00jgbxbU72820do5c400" data-i18n-key="donate_now">
+        <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8"/></svg>
+        <span class="lb">تبرع الآن</span>
+      </a>
+    </nav>
+    <button type="button" class="am-pin" id="amPin" aria-label="تثبيت أو طي القائمة">
+      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </aside>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div>
+          <h1 data-i18n="page_title">حملاتنا الإغاثية والتنموية</h1>
+          <p data-i18n="page_desc">اختر الحملة التي ترغب بدعمها في قطاع غزة، مع إمكانية تخصيص قيمة التبرع ومتابعة نسبة الإنجاز.</p>
+        </div>
+        <a href="index.html#home" class="btn bl2" data-i18n="back_home">العودة للرئيسية</a>
+      </div>
+    </section>
+
+    <section class="campaigns-wrap" aria-label="قائمة الحملات">
+      <div class="filters-bar">
+        <div class="filter-pills" role="tablist" aria-label="تصنيف الحملات">
+          <button type="button" class="filter-btn is-active" data-cat="all" data-i18n="cat_all">الكل</button>
+          <button type="button" class="filter-btn" data-cat="children" data-i18n="cat_children">الأطفال والأيتام</button>
+          <button type="button" class="filter-btn" data-cat="food" data-i18n="cat_food">الطعام</button>
+          <button type="button" class="filter-btn" data-cat="relief" data-i18n="cat_relief">الإغاثة</button>
+          <button type="button" class="filter-btn" data-cat="health" data-i18n="cat_health">الصحة</button>
+          <button type="button" class="filter-btn" data-cat="education" data-i18n="cat_education">التعليم</button>
+        </div>
+        <input type="search" id="campaignSearch" class="search-input" placeholder="ابحث عن حملة..." data-i18n-placeholder="search_ph">
+      </div>
+
+      <section class="featured-campaign" id="featuredCampaign" aria-label="الحملة المميزة"></section>
+      <div class="campaigns-grid" id="campaignsGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h2 id="detailsTitle"></h2>
+        <button type="button" class="modal-close" id="closeDetails" aria-label="إغلاق">×</button>
+      </div>
+      <img id="detailsHeroImg" class="detail-hero-img" src="" alt="">
+      <div class="detail-thumbs" id="detailsThumbs"></div>
+      <div class="detail-story" id="detailsStory"></div>
+      <h3 class="detail-impact-title" id="detailsImpactTitle">مساهمتك تعني</h3>
+      <ul class="detail-impact-list" id="detailsImpactList"></ul>
+      <div class="campaign-actions">
+        <button type="button" class="btn" id="detailsDonateBtn" data-i18n="donate_btn">تبرع</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modalTitle">تخصيص التبرع</h2>
+        <button type="button" class="modal-close" id="closeModal" aria-label="إغلاق">×</button>
+      </div>
+      <p id="modalCampaignName" style="font-weight:800;color:var(--hd)"></p>
+      <div class="quick-amounts">
+        <button type="button" class="amt-btn" data-amt="25">$25</button>
+        <button type="button" class="amt-btn selected" data-amt="50">$50</button>
+        <button type="button" class="amt-btn" data-amt="100">$100</button>
+        <button type="button" class="amt-btn" data-amt="250">$250</button>
+      </div>
+      <input type="number" id="customAmount" class="field-input" min="1" value="50" aria-label="قيمة التبرع بالدولار">
+      <div class="campaign-actions">
+        <button type="button" class="btn" id="confirmDonate" style="flex:1" data-i18n="confirm_donate">تأكيد وتسجيل المساهمة</button>
+        <a href="https://donate.stripe.com/14A00jgbxbU72820do5c400" class="btn bl2" target="_blank" rel="noopener" data-i18n="stripe_go">بوابة الدفع</a>
+      </div>
+    </div>
+  </div>
+
+  <footer id="siteFooter">
+    <div class="fg">
+      <div><h4 data-i18n="ft_about_h">عن المؤسسة</h4><p data-i18n="ft_about_p">متطوعي لمسة وفاء فلسطين مؤسسة مرخّصة شبابية مجازة من وزارة الشباب والرياضة عام 2013 ترخيص م.ش.ر (9).</p></div>
+      <div>
+        <h4 data-i18n="ft_pol_h">سياساتنا</h4>
+        <a href="index.html#about" data-i18n="nav_about">من نحن</a>
+        <a href="index.html#areas" data-i18n="nav_areas">مجالاتنا</a>
+        <a href="index.html#transparency" data-i18n="ft_tr">الشفافية والمصداقية</a>
+      </div>
+      <div>
+        <h4 data-i18n="ft_con_h">تواصل معنا</h4>
+        <a href="mailto:lamsetwafa.org@gmail.com">✉ lamsetwafa.org@gmail.com</a>
+        <a href="tel:+972599626686" dir="ltr">☎ +972 599 626 686</a>
+      </div>
+    </div>
+    <div class="fb" data-i18n="ft_copy">© 2026 متطوعي لمسة وفاء فلسطين · lamsetwafa.org · جميع الحقوق محفوظة</div>
+  </footer>
+
+  <script>
+    (() => {
+      const STORAGE_KEYS = { theme: "lw_color_mode", rail: "lw_rail_mode", lang: "lw_lang", donations: "lw_campaign_donations" };
+      const H = document.documentElement;
+
+      const CAMPAIGNS = [
+        {
+          id: "child-hope",
+          cat: "children",
+          featured: true,
+          goal: 100000,
+          baseRaised: 0,
+          images: ["صور/طفل يستنى أمل.jfif"],
+          ar: {
+            tag: "الأطفال والأيتام",
+            title: "طفل يستنى أمل",
+            desc: "طفل ينتظر مقعداً يتعلّم فيه، ويداً تطمئنه، وفرصة ليعيش طفولته.",
+            story: "في كل خيمة ومركز إيواء طفلٌ ينتظر. ينتظر مقعداً يتعلّم فيه، ودفتراً يكتب عليه اسمه، ويداً حانية تطمئنه حين يشتدّ عليه الخوف. ومن هؤلاء الأطفال من فقد سنده الأول، أباً كان أو أماً، فصار الأمل الذي ينتظره أكبر من عمره.\n\nحملة «طفل يستنى أمل» تقول لهذا الطفل: لستَ وحدك. نقف إلى جانب الأيتام والأطفال المحتاجين بحلقات التعليم داخل مراكز الإيواء، وبالمستلزمات الدراسية، وبأنشطة ترفيهية تعيد إلى وجوههم الابتسامة، يقدّمها متطوعون من أبناء المجتمع يؤمنون بأن الطفولة حق لا يسقط في الأزمات.",
+            impact: [
+              "مقعد تعليم وأدوات دراسية لطفل ينتظر فرصته.",
+              "ابتسامة ونشاط يعيد إليه شيئاً من طفولته.",
+              "رعاية تشعره بأن في هذا العالم من يسأل عنه.",
+              "حين تمنح طفلاً أملاً، فأنت تساهم في بناء مستقبل كامل."
+            ]
+          },
+          en: {
+            tag: "Children & Orphans",
+            title: "A Child Waiting for Hope",
+            desc: "A child waiting for a seat to learn, a reassuring hand, and a chance at childhood.",
+            story: "In every tent and shelter, a child is waiting for a seat to learn, a notebook, and reassurance.\n\nThe campaign supports orphans and children in need with learning circles, school supplies, and activities led by community volunteers.",
+            impact: [
+              "A learning seat and school supplies for a child.",
+              "Activities that restore part of their childhood.",
+              "Care that shows someone stands with them.",
+              "Giving hope helps build a full future."
+            ]
+          }
+        },
+        {
+          id: "health-clinics",
+          cat: "health",
+          goal: 100000,
+          baseRaised: 0,
+          images: ["صور/حملة الرعاية الصحية.jfif"],
+          ar: {
+            tag: "الصحة",
+            title: "حملة الرعاية الصحية: دعم العيادات",
+            desc: "صحة الإنسان أول ما يُحمى، وآخر ما يمكن تأجيله.",
+            story: "في ظروف يتعب فيها كل شيء، تبقى الحاجة إلى العلاج أشدّ الحاجات إلحاحاً. أدوية أساسية قد تنقص، ومستلزمات طبية قد تنفد، وعيادات مجتمعية تعمل بإمكانات محدودة لتخدم أعداداً تفوق طاقتها، وخلف كل حالة إنسان ينتظر من يمدّ له يده.\n\nتهدف حملة الرعاية الصحية إلى دعم العيادات والمراكز الطبية المجتمعية، وتوفير المستلزمات والأدوية الأساسية للفئات الأكثر احتياجاً: الأطفال وكبار السن والمرضى المزمنين، بمشاركة شباب متطوعين من طلبة الطب والتمريض والتخصصات الصحية.",
+            impact: [
+              "دواء يصل إلى من يحتاجه في وقته.",
+              "عيادة تستمر في استقبال المرضى بدل أن تُغلق أبوابها.",
+              "دعم لجيل شاب يؤمن بأن الطب رسالة إنسانية.",
+              "كل تبرع يخفف ألماً، وربما ينقذ حياة."
+            ]
+          },
+          en: {
+            tag: "Health",
+            title: "Healthcare Campaign: Clinic Support",
+            desc: "Human health comes first and cannot be delayed.",
+            story: "Supporting community clinics with essential medications and supplies for children, elders, and chronic patients.",
+            impact: [
+              "Medicine reaches patients on time.",
+              "Clinics stay open for patients.",
+              "Supporting medical and nursing volunteers.",
+              "Every donation eases pain and may save a life."
+            ]
+          }
+        },
+        {
+          id: "winter-blankets",
+          cat: "relief",
+          goal: 100000,
+          baseRaised: 0,
+          images: ["صور/حملة دفء الشتاء.jfif"],
+          ar: {
+            tag: "الإغاثة",
+            title: "حملة دفء الشتاء: توزيع البطانيات",
+            desc: "بطانية واحدة قد تكون الفرق بين ليلة باردة وليلة آمنة.",
+            story: "حين يحلّ الشتاء على غزة لا يأتي بالمطر وحده، بل ببرد ينفذ من جدران الخيام وأسقف الملاجئ، ويمسّ أول ما يمسّ الأطفال وكبار السن والمرضى. وفي كثير من البيوت المؤقتة لا توجد أغطية تكفي، فتقضي أسر كاملة لياليها متلاصقة بحثاً عن دفء يتقاسمه الجميع.\n\nمن هنا جاءت حملة دفء الشتاء. يخرج متطوعو لمسة وفاء إلى الأسر النازحة والمحتاجة ويسلّمون كل أسرة بطانيات سميكة مغلّفة بعناية، ليصلوا إلى من أنهكهم البرد ولا يجدون من يسأل عنهم.",
+            impact: [
+              "ليلة أدفأ لطفل ينام على أرض باردة.",
+              "راحة لأم تقلق على صغارها كلما اشتدّ الهواء.",
+              "وصول المساعدة إلى مستحقيها عبر متطوعين من أبناء المجتمع.",
+              "بطانية واحدة لا تغيّر العالم، لكنها قد تغيّر ليلة كاملة في حياة أسرة."
+            ]
+          },
+          en: {
+            tag: "Relief",
+            title: "Winter Warmth: Blanket Distribution",
+            desc: "One blanket can be the difference between a cold night and a safe one.",
+            story: "Distributing thick blankets to displaced families and shelters across Gaza.",
+            impact: [
+              "A warmer night for a child.",
+              "Peace of mind for mothers in cold weather.",
+              "Direct delivery by local volunteers.",
+              "Changing a full night for a family."
+            ]
+          }
+        },
+        {
+          id: "community-bakeries",
+          cat: "food",
+          goal: 100000,
+          baseRaised: 0,
+          images: ["صور/مشروع الأفران المجتمعية.jfif"],
+          ar: {
+            tag: "الطعام",
+            title: "مشروع الأفران المجتمعية: الخبز والطعام الخيري",
+            desc: "رغيف دافئ ووجبة ساخنة تصل إلى مائدة من فقد أبسط مقومات الحياة.",
+            story: "الخبز في غزة ليس مجرد طعام. هو أول ما تبحث عنه الأسرة النازحة في صباحها، وآخر ما يجتمع حوله أفرادها في مساءاتها. ومع صعوبة الظروف صار رغيف الخبز الطازج حلماً بعيداً لأسر كثيرة في شمال القطاع.\n\nفي مشروع الأفران المجتمعية تشتعل الأفران بأيدي متطوعين يعجنون ويخبزون ويوزّعون على الأهالي النازحين والمحتاجين خبزاً ومعجنات طازجة.",
+            impact: [
+              "وجبة دافئة لأسرة تنتظرها منذ الفجر.",
+              "دعم تشغيل الأفران والتكية يوماً بعد يوم.",
+              "كرامة في العطاء، فالطعام يصل طازجاً ومحترَماً.",
+              "ساهم في أن يبقى الفرن مشتعلاً، وأن يصل الدفء إلى مائدة جائعة."
+            ]
+          },
+          en: {
+            tag: "Food",
+            title: "Community Bakeries: Bread & Charity Meals",
+            desc: "Warm bread and hot meals reaching families in need.",
+            story: "Volunteers bake and distribute fresh bread and pastries to displaced families.",
+            impact: [
+              "Warm meals for families waiting since dawn.",
+              "Sustaining daily bakery operations.",
+              "Dignified fresh food delivery.",
+              "Keeping ovens running."
+            ]
+          }
+        },
+        {
+          id: "takeya-meals",
+          cat: "food",
+          goal: 100000,
+          baseRaised: 0,
+          images: ["صور/تكية لمسة وفاء فلسطين.jfif"],
+          ar: {
+            tag: "الطعام",
+            title: "تكية لمسة وفاء فلسطين: وجبات للأسر النازحة",
+            desc: "وجبة ساخنة تصل إلى أسرة في مركز إيواء.",
+            story: "في مراكز الإيواء تنتظر الأسر وجبة تُشعرها بأن أحداً يسأل عنها. وحين تقلّ الإمكانات وتغيب المطابخ، تصبح الوجبة الساخنة أكثر من طعام: هي طمأنينة ليوم كامل.\n\nتعمل تكية لمسة وفاء فلسطين على تجهيز وجبات الطعام وتوزيعها على الأسر النازحة في مراكز الإيواء بقطاع غزة، بأيدي متطوعين يحرصون على أن تصل كل وجبة مرتّبة ومحترِمة لمن يستلمها.",
+            impact: [
+              "وجبة ساخنة لأسرة نازحة في مركز إيواء.",
+              "دعم تجهيز الوجبات وتوزيعها بانتظام.",
+              "كرامة في العطاء، فالطعام يصل مرتّباً ومحترَماً.",
+              "وجبة واحدة قد تكون الفرق بين يوم صعب ويوم يُحتمل."
+            ]
+          },
+          en: {
+            tag: "Food",
+            title: "Lamset Wafa Takeya: Meals for Displaced Families",
+            desc: "Hot meals delivered to families in shelters.",
+            story: "Preparing and distributing dignified hot meals in Gaza shelters.",
+            impact: [
+              "Hot meals for displaced families.",
+              "Regular meal preparation and delivery.",
+              "Dignified distribution by volunteers.",
+              "Easing a difficult day."
+            ]
+          }
+        },
+        {
+          id: "continuous-education",
+          cat: "education",
+          goal: 100000,
+          baseRaised: 0,
+          images: ["صور/التعليم المستمر في مراكز الإيواء.jfif"],
+          ar: {
+            tag: "التعليم",
+            title: "التعليم المستمر في مراكز الإيواء",
+            desc: "حتى لا ينقطع الطفل عن التعلّم رغم النزوح.",
+            story: "حين ينقطع الأطفال عن مدارسهم، لا يضيع الدرس وحده، بل يضيع شيء من الأمان والروتين الذي يحتاجه كل طفل ليشعر أن الحياة تمضي.\n\nتنفّذ دائرة التعليم المستمر وخدمة المجتمع حلقات لتدريس المرحلة الأساسية في مراكز الإيواء، بمتطوعين ومتطوعات يجلسون مع الأطفال ويعلّمونهم الحروف والأرقام والكتابة، ويعيدون إليهم عادة الدفتر والقلم.",
+            impact: [
+              "مقعد تعليم وأدوات دراسية لطفل مهجّر.",
+              "استمرار حلقات التعليم داخل مراكز الإيواء.",
+              "دعم متطوعين يؤمنون بأن التعليم حق لا يسقط في الأزمات.",
+              "قلم ودفتر… قد يكونان أول خطوة نحو مستقبل جديد."
+            ]
+          },
+          en: {
+            tag: "Education",
+            title: "Continuous Education in Shelters",
+            desc: "Keeping children learning despite displacement.",
+            story: "Basic literacy and numeracy circles inside shelters led by volunteer educators.",
+            impact: [
+              "Learning seat and supplies for displaced children.",
+              "Sustaining shelter learning circles.",
+              "Supporting volunteer teachers.",
+              "A first step toward a new future."
+            ]
+          }
+        },
+        {
+          id: "medical-kits",
+          cat: "health",
+          goal: 100000,
+          baseRaised: 0,
+          images: ["صور/الحقائب الطبية.jfif"],
+          ar: {
+            tag: "الصحة",
+            title: "الحقائب الطبية: مستلزمات جاهزة للتوزيع",
+            desc: "حقيبة تحمل المستلزمات الطبية الأساسية إلى من يحتاجها.",
+            story: "في ظروف الأزمات، يصبح وجود المستلزمات الطبية الأساسية في متناول اليد فرقاً حقيقياً بين ألم يطول وعلاج يصل في وقته.\n\nيعمل متطوعو الفريق على تجهيز حقائب طبية تضم مستلزمات وأدوية أساسية، وترتيبها وتغليفها ليتم توزيعها على من يحتاجها، بمشاركة شباب من التخصصات الصحية.",
+            impact: [
+              "مستلزمات طبية أساسية تصل إلى من يحتاجها.",
+              "دعم تجهيز الحقائب وتوزيعها.",
+              "مشاركة الشباب المتطوعين من التخصصات الصحية في الخدمة.",
+              "حقيبة واحدة قد تحمل بين أدواتها فرصة للشفاء."
+            ]
+          },
+          en: {
+            tag: "Health",
+            title: "Medical Kits: Ready for Distribution",
+            desc: "Essential medical kits packed for those in need.",
+            story: "Health volunteers prepare and package essential medical kits for urgent distribution.",
+            impact: [
+              "Essential medical supplies reach patients.",
+              "Supporting kit assembly and distribution.",
+              "Engaging health-specialty volunteers.",
+              "A chance for healing in every kit."
+            ]
+          }
+        }
+      ];
+
+      const I18N = {
+        ar: {
+          title: "حملاتنا | متطوعي لمسة وفاء فلسطين",
+          logo_alt: "شعار متطوعي لمسة وفاء فلسطين",
+          brand: "متطوعي لمسة وفاء<br>فلسطين",
+          donate_now: "❤ تبرع الآن",
+          nav_home: "الرئيسية", nav_about: "من نحن", nav_vision: "رؤيتنا", nav_areas: "مجالاتنا", nav_campaigns: "حملاتنا", nav_transparency: "الشفافية", nav_contact: "اتصل بنا",
+          page_title: "حملاتنا الإغاثية والتنموية",
+          page_desc: "اختر الحملة التي ترغب بدعمها في قطاع غزة، مع إمكانية تخصيص قيمة التبرع ومتابعة نسبة الإنجاز.",
+          back_home: "العودة للرئيسية",
+          cat_all: "الكل", cat_children: "الأطفال والأيتام", cat_food: "الطعام", cat_relief: "الإغاثة", cat_health: "الصحة", cat_education: "التعليم",
+          search_ph: "ابحث عن حملة...",
+          raised: "تم جمع", goal: "الهدف", details_btn: "التفاصيل", donate_btn: "تبرع",
+          impact_title: "مساهمتك تعني",
+          confirm_donate: "تأكيد وتسجيل المساهمة", stripe_go: "بوابة الدفع",
+          ft_about_h: "عن المؤسسة", ft_about_p: "متطوعي لمسة وفاء فلسطين مؤسسة مرخّصة شبابية مجازة من وزارة الشباب والرياضة عام 2013 ترخيص م.ش.ر (9).",
+          ft_pol_h: "سياساتنا", ft_tr: "الشفافية والمصداقية", ft_con_h: "تواصل معنا",
+          ft_copy: "© 2026 متطوعي لمسة وفاء فلسطين · lamsetwafa.org · جميع الحقوق محفوظة",
+          lang_btn: "EN", lang_aria: "Switch to English"
+        },
+        en: {
+          title: "Campaigns | Lamset Wafa Volunteers – Palestine",
+          logo_alt: "Lamset Wafa Volunteers Palestine Logo",
+          brand: "Lamset Wafa<br>Volunteers",
+          donate_now: "❤ Donate Now",
+          nav_home: "Home", nav_about: "About Us", nav_vision: "Vision", nav_areas: "Areas", nav_campaigns: "Campaigns", nav_transparency: "Transparency", nav_contact: "Contact",
+          page_title: "Relief & Development Campaigns",
+          page_desc: "Choose a campaign to support in Gaza, customize your contribution, and track progress.",
+          back_home: "Back to Home",
+          cat_all: "All", cat_children: "Children & Orphans", cat_food: "Food", cat_relief: "Relief", cat_health: "Health", cat_education: "Education",
+          search_ph: "Search campaigns...",
+          raised: "Raised", goal: "Goal", details_btn: "Details", donate_btn: "Donate",
+          impact_title: "Your Contribution Means",
+          confirm_donate: "Confirm Contribution", stripe_go: "Payment Gateway",
+          ft_about_h: "About Us", ft_about_p: "Lamset Wafa Volunteers – Palestine is a licensed youth foundation approved in 2013 under reg. M.S.R (9).",
+          ft_pol_h: "Policies", ft_tr: "Transparency & Credibility", ft_con_h: "Contact Us",
+          ft_copy: "© 2026 Lamset Wafa Volunteers Palestine · lamsetwafa.org · All rights reserved",
+          lang_btn: "عربي", lang_aria: "التبديل إلى العربية"
+        }
+      };
+
+      let activeCat = "all";
+      let searchQuery = "";
+      let selectedCampaign = null;
+
+      const loadDonations = () => {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.donations) || "{}"); } catch (_) { return {}; }
+      };
+      const saveDonations = (obj) => {
+        try { localStorage.setItem(STORAGE_KEYS.donations, JSON.stringify(obj)); } catch (_) {}
+      };
+
+      const renderCampaigns = () => {
+        const lang = H.lang === "en" ? "en" : "ar";
+        const d = I18N[lang];
+        const extra = loadDonations();
+        const featuredEl = document.getElementById("featuredCampaign");
+        const grid = document.getElementById("campaignsGrid");
+
+        const filtered = CAMPAIGNS.filter((c) => {
+          const matchCat = activeCat === "all" || c.cat === activeCat;
+          const text = `${c.ar.title} ${c.en.title} ${c.ar.desc} ${c.en.desc}`.toLowerCase();
+          return matchCat && (!searchQuery || text.includes(searchQuery.toLowerCase()));
+        });
+
+        const featured = filtered.find((c) => c.featured) || (activeCat === "all" && !searchQuery ? CAMPAIGNS[0] : null);
+        if (featured && featuredEl) {
+          const info = featured[lang];
+          const raised = featured.baseRaised + Number(extra[featured.id] || 0);
+          const pct = Math.min(100, Math.round((raised / featured.goal) * 100));
+          featuredEl.style.display = "grid";
+          featuredEl.innerHTML = `
+            <div class="featured-body">
+              <div class="campaign-top">
+                <span class="campaign-tag">${info.tag}</span>
+                <strong>${pct}%</strong>
+              </div>
+              <h2>${info.title}</h2>
+              <p>${info.desc}</p>
+              <div class="progress-box">
+                <div class="progress-meta">
+                  <span>${d.raised}: $${raised.toLocaleString()}</span>
+                  <span>${d.goal}: $${featured.goal.toLocaleString()}</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+              </div>
+              <div class="campaign-actions">
+                <button type="button" class="btn sm" data-open-donate="${featured.id}" style="flex:1">${d.donate_btn}</button>
+                <button type="button" class="btn bl2 sm" data-open-details="${featured.id}" style="flex:1">${d.details_btn}</button>
+              </div>
+            </div>
+            <div class="featured-media">
+              <span class="badge-pct">${pct}%</span>
+              <span class="badge-cat">${info.tag}</span>
+              <img src="${featured.images[0]}" alt="${info.title}" onerror="this.src='صور/logo.png'">
+            </div>
+          `;
+        } else if (featuredEl) {
+          featuredEl.style.display = "none";
+        }
+
+        const cards = filtered.filter((c) => !featured || c.id !== featured.id);
+        grid.innerHTML = cards.map((c) => {
+          const info = c[lang];
+          const raised = c.baseRaised + Number(extra[c.id] || 0);
+          const pct = Math.min(100, Math.round((raised / c.goal) * 100));
+          return `
+            <article class="campaign-card">
+              <div class="campaign-media">
+                <span class="badge-pct">${pct}%</span>
+                <span class="badge-cat">${info.tag}</span>
+                <img src="${c.images[0]}" alt="${info.title}" onerror="this.src='صور/logo.png'">
+              </div>
+              <div class="campaign-content">
+                <h2>${info.title}</h2>
+                <p>${info.desc}</p>
+                <div class="progress-box">
+                  <div class="progress-meta">
+                    <span>${d.raised}: $${raised.toLocaleString()}</span>
+                    <span>${d.goal}: $${c.goal.toLocaleString()}</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                </div>
+                <div class="campaign-actions">
+                  <button type="button" class="btn sm" data-open-donate="${c.id}" style="flex:1">${d.donate_btn}</button>
+                  <button type="button" class="btn bl2 sm" data-open-details="${c.id}" style="flex:1">${d.details_btn}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      };
+
+      const thb = document.getElementById("thb");
+      const themeIcon = document.getElementById("themeIcon");
+      const setTheme = (mode) => {
+        const isDark = mode === "dark";
+        if (isDark) H.dataset.mode = "dark"; else delete H.dataset.mode;
+        if (themeIcon) {
+          themeIcon.innerHTML = isDark
+            ? '<circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>'
+            : '<path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path>';
+        }
+        thb?.setAttribute("aria-pressed", String(isDark));
+        try { localStorage.setItem(STORAGE_KEYS.theme, isDark ? "dark" : "light"); } catch (_) {}
+      };
+      thb?.addEventListener("click", () => setTheme(H.dataset.mode === "dark" ? "light" : "dark"));
+
+      const am = document.getElementById("am");
+      const setRailMode = (mode) => {
+        if (!am) return;
+        am.dataset.mode = mode;
+        document.body.classList.toggle("side-open", mode === "side");
+        try { localStorage.setItem(STORAGE_KEYS.rail, mode); } catch (_) {}
+      };
+      document.getElementById("mdb")?.addEventListener("click", () => setRailMode(am?.dataset.mode === "side" ? "rail" : "side"));
+      document.getElementById("amPin")?.addEventListener("click", () => setRailMode(am?.dataset.mode === "side" ? "rail" : "side"));
+
+      const applyLang = (lang) => {
+        const l = lang === "en" ? "en" : "ar";
+        const d = I18N[l];
+        H.lang = l; H.dir = l === "en" ? "ltr" : "rtl";
+        document.title = d.title;
+        document.querySelectorAll("[data-i18n]").forEach((el) => { if (d[el.dataset.i18n] !== undefined) el.textContent = d[el.dataset.i18n]; });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (d[el.dataset.i18nHtml] !== undefined) el.innerHTML = d[el.dataset.i18nHtml]; });
+        document.querySelectorAll("[data-i18n-alt]").forEach((el) => { if (d[el.dataset.i18nAlt] !== undefined) el.alt = d[el.dataset.i18nAlt]; });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { if (d[el.dataset.i18nPlaceholder] !== undefined) el.placeholder = d[el.dataset.i18nPlaceholder]; });
+        document.querySelectorAll("[data-i18n-key]").forEach((el) => {
+          const lb = el.querySelector(".lb");
+          if (lb && d[el.dataset.i18nKey]) lb.textContent = d[el.dataset.i18nKey];
+        });
+        const langbtn = document.getElementById("langbtn");
+        if (langbtn) { langbtn.textContent = d.lang_btn; langbtn.setAttribute("aria-label", d.lang_aria); }
+        try { localStorage.setItem(STORAGE_KEYS.lang, l); } catch (_) {}
+        renderCampaigns();
+      };
+      document.getElementById("langbtn")?.addEventListener("click", () => applyLang(H.lang === "en" ? "ar" : "en"));
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+          renderCampaigns();
+        });
+      });
+
+      document.getElementById("campaignSearch")?.addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim();
+        renderCampaigns();
+      });
+
+      const detailsModal = document.getElementById("detailsModal");
+      const donateModal = document.getElementById("donateModal");
+      const customAmt = document.getElementById("customAmount");
+
+      const openDonateFor = (id) => {
+        selectedCampaign = CAMPAIGNS.find((c) => c.id === id) || null;
+        if (!selectedCampaign) return;
+        const lang = H.lang === "en" ? "en" : "ar";
+        document.getElementById("modalCampaignName").textContent = selectedCampaign[lang].title;
+        donateModal.classList.add("open");
+      };
+
+      const openDetailsFor = (id) => {
+        const campaign = CAMPAIGNS.find((c) => c.id === id);
+        if (!campaign) return;
+        selectedCampaign = campaign;
+        const lang = H.lang === "en" ? "en" : "ar";
+        const info = campaign[lang];
+
+        document.getElementById("detailsTitle").textContent = info.title;
+        const heroImg = document.getElementById("detailsHeroImg");
+        heroImg.src = campaign.images[0];
+        heroImg.alt = info.title;
+        heroImg.onerror = () => { heroImg.src = "صور/logo.png"; };
+
+        const thumbs = document.getElementById("detailsThumbs");
+        thumbs.innerHTML = campaign.images.map((src, i) => `
+          <img src="${src}" alt="${info.title}" class="detail-thumb ${i === 0 ? "active" : ""}" data-thumb="${src}" onerror="this.src='صور/logo.png'">
+        `).join("");
+
+        document.getElementById("detailsStory").textContent = info.story;
+        document.getElementById("detailsImpactTitle").textContent = I18N[lang].impact_title;
+        document.getElementById("detailsImpactList").innerHTML = info.impact.map((item) => `<li>${item}</li>`).join("");
+        detailsModal.classList.add("open");
+      };
+
+      document.addEventListener("click", (e) => {
+        const detailsBtn = e.target.closest("[data-open-details]");
+        if (detailsBtn) return openDetailsFor(detailsBtn.dataset.openDetails);
+
+        const openBtn = e.target.closest("[data-open-donate]");
+        if (openBtn) return openDonateFor(openBtn.dataset.openDonate);
+
+        const thumb = e.target.closest("[data-thumb]");
+        if (thumb) {
+          const heroImg = document.getElementById("detailsHeroImg");
+          heroImg.src = thumb.dataset.thumb;
+          document.querySelectorAll(".detail-thumb").forEach((t) => t.classList.toggle("active", t === thumb));
+        }
+
+        const amtBtn = e.target.closest(".amt-btn");
+        if (amtBtn) {
+          document.querySelectorAll(".amt-btn").forEach((b) => b.classList.toggle("selected", b === amtBtn));
+          customAmt.value = amtBtn.dataset.amt;
+        }
+      });
+
+      document.getElementById("detailsDonateBtn")?.addEventListener("click", () => {
+        if (!selectedCampaign) return;
+        detailsModal.classList.remove("open");
+        openDonateFor(selectedCampaign.id);
+      });
+
+      document.getElementById("closeDetails")?.addEventListener("click", () => detailsModal.classList.remove("open"));
+      detailsModal?.addEventListener("click", (e) => { if (e.target === detailsModal) detailsModal.classList.remove("open"); });
+
+      document.getElementById("closeModal")?.addEventListener("click", () => donateModal.classList.remove("open"));
+      donateModal?.addEventListener("click", (e) => { if (e.target === donateModal) donateModal.classList.remove("open"); });
+
+      document.getElementById("confirmDonate")?.addEventListener("click", () => {
+        if (!selectedCampaign) return;
+        const val = Math.max(1, Number(customAmt.value || 0));
+        const extra = loadDonations();
+        extra[selectedCampaign.id] = Number(extra[selectedCampaign.id] || 0) + val;
+        saveDonations(extra);
+        donateModal.classList.remove("open");
+        renderCampaigns();
+      });
+
+      try {
+        setTheme(localStorage.getItem(STORAGE_KEYS.theme) === "dark" ? "dark" : "light");
+        setRailMode(localStorage.getItem(STORAGE_KEYS.rail) === "side" ? "side" : "rail");
+        applyLang(new URLSearchParams(location.search).get("lang") || localStorage.getItem(STORAGE_KEYS.lang) || "ar");
+      } catch (_) {
+        renderCampaigns();
+      }
+    })();
+  </script>
+</body>
+</html>

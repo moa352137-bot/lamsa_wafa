@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f82">
+  <meta name="description" content="الموقع الرسمي لمتطوعي لمسة وفاء فلسطين: حملات إغاثية وتعليمية وصحية في قطاع غزة.">
+  <title>مركز التبرع الرسمي | متطوعي لمسة وفاء فلسطين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --b: #0288d1;
+      --bl: #4fc3f7;
+      --bd: #0b4f82;
+      --hd: #063559;
+      --hh: #031320;
+      --ac: #c46f00;
+      --bg: #f3f9fd;
+      --sf: #ffffff;
+      --t0: #eaf6fd;
+      --t1: #e1f5fe;
+      --bo: #c7e1f2;
+      --gray: #0f2436;
+      --dot: #b9dcf1;
+      --gold: #ffb547;
+      --gold-l: #ffc766;
+      --gold-d: #ffa21f;
+      --gold2: #ffd98a;
+      --ftd: #072f4d;
+      --br: 2, 136, 209;
+      --dr: 11, 79, 130;
+      --gr: 255, 181, 71;
+      --hr: 159, 208, 238;
+      --hdr: linear-gradient(180deg, rgba(243, 249, 253, .92), rgba(255, 255, 255, .74));
+      --glass: rgba(255, 255, 255, .86);
+      --sh: 0 10px 30px rgba(var(--dr), .12);
+      --bdg-bg: linear-gradient(135deg, #0288d1, #38b6f0);
+      --bdg-fg: #ffffff;
+      --bdg-border: rgba(255, 255, 255, .45);
+      --bdg-shadow: 0 10px 24px rgba(2, 136, 209, .32);
+      --ft-light-bg: linear-gradient(180deg, #0f76b8, #0a5a8f);
+      --stat-blend: rgba(255, 255, 255, .64);
+      --warm-tint: rgba(255, 224, 178, .26);
+      --ease: cubic-bezier(.2, .7, .2, 1);
+      --spring: cubic-bezier(.22, 1.28, .36, 1);
+      color-scheme: light;
+    }
+
+    html[data-mode="dark"] {
+      --b: #29b6f6;
+      --bl: #81d4fa;
+      --bd: #062944;
+      --hd: #b7e9ff;
+      --hh: #ffffff;
+      --ac: #ffc766;
+      --bg: #07131d;
+      --sf: #0d1f2e;
+      --t0: #0a1926;
+      --t1: #102a3f;
+      --bo: #1d3d57;
+      --gray: #e3f4ff;
+      --dot: #1f425d;
+      --ftd: #040d14;
+      --br: 41, 182, 246;
+      --dr: 0, 0, 0;
+      --hr: 41, 182, 246;
+      --hdr: linear-gradient(180deg, rgba(7, 19, 29, .92), rgba(13, 31, 46, .76));
+      --glass: rgba(13, 31, 46, .88);
+      --sh: 0 14px 34px rgba(0, 0, 0, .45);
+      --bdg-bg: linear-gradient(135deg, #0c5d93, #29b6f6);
+      --bdg-fg: #ffffff;
+      --bdg-border: rgba(129, 212, 250, .4);
+      --bdg-shadow: 0 10px 24px rgba(0, 0, 0, .38);
+      --stat-blend: rgba(13, 31, 46, .68);
+      --warm-tint: rgba(255, 181, 71, .12);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', 'Inter', Tahoma, sans-serif; }
+    html { scroll-behavior: auto; scroll-padding-top: 96px; }
+    body { background: var(--bg); color: var(--hh); line-height: 1.8; overflow-x: clip; padding-right: 88px; transition: background .3s var(--ease), color .3s var(--ease), padding .35s var(--ease); }
+    body.side-open { padding-right: 244px; }
+    body.preloading { overflow: hidden; }
+    section[id] { scroll-margin-top: 96px; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    #sp { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--gold); z-index: 3000; pointer-events: none; }
+
+    #preloader {
+      position: fixed; inset: 0; z-index: 5000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(56, 182, 240, .28), transparent 46%),
+        radial-gradient(circle at 50% 50%, #0d69a8 0%, #074675 56%, #032643 100%);
+      transition: opacity .65s var(--ease), visibility .65s var(--ease);
+    }
+    #preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; display: none; }
+    .pre-ring-wrap { position: relative; width: 136px; height: 136px; display: grid; place-items: center; }
+    .pre-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--gold) 0deg 115deg, rgba(255, 255, 255, .14) 115deg 245deg, var(--bl) 245deg 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      animation: preSpin 1.35s linear infinite;
+    }
+    .pre-logo { position: relative; z-index: 1; width: 108px; height: 108px; border-radius: 50%; background: #ffffff; padding: 8px; display: grid; place-items: center; box-shadow: 0 12px 30px rgba(0, 0, 0, .28); }
+    .pre-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .pre-bar { position: relative; width: min(280px, 68vw); height: 3px; border-radius: 999px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+    .pre-bar::after { content: ""; position: absolute; inset: 0; width: 48%; border-radius: 999px; background: linear-gradient(90deg, var(--bl), var(--gold), var(--bl)); animation: preBar 1.45s var(--ease) infinite; }
+    .pre-greet { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; color: #f4faff; font-weight: 800; letter-spacing: .3px; text-shadow: 0 2px 12px rgba(0, 0, 0, .25); }
+    .pre-greet .ar { font-family: 'Reem Kufi', 'Cairo', sans-serif; font-size: 1.45rem; }
+    .pre-greet .sep { color: var(--gold); font-size: 1.1rem; }
+    .pre-greet .en { font-family: 'Poppins', 'Inter', sans-serif; font-size: 1.15rem; color: #e3f4ff; }
+    @keyframes preSpin { to { transform: rotate(360deg); } }
+    @keyframes preBar { 0% { transform: translateX(-110%); } 50% { transform: translateX(120%); } 100% { transform: translateX(230%); } }
+
+    header.site-header {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--hdr); padding: 10px 4%;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 8px 26px rgba(var(--dr), .05);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      min-height: 76px;
+      transition: padding .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease);
+      border-bottom: 1px solid rgba(var(--br), .08);
+    }
+    header.site-header.header-peek { padding-top: 16px; padding-bottom: 16px; box-shadow: 0 12px 34px rgba(var(--dr), .16); border-bottom-color: rgba(var(--gr), .45); }
+    header.site-header::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Crect x='8' y='0' width='2' height='2' fill='%23ffb547'/%3E%3Crect x='6' y='2' width='2' height='2' fill='%23ffb547'/%3E%3Crect x='8' y='2' width='2' height='2' fill='%23ffb547'/%3E%3Crect x='10' y='2' width='2' height='2' fill='%23ffb547'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%234fc3f7'/%3E%3Crect x='8' y='4' width='2' height='2' fill='%23ffb547'/%3E%3Crect x='12' y='4' width='2' height='2' fill='%234fc3f7'/%3E%3Crect x='8' y='8' width='2' height='2' fill='%23ffb547'/%3E%3Crect x='4' y='12' width='2' height='2' fill='%234fc3f7'/%3E%3Crect x='8' y='12' width='2' height='2' fill='%23ffb547'/%3E%3Crect x='12' y='12' width='2' height='2' fill='%234fc3f7'/%3E%3C/svg%3E") repeat-x;
+      background-size: 14px 14px; opacity: .65; pointer-events: none;
+      -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--hd); font-weight: 900; font-size: .98rem; line-height: 1.22; padding: 4px 6px; border-radius: 999px; transition: transform .35s var(--spring), color .25s var(--ease); }
+    .logo span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: transform .35s var(--spring); }
+    .logo img { width: 54px; height: 54px; flex: none; border-radius: 50%; object-fit: contain; background: #fff; border: 2px solid var(--b); transition: transform .42s var(--spring), border-color .25s var(--ease), box-shadow .35s var(--ease); }
+    .logo:hover, .logo:focus-visible { transform: translateY(-2px); }
+    .logo:hover img, .logo:focus-visible img { transform: scale(1.1) rotate(-7deg); border-color: var(--gold); box-shadow: 0 0 0 6px rgba(var(--br), .18), 0 10px 22px rgba(var(--dr), .22); }
+    .logo:hover span, .logo:focus-visible span { transform: translateX(-4px); }
+    html[dir="ltr"] .logo:hover span, html[dir="ltr"] .logo:focus-visible span { transform: translateX(4px); }
+
+    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .hb { position: relative; width: 42px; height: 42px; flex: none; border-radius: 50%; border: 2px solid var(--b); background: var(--sf); color: var(--hd); display: grid; place-items: center; cursor: pointer; transition: transform .36s var(--spring), background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), box-shadow .3s var(--ease); }
+    .hb:hover, .hb:focus-visible { transform: translateY(-4px) scale(1.08); background: var(--b); color: #fff; border-color: var(--b); box-shadow: 0 10px 22px rgba(var(--br), .34); }
+    .hb svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; transition: transform .42s var(--spring); }
+
+    .langbtn { flex: none; border: 2px solid var(--b); background: var(--sf); color: var(--hd); font-weight: 700; font-size: .88rem; padding: 7px 14px; border-radius: 30px; cursor: pointer; white-space: nowrap; transition: transform .35s var(--spring), background .25s var(--ease), color .25s var(--ease), box-shadow .3s var(--ease); }
+    .langbtn:hover, .langbtn:focus-visible { transform: translateY(-4px) scale(1.06); background: var(--hd); color: var(--sf); border-color: var(--hd); box-shadow: 0 10px 20px rgba(var(--dr), .24); }
+
+    .btn { position: relative; overflow: hidden; flex: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 10px 22px; border-radius: 30px; font-weight: 800; border: 0; cursor: pointer; background: linear-gradient(135deg, var(--gold-l), var(--gold-d)); color: #0b2a44; box-shadow: 0 8px 20px rgba(var(--gr), .38); transition: transform .38s var(--spring), box-shadow .3s var(--ease), background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease); }
+    .btn:hover, .btn:focus-visible { transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 28px rgba(var(--gr), .52); }
+    .btn.bl2 { background: var(--sf); color: var(--hd); border: 2px solid var(--b); box-shadow: 0 6px 16px rgba(var(--dr), .08); }
+    .btn.bl2:hover, .btn.bl2:focus-visible { background: var(--b); color: #fff; border-color: var(--b); box-shadow: 0 14px 26px rgba(var(--br), .34); }
+
+    .am { position: fixed; top: 96px; bottom: 20px; right: 14px; left: auto; width: 72px; z-index: 850; padding: 10px 8px; border-radius: 36px; background: var(--glass); backdrop-filter: blur(14px); border: 1px solid rgba(var(--br), .18); box-shadow: 0 20px 46px rgba(var(--dr), .16); display: flex; flex-direction: column; transition: width .35s var(--ease); direction: rtl; }
+    .am[data-mode="side"] { width: 220px; }
+    .am-list { display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-y: auto; scrollbar-width: none; }
+    .am-i { position: relative; height: 50px; padding: 0 14px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--hd); font-weight: 700; white-space: nowrap; transition: transform .34s var(--spring), background .25s var(--ease), color .25s var(--ease), box-shadow .3s var(--ease); }
+    .am[data-mode="side"] .am-i { justify-content: flex-start; }
+    .am-i:hover, .am-i:focus-visible { transform: translateX(-4px) scale(1.03); background: rgba(var(--br), .12); }
+    .am-i svg { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; transition: transform .36s var(--spring); }
+    .am-i .lb { display: none; font-size: .92rem; }
+    .am[data-mode="side"] .am-i .lb { display: inline; }
+    .am-i.on { background: linear-gradient(135deg, var(--b), var(--bl)); color: #fff; box-shadow: 0 10px 22px rgba(var(--br), .32); }
+    .am-i.on::after { content: ""; position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+    .am-i.dnt { margin-top: auto; background: linear-gradient(135deg, var(--gold-l), var(--gold-d)); color: #0b2a44; box-shadow: 0 10px 22px rgba(var(--gr), .35); }
+    .am-pin { margin-top: 10px; height: 44px; border: 0; border-radius: 20px; background: rgba(var(--br), .1); color: var(--hd); display: grid; place-items: center; cursor: pointer; }
+    .am-pin svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform .3s var(--ease); }
+    .am[data-mode="side"] .am-pin svg { transform: rotate(180deg); }
+
+    .hero2 { position: relative; overflow: hidden; background: radial-gradient(circle at 12% 18%, var(--t1), transparent 46%), linear-gradient(180deg, var(--sf), var(--t0)); padding: 64px 5% 110px; }
+    .hero2::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 26px 26px; opacity: .55; pointer-events: none; }
+    .hw { position: relative; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+    .bdg { position: relative; display: inline-flex; align-items: center; gap: 8px; background: var(--bdg-bg); color: var(--bdg-fg); border: 1px solid var(--bdg-border); box-shadow: var(--bdg-shadow); padding: 9px 18px 9px 22px; border-radius: 16px; font-size: .9rem; font-weight: 800; margin-bottom: 18px; }
+    .bdg::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; box-shadow: 0 0 0 3px rgba(255, 181, 71, .28); }
+    .ht h1 { font-family: 'Reem Kufi', 'Cairo', sans-serif; font-size: clamp(2.2rem, 4.6vw, 3.7rem); line-height: 1.3; margin-bottom: 14px; font-weight: 700; color: var(--hh); }
+    .ht h1 em { font-style: normal; color: var(--b); text-decoration: underline; text-decoration-color: rgba(var(--gr), .65); text-underline-offset: 6px; }
+    .ht p { color: var(--gray); font-size: 1.12rem; font-weight: 600; max-width: 540px; margin-bottom: 24px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; position: relative; z-index: 2; }
+    .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+    .chips li { background: var(--sf); border: 1px solid var(--bo); border-radius: 20px; padding: 5px 14px; font-size: .86rem; font-weight: 800; color: var(--hd); }
+
+    .hv { position: relative; height: 440px; display: grid; place-items: center; }
+    .lg { position: relative; overflow: hidden; width: min(360px, 82%); aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 20px; display: grid; place-items: center; box-shadow: 0 0 0 14px rgba(var(--hr), .45), 0 0 0 34px rgba(var(--hr), .2), 0 25px 60px rgba(var(--dr), .22); }
+    .lg img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .fl, .gcard { position: absolute; background: var(--sf); border: 1px solid var(--bo); border-radius: 18px; padding: 12px 18px; box-shadow: var(--sh); }
+    .fl { bottom: 24px; inset-inline-end: 4%; text-align: center; }
+    .fl b { display: block; font-size: 1.5rem; color: var(--b); }
+    .gcard { top: 14px; inset-inline-start: 2%; display: flex; align-items: center; gap: 10px; }
+    .gcard small { display: block; font-size: .8rem; color: var(--gray); font-weight: 800; }
+    .gcard b { font-size: 1.4rem; color: var(--hd); }
+
+    .st2 { max-width: 1120px; margin: -56px auto 0; padding: 0 5%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; z-index: 2; }
+    .st2 > div { position: relative; background: linear-gradient(160deg, var(--stat-blend), rgba(var(--br), .08)); backdrop-filter: blur(12px); border: 1px solid rgba(var(--br), .24); border-radius: 34px; padding: 24px 16px; text-align: center; box-shadow: 0 8px 24px rgba(var(--dr), .08); transition: transform .42s var(--spring), background .3s var(--ease), border-color .28s var(--ease), box-shadow .38s var(--ease); }
+    .st2 > div:hover { z-index: 4; transform: translateY(-10px) scale(1.08); background: var(--sf); border-color: var(--b); box-shadow: 0 22px 46px rgba(var(--dr), .24), 0 0 0 4px rgba(var(--br), .14); }
+    .ic2 { width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--sf), var(--t1)); border: 1px solid rgba(var(--br), .22); display: grid; place-items: center; margin: 0 auto 12px; }
+    .ic2 svg { width: 26px; height: 26px; stroke: var(--b); fill: none; stroke-width: 1.9; }
+    .st2 h3 { font-size: 2.05rem; font-weight: 900; color: var(--hd); }
+    .st2 p { color: var(--gray); font-weight: 800; }
+
+    .mq { margin-top: 56px; overflow: hidden; background: var(--bdg-bg); border-top: 1px solid var(--bdg-border); border-bottom: 1px solid var(--bdg-border); color: var(--bdg-fg); padding: 13px 0; box-shadow: var(--bdg-shadow); }
+    .mq div { display: flex; align-items: center; gap: 28px; width: max-content; animation: mq 36s linear infinite; }
+    .mq span { display: inline-flex; align-items: center; gap: 28px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 1.02rem; white-space: nowrap; }
+    .mq span::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: inline-block; }
+    @keyframes mq { to { transform: translateX(50%); } }
+
+    .about-sec { position: relative; padding: 76px 5% 84px; background: radial-gradient(circle at 15% 15%, var(--t1), transparent 46%), linear-gradient(180deg, var(--sf), var(--t0)); }
+    .about-sec::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size: 26px 26px; opacity: .45; pointer-events: none; }
+    .about-wrap { position: relative; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 46px; align-items: center; }
+    .about-media { position: relative; display: grid; place-items: center; }
+    .about-frame { width: 100%; max-width: 460px; aspect-ratio: 1 / 1; border-radius: 24px; overflow: hidden; background: var(--sf); border: 6px solid rgba(var(--hr), .55); box-shadow: 0 22px 54px rgba(var(--dr), .16); transition: transform .5s var(--spring), border-color .3s var(--ease); }
+    .about-frame:hover { transform: translateY(-6px) scale(1.02); border-color: var(--gold); }
+    .about-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .about-copy h2, .about-copy h3 { font-family: 'Reem Kufi', 'Cairo', sans-serif; color: var(--hh); font-weight: 900; }
+    .about-copy h2 { font-size: clamp(2rem, 3.8vw, 2.85rem); line-height: 1.3; margin-bottom: 12px; }
+    .about-lead { color: var(--gray); font-size: 1.06rem; font-weight: 800; margin-bottom: 24px; }
+    .about-copy h3 { font-size: 1.5rem; color: var(--hd); margin-bottom: 10px; }
+    .about-copy p { color: var(--gray); font-size: 1.01rem; font-weight: 700; margin-bottom: 14px; }
+
+    .info-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .info-card {
+      position: relative;
+      background: linear-gradient(160deg, var(--stat-blend), rgba(var(--br), .08));
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(var(--br), .24); border-radius: 28px; padding: 20px 20px;
+      box-shadow: 0 8px 24px rgba(var(--dr), .08);
+      transition: transform .42s var(--spring), background .3s var(--ease), border-color .28s var(--ease), box-shadow .38s var(--ease);
+    }
+    .info-card:hover, .info-card:focus-within {
+      z-index: 4; transform: translateY(-10px) scale(1.06);
+      background: var(--sf); border-color: var(--b);
+      box-shadow: 0 22px 46px rgba(var(--dr), .24), 0 0 0 4px rgba(var(--br), .14);
+    }
+    .info-ic { width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--sf), var(--t1)); border: 1px solid rgba(var(--br), .22); display: grid; place-items: center; margin-bottom: 10px; }
+    .info-ic svg { width: 22px; height: 22px; stroke: var(--b); fill: none; stroke-width: 1.9; }
+    .info-card small { display: block; font-size: .85rem; color: var(--b); font-weight: 900; margin-bottom: 4px; }
+    .info-card strong { display: block; font-size: 1.05rem; color: var(--hh); font-weight: 900; line-height: 1.5; }
+
+    .vision-sec, .areas-home-sec {
+      position: relative; padding: 78px 5% 88px;
+      border-top: 1px solid rgba(var(--br), .14);
+    }
+    .vision-sec { background: radial-gradient(circle at 50% 0%, var(--t1), transparent 52%), linear-gradient(180deg, var(--t0), var(--sf)); }
+    .areas-home-sec { background: radial-gradient(circle at 50% 0%, var(--t1), transparent 52%), linear-gradient(180deg, var(--sf), var(--t0)); }
+    .vision-sec::before, .areas-home-sec::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+      background-size: 26px 26px; opacity: .45; pointer-events: none;
+    }
+    .vision-wrap, .areas-wrap { position: relative; max-width: 1180px; margin: 0 auto; }
+    .vision-head, .areas-head { text-align: center; margin-bottom: 34px; }
+    .vision-head h2, .areas-head h2 {
+      font-family: 'Reem Kufi', 'Cairo', sans-serif;
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      color: var(--bd); font-weight: 900; line-height: 1.3;
+    }
+    .vision-sub { color: var(--gray); font-size: 1rem; font-weight: 700; margin-top: 6px; }
+    .vision-divider, .areas-divider {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin: 14px auto 0; max-width: 260px;
+    }
+    .vision-divider::before, .vision-divider::after, .areas-divider::before, .areas-divider::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--gr), .75));
+    }
+    .vision-divider::after, .areas-divider::after { background: linear-gradient(270deg, transparent, rgba(var(--gr), .75)); }
+    .vision-diamond, .areas-diamond { width: 9px; height: 9px; transform: rotate(45deg); border: 1.6px solid var(--gold-d); background: var(--sf); }
+
+    .vision-tabs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+      width: fit-content; max-width: 100%; margin: 0 auto 42px;
+      padding: 6px; border-radius: 999px;
+      background: var(--glass); backdrop-filter: blur(12px);
+      border: 1px solid rgba(var(--br), .2);
+      box-shadow: 0 10px 28px rgba(var(--dr), .08);
+    }
+    .vision-tab {
+      border: 0; background: transparent; color: var(--hd);
+      font-weight: 800; font-size: .96rem; padding: 11px 24px;
+      border-radius: 999px; cursor: pointer;
+      transition: background .25s var(--ease), color .25s var(--ease), transform .32s var(--spring), box-shadow .28s var(--ease);
+    }
+    .vision-tab:hover { background: rgba(var(--br), .1); transform: translateY(-1px); }
+    .vision-tab[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--b), var(--bl));
+      color: #fff; box-shadow: 0 8px 20px rgba(var(--br), .32);
+    }
+
+    .vision-panel[hidden] { display: none; }
+    .v-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .v-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .v-grid-strat { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+    .v-card, .area-card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(155deg, var(--stat-blend), var(--warm-tint) 58%, rgba(var(--br), .08));
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(var(--br), .24);
+      border-radius: 28px; padding: 28px 26px 26px;
+      box-shadow: 0 12px 30px rgba(var(--dr), .09);
+      transition: transform .42s var(--spring), background .3s var(--ease), border-color .28s var(--ease), box-shadow .38s var(--ease);
+    }
+    .v-card::before, .area-card::before {
+      content: ""; position: absolute; top: 0; inset-inline-end: 24px;
+      width: 78px; height: 4px; border-radius: 0 0 999px 999px;
+      background: linear-gradient(90deg, var(--b), var(--bl));
+    }
+    .v-card:hover, .v-card:focus-within, .area-card:hover, .area-card:focus-within {
+      z-index: 4; transform: translateY(-8px) scale(1.02);
+      background: var(--sf); border-color: var(--b);
+      box-shadow: 0 22px 44px rgba(var(--dr), .2), 0 0 0 4px rgba(var(--br), .12);
+    }
+    .v-num { position: absolute; top: 10px; inset-inline-start: 22px; font-size: 4.1rem; font-weight: 900; line-height: 1; color: rgba(var(--br), .14); pointer-events: none; user-select: none; }
+    .v-top { display: flex; align-items: flex-start; justify-content: flex-end; margin-bottom: 14px; }
+    .v-ic { width: 48px; height: 48px; border-radius: 15px; flex: none; background: linear-gradient(135deg, var(--b), var(--bl)); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 18px rgba(var(--br), .28); }
+    .v-ic svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .v-card h3, .v-card h4, .area-card h3 { font-family: 'Reem Kufi', 'Cairo', sans-serif; color: var(--hd); font-size: 1.42rem; font-weight: 900; margin-bottom: 10px; }
+    .v-card p, .area-card p { color: var(--gray); font-size: 1.02rem; font-weight: 700; line-height: 1.85; }
+
+    .v-strat-card {
+      position: relative; display: flex; align-items: center; gap: 18px;
+      background: linear-gradient(155deg, var(--stat-blend), rgba(var(--br), .08));
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(var(--br), .24); border-radius: 24px; padding: 22px 24px;
+      box-shadow: 0 10px 26px rgba(var(--dr), .08);
+      transition: transform .4s var(--spring), background .3s var(--ease), border-color .28s var(--ease), box-shadow .36s var(--ease);
+    }
+    .v-strat-card:hover, .v-strat-card:focus-within { transform: translateY(-6px) scale(1.015); background: var(--sf); border-color: var(--b); box-shadow: 0 20px 38px rgba(var(--dr), .18); }
+    .v-strat-badge { width: 44px; height: 44px; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--b), var(--bl)); color: #fff; font-weight: 900; font-size: 1.08rem; display: grid; place-items: center; box-shadow: 0 8px 18px rgba(var(--br), .28); }
+    .v-strat-card p { color: var(--hh); font-size: 1.02rem; font-weight: 800; line-height: 1.75; }
+    .v-strat-card.full-span { grid-column: 1 / -1; max-width: 680px; justify-self: center; width: 100%; }
+
+    .areas-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .area-card.full-span { grid-column: 1 / -1; }
+
+    .fab { position: fixed; left: 18px; bottom: 18px; z-index: 900; display: flex; flex-direction: column; gap: 10px; }
+    .fab a, .fab button { width: 50px; height: 50px; border-radius: 50%; border: 0; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(0, 0, 0, .2); cursor: pointer; }
+    .fab .wa { background: #25d366; }
+    .fab .up { background: var(--sf); opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .fab .up.on { opacity: 1; pointer-events: auto; }
+    .fab svg { width: 24px; height: 24px; }
+
+    footer { background: var(--ft-light-bg); color: #e2f2fc; padding: 54px 5% 22px; margin-top: 0; border-top: 1px solid rgba(255, 255, 255, .2); }
+    html[data-mode="dark"] footer { background: linear-gradient(180deg, var(--bd), var(--ftd)); color: #e8f6ff; border-top-color: rgba(255, 255, 255, .08); }
+    .fg { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-bottom: 24px; }
+    .fg h4 { color: #f4faff; margin-bottom: 10px; font-weight: 900; }
+    .fg a, .fg p { display: block; font-size: .94rem; color: #c7e5f6; font-weight: 700; }
+    html[data-mode="dark"] .fg a, html[data-mode="dark"] .fg p { color: #e8f6ff; }
+    .fb { text-align: center; border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 16px; font-size: .86rem; color: #b7dcf2; font-weight: 600; }
+
+    @media (max-width: 980px) { .v-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) {
+      html { scroll-padding-top: 84px; }
+      body, body.side-open { padding-right: 0; }
+      .hw, .about-wrap { grid-template-columns: 1fr; }
+      .st2 { grid-template-columns: repeat(2, 1fr); }
+      .info-grid, .v-grid-2, .v-grid-3, .v-grid-strat, .areas-grid { grid-template-columns: 1fr; }
+      .v-strat-card.full-span { max-width: none; }
+      .area-card.full-span { grid-column: auto; }
+      .vision-tabs { border-radius: 26px; width: 100%; }
+      .am { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto !important; height: 60px; border-radius: 28px; flex-direction: row; padding: 5px; }
+      .am-list { flex-direction: row; justify-content: space-around; align-items: center; gap: 2px; }
+      .am-i { height: 46px; padding: 0 10px; border-radius: 16px; }
+      .am-i.dnt { margin-top: 0; }
+      .am-i .lb, .am-pin { display: none !important; }
+      footer { padding-bottom: 88px; }
+      .fab { bottom: 80px; left: 12px; }
+    }
+  </style>
+</head>
+<body class="preloading">
+  <div id="preloader" role="status" aria-live="polite" aria-label="أهلاً وسهلاً · Welcome">
+    <div class="pre-ring-wrap">
+      <div class="pre-ring" aria-hidden="true"></div>
+      <div class="pre-logo"><img data-site-logo src="صور/logo.png" alt="شعار متطوعي لمسة وفاء فلسطين" data-i18n-alt="logo_alt"></div>
+    </div>
+    <div class="pre-bar" aria-hidden="true"></div>
+    <div class="pre-greet"><span class="ar">أهلاً وسهلاً</span><span class="sep" aria-hidden="true">·</span><span class="en">Welcome</span></div>
+  </div>
+
+  <div id="sp"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a href="#home" class="logo">
+      <img data-site-logo src="صور/logo.png" alt="شعار متطوعي لمسة وفاء فلسطين" data-i18n-alt="logo_alt">
+      <span data-i18n-html="brand">متطوعي لمسة وفاء<br>فلسطين</span>
+    </a>
+    <nav class="sr-only" aria-label="التنقل الرئيسي">
+      <ul>
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#team">رؤيتنا</a></li>
+        <li><a href="#areas">مجالاتنا</a></li>
+        <li><a href="campaigns.html">حملاتنا</a></li>
+        <li><a href="donate.html">تبرع الآن</a></li>
+        <li><a href="policies.html">السياسات</a></li>
+      </ul>
+    </nav>
+    <div class="hdr-actions">
+      <button type="button" class="hb" id="thb" aria-label="تبديل الوضع الداكن والفاتح" aria-pressed="false">
+        <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path></svg>
+      </button>
+      <button type="button" class="hb" id="mdb" aria-label="تبديل نمط القائمة">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      </button>
+      <button type="button" class="langbtn" id="langbtn" aria-label="Switch to English">EN</button>
+      <a href="donate.html" class="btn" data-i18n="donate_now">❤ تبرع الآن</a>
+    </div>
+  </header>
+
+  <aside class="am" id="am" data-mode="rail" aria-label="القائمة الجانبية">
+    <nav class="am-list">
+      <a class="am-i on" href="#home" data-i18n-key="nav_home">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>
+        <span class="lb">الرئيسية</span>
+      </a>
+      <a class="am-i" href="#about" data-i18n-key="nav_about">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.5 0 4 1.7 4.5 4.5"/></svg>
+        <span class="lb">من نحن</span>
+      </a>
+      <a class="am-i" href="#team" data-i18n-key="nav_vision">
+        <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="lb">رؤيتنا</span>
+      </a>
+      <a class="am-i" href="#areas" data-i18n-key="nav_areas">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span class="lb">مجالاتنا</span>
+      </a>
+      <a class="am-i" href="campaigns.html" data-i18n-key="nav_campaigns">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>
+        <span class="lb">حملاتنا</span>
+      </a>
+      <a class="am-i" href="index.html#transparency" data-i18n-key="nav_transparency">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <span class="lb">الشفافية</span>
+      </a>
+      <a class="am-i" href="index.html#contact" data-i18n-key="nav_contact">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span class="lb">اتصل بنا</span>
+      </a>
+      <a class="am-i dnt" href="donate.html" data-i18n-key="donate_now">
+        <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8"/><path d="M12 8S10 3 7.5 4.5 8 8 12 8zm0 0s2-5 4.5-3.5S16 8 12 8z"/></svg>
+        <span class="lb">تبرع الآن</span>
+      </a>
+    </nav>
+    <button type="button" class="am-pin" id="amPin" aria-label="تثبيت أو طي القائمة">
+      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </aside>
+
+  <main>
+    <section class="hero2" id="home">
+      <div class="hw">
+        <div class="ht">
+          <span class="bdg" data-i18n="badge">✔ مؤسسة مرخّصة شبابية مجازة من وزارة الشباب والرياضة عام 2013، ترخيص م.ش.ر (9)، وفق قانون الشباب الفلسطيني الذي أُسِّس عام 2011</span>
+          <h1 data-i18n-html="hero_title">معاً نصنع <em>الأمل</em><br>يداً بيد نحو العطاء</h1>
+          <p data-i18n="hero_desc">متطوعي لمسة وفاء فلسطين: مؤسسة مجتمعية تعمل على توزيع الغذاء والكسوة ودعم الصحة ورعاية الأطفال في قطاع غزة.</p>
+          <div class="row">
+            <a href="donate.html" class="btn" data-i18n="donate_now">❤ تبرع الآن</a>
+            <a href="#about" class="btn bl2" data-i18n="about_btn">تعرّف علينا</a>
+          </div>
+          <ul class="chips">
+            <li data-i18n="chip1">إيصال ورسالة شكر</li>
+            <li data-i18n="chip2">توثيق بالصور</li>
+            <li data-i18n="chip3">تخصيص التبرع لحملتك</li>
+          </ul>
+        </div>
+        <div class="hv">
+          <div class="lg" tabindex="0" role="img" aria-label="شعار متطوعي لمسة وفاء فلسطين">
+            <img data-site-logo id="hi1" src="صور/logo.png" alt="شعار متطوعي لمسة وفاء فلسطين" data-i18n-alt="logo_alt">
+          </div>
+          <div class="fl"><b>20,000</b><span data-i18n="stat_ben">مستفيد</span></div>
+          <div class="gcard">
+            <div><small data-i18n="goal_label">هدف كل مبادرة</small><b id="gv" data-t="100000">$100,000</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="st2" aria-label="إحصائيات المؤسسة">
+      <div><div class="ic2"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/></svg></div><h3>20,000</h3><p data-i18n="stat_ben">مستفيد</p></div>
+      <div><div class="ic2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></div><h3>100</h3><p data-i18n="stat_proj">مشروع منجز</p></div>
+      <div><div class="ic2"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></div><h3>1,000</h3><p data-i18n="stat_vol">متطوع</p></div>
+      <div><div class="ic2"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0112 0c0 5.4-6 11-6 11z"/></svg></div><h3>20</h3><p data-i18n="stat_areas">منطقة مستهدفة</p></div>
+    </section>
+
+    <div class="mq" aria-hidden="true">
+      <div id="mqTrack">
+        <span>وفاء</span><span>أمل</span><span>عطاء</span><span>كرامة</span><span>تضامن</span><span>إنسانية</span><span>أثر</span>
+        <span>وفاء</span><span>أمل</span><span>عطاء</span><span>كرامة</span><span>تضامن</span><span>إنسانية</span><span>أثر</span>
+      </div>
+    </div>
+
+    <section class="about-sec" id="about" aria-labelledby="aboutHeading">
+      <div class="about-wrap">
+        <div class="about-copy">
+          <h2 id="aboutHeading" data-i18n="about_h1">من نحن</h2>
+          <p class="about-lead" data-i18n="about_lead">مركز متطوعي لمسة وفاء الشبابي هو مركز شبابي مجتمعي تأسس عام 2013 في قطاع غزة، يجمع بين تمكين الشباب وتنمية قدراتهم، وتنفيذ المبادرات الإنسانية والتنموية التي تخدم المجتمع وتستجيب لاحتياجات الأسر والفئات الأكثر احتياجاً.</p>
+          <h3 data-i18n="story_h2">قصتنا</h3>
+          <p data-i18n="story_p1">منذ تأسيس المركز عام 2013، انطلق من قناعة راسخة بأن الشباب هم ركيزة التغيير الإيجابي، وأن العمل التطوعي رسالة وفاء وانتماء ومسؤولية مجتمعية تتجاوز تقديم المساعدة العابرة إلى صناعة أثر حقيقي.</p>
+          <p data-i18n="story_p2">ومع تصاعد التحديات والظروف الإنسانية الصعبة في قطاع غزة، واصل المركز توجيه طاقات الشباب نحو خدمة الناس والوقوف إلى جانب الأسر المتضررة والفئات الأكثر احتياجاً، مع الحفاظ على كرامة الإنسان ووضعه في مقدمة الأولويات، وتوسيع نطاق العمل ليشمل الجوانب الإغاثية والتنموية والصحية والتعليمية والثقافية والرياضية.</p>
+          <div class="info-grid">
+            <div class="info-card" tabindex="0"><div class="info-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2"/></svg></div><small data-i18n="info_name_l">اسم المؤسسة</small><strong data-i18n="info_name_v">مركز متطوعي لمسة وفاء الشبابي</strong></div>
+            <div class="info-card" tabindex="0"><div class="info-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><small data-i18n="info_year_l">سنة التأسيس</small><strong data-i18n="info_year_v">2013</strong></div>
+            <div class="info-card" tabindex="0"><div class="info-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></div><small data-i18n="info_type_l">طبيعة العمل</small><strong data-i18n="info_type_v">مركز شبابي مجتمعي تطوعي وتنموي وإغاثي</strong></div>
+            <div class="info-card" tabindex="0"><div class="info-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0112 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></div><small data-i18n="info_area_l">النطاق الجغرافي</small><strong data-i18n="info_area_v">قطاع غزة</strong></div>
+          </div>
+        </div>
+        <div class="about-media">
+          <div class="about-frame">
+            <img src="صور/about-kids.jfif" alt="أنشطة متطوعي لمسة وفاء فلسطين مع الأطفال" data-i18n-alt="about_img_alt" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='صور/about-kids.png';}">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vision-sec" id="team" aria-labelledby="visionHeading">
+      <div class="vision-wrap">
+        <header class="vision-head">
+          <h2 id="visionHeading" data-i18n="v_title">متطوعي لمسة وفاء فلسطين</h2>
+          <p class="vision-sub" data-i18n="v_sub">منذ عام 2013... لمسة عطاء تصنع فرقاً</p>
+          <div class="vision-divider" aria-hidden="true"><span class="vision-diamond"></span></div>
+        </header>
+
+        <div class="vision-tabs" role="tablist" aria-label="محاور الرؤية">
+          <button type="button" class="vision-tab" role="tab" id="home-tab-vm" aria-controls="home-panel-vm" aria-selected="true" data-tab="vm" data-i18n="tab_vm">الرؤية والرسالة</button>
+          <button type="button" class="vision-tab" role="tab" id="home-tab-values" aria-controls="home-panel-values" aria-selected="false" data-tab="values" data-i18n="tab_values">القيم الجوهرية</button>
+          <button type="button" class="vision-tab" role="tab" id="home-tab-goals" aria-controls="home-panel-goals" aria-selected="false" data-tab="goals" data-i18n="tab_goals">الأهداف</button>
+          <button type="button" class="vision-tab" role="tab" id="home-tab-strat" aria-controls="home-panel-strat" aria-selected="false" data-tab="strat" data-i18n="tab_strat">الأهداف الاستراتيجية</button>
+        </div>
+
+        <div class="vision-panel" id="home-panel-vm" role="tabpanel" aria-labelledby="home-tab-vm">
+          <div class="v-grid-2">
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">1</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></div><h3 data-i18n="vm_v_t">الرؤية</h3><p data-i18n="vm_v_d">مجتمع متماسك وفاعل، يمتلك شبابه القدرة على المبادرة وصناعة التغيير الإيجابي، والمشاركة الفاعلة في التنمية المجتمعية والإنسانية.</p></article>
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">2</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8"/></svg></span></div><h3 data-i18n="vm_m_t">الرسالة</h3><p data-i18n="vm_m_d">ترسيخ ثقافة التطوع والعطاء، وتمكين الشباب وتطوير قدراتهم، وتنفيذ برامج ومبادرات إنسانية وتنموية تسهم في خدمة المجتمع وتحسين حياة الأسر والفئات الأكثر احتياجاً.</p></article>
+          </div>
+        </div>
+
+        <div class="vision-panel" id="home-panel-values" role="tabpanel" aria-labelledby="home-tab-values" hidden>
+          <div class="v-grid-3">
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">1</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></span></div><h4 data-i18n="val1_t">الوفاء والانتماء</h4><p data-i18n="val1_d">الالتزام الصادق تجاه المجتمع والإنسان بوصف التطوع مسؤولية لا مجرد مبادرة عابرة.</p></article>
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">2</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c.4-3 2.6-4.5 6-4.5s5.6 1.5 6 4.5"/><circle cx="17.5" cy="9.5" r="2.2"/><path d="M16 14.5c2.2 0 3.8 1.2 4.3 3.5"/></svg></span></div><h4 data-i18n="val2_t">العطاء والتكافل</h4><p data-i18n="val2_d">الوقوف إلى جانب الأسر المتضررة والفئات الأكثر احتياجاً وتعزيز روح التضامن.</p></article>
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">3</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.8.6 1.3 1.4 1.5 2.1h4c.2-.7.7-1.5 1.5-2.1A6 6 0 0012 3z"/></svg></span></div><h4 data-i18n="val3_t">التمكين والمبادرة</h4><p data-i18n="val3_d">تحفيز الشباب على الابتكار والمبادرة وتنمية قدراتهم القيادية والمهنية.</p></article>
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">4</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span></div><h4 data-i18n="val4_t">الكرامة الإنسانية</h4><p data-i18n="val4_d">صون كرامة الإنسان وتلبية احتياجاته الأساسية دون تمييز.</p></article>
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">5</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></span></div><h4 data-i18n="val5_t">الشراكة والاستدامة</h4><p data-i18n="val5_d">بناء علاقات تعاون فاعلة مع المجتمع والداعمين لضمان استمرار الأثر.</p></article>
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">6</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span></div><h4 data-i18n="val6_t">المصداقية والمسؤولية</h4><p data-i18n="val6_d">إدارة المبادرات بوضوح ومهنية والعمل على توجيه الدعم لمستحقيه.</p></article>
+          </div>
+        </div>
+
+        <div class="vision-panel" id="home-panel-goals" role="tabpanel" aria-labelledby="home-tab-goals" hidden>
+          <div class="v-grid-3">
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">1</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span></div><h4 data-i18n="g1">تأهيل الكوادر الشبابية وتنمية قدراتهم وتطوير مهاراتهم العقلية</h4></article>
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">2</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 18l-5.9 3 1.2-6.5L2.5 9.9l6.6-.9z"/></svg></span></div><h4 data-i18n="g2">إعداد قيادات شبابية مميزة وقوية</h4></article>
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">3</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></span></div><h4 data-i18n="g3">تعزيز ثقافة العمل التطوعي</h4></article>
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">4</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c.4-3 2.6-4.5 6-4.5s5.6 1.5 6 4.5"/><circle cx="17.5" cy="9.5" r="2.2"/><path d="M16 14.5c2.2 0 3.8 1.2 4.3 3.5"/></svg></span></div><h4 data-i18n="g4">تعزيز المشاركة المجتمعية وتقوية قدراتهم</h4></article>
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">5</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></span></div><h4 data-i18n="g5">تنمية ثقافة العمل الجماعي وتنمية روح التعاون المشترك</h4></article>
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">6</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.8.6 1.3 1.4 1.5 2.1h4c.2-.7.7-1.5 1.5-2.1A6 6 0 0012 3z"/></svg></span></div><h4 data-i18n="g6">البحث والابتكار من أجل التطوير الدائم والمستمر</h4></article>
+            <article class="v-card" tabindex="0"><span class="v-num" aria-hidden="true">7</span><div class="v-top"><span class="v-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span></div><h4 data-i18n="g7">خدمة المجتمع وتلبية احتياجاتهم الحياتية</h4></article>
+          </div>
+        </div>
+
+        <div class="vision-panel" id="home-panel-strat" role="tabpanel" aria-labelledby="home-tab-strat" hidden>
+          <div class="v-grid-strat">
+            <article class="v-strat-card" tabindex="0"><span class="v-strat-badge">1</span><p data-i18n="s1">نشر ثقافة التطوع والمسؤولية المجتمعية بين الشباب.</p></article>
+            <article class="v-strat-card" tabindex="0"><span class="v-strat-badge">2</span><p data-i18n="s2">تأهيل الشباب وتنمية مهاراتهم الشخصية والمهنية والقيادية لتعزيز جاهزيتهم وسهولة اندماجهم في سوق العمل والمجتمع.</p></article>
+            <article class="v-strat-card" tabindex="0"><span class="v-strat-badge">3</span><p data-i18n="s3">دعم الأسر المتضررة والفئات الأكثر احتياجاً وتخفيف الأعباء المعيشية عنها عبر مبادرات إنسانية ومجتمعية.</p></article>
+            <article class="v-strat-card" tabindex="0"><span class="v-strat-badge">4</span><p data-i18n="s4">إشراك الشباب في تصميم وتنفيذ المبادرات التي تستجيب للاحتياجات الفعلية للمجتمع.</p></article>
+            <article class="v-strat-card full-span" tabindex="0"><span class="v-strat-badge">5</span><p data-i18n="s5">تعزيز استدامة البرامج من خلال تنويع الدعم وتوسيع الشراكات.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="areas-home-sec" id="areas" aria-labelledby="areasHomeHeading">
+      <div class="areas-wrap">
+        <header class="areas-head">
+          <h2 id="areasHomeHeading" data-i18n="areas_title">ماذا نقدم للشباب والمجتمع؟</h2>
+          <div class="areas-divider" aria-hidden="true"><span class="areas-diamond"></span></div>
+        </header>
+
+        <div class="areas-grid">
+          <article class="area-card" tabindex="0">
+            <h3 data-i18n="a_comm_t">للمجتمع والأسر المحتاجة</h3>
+            <p data-i18n="a_comm_d">مبادرات إغاثية ومجتمعية تسهم في مساندة المتضررين وتلبية الاحتياجات الأساسية وتعزيز التكافل.</p>
+          </article>
+
+          <article class="area-card" tabindex="0">
+            <h3 data-i18n="a_youth_t">للشباب</h3>
+            <p data-i18n="a_youth_d">مساحات للمبادرة والمشاركة المجتمعية، وبرامج للتدريب والتأهيل وبناء القدرات القيادية والمهنية، ودعم المبادرات والمشاريع الصغيرة.</p>
+          </article>
+
+          <article class="area-card full-span" tabindex="0">
+            <h3 data-i18n="a_sust_t">الاستدامة والتطوير</h3>
+            <p data-i18n="a_sust_d">يعمل المركز على بناء نموذج عمل مستدام عبر تنويع مصادر الدعم، وتوسيع الشراكات المجتمعية، وتنفيذ حملات تعريفية وإعلامية تستقطب الداعمين وتدعم استمرارية البرامج وتوسيع وصولها إلى مزيد من المستفيدين.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="fab">
+    <button class="up" id="up" type="button" aria-label="العودة للأعلى" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0b4f82" stroke-width="2.4"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <a class="wa" href="https://wa.me/972599626686" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3zm4.6 12.4c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .5.4l.8 1.9c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+    </a>
+  </div>
+
+  <footer id="siteFooter">
+    <div class="fg">
+      <div><h4 data-i18n="ft_about_h">عن المؤسسة</h4><p data-i18n="ft_about_p">متطوعي لمسة وفاء فلسطين مؤسسة مرخّصة شبابية مجازة من وزارة الشباب والرياضة عام 2013 ترخيص م.ش.ر (9).</p></div>
+      <div><h4 data-i18n="ft_pol_h">سياساتنا</h4><a href="policies.html#privacy" data-i18n="ft_priv">سياسة الخصوصية</a><a href="policies.html#terms" data-i18n="ft_terms">شروط الاستخدام</a><a href="policies.html#policy" data-i18n="ft_don_pol">سياسة التبرع</a></div>
+      <div><h4 data-i18n="ft_con_h">تواصل معنا</h4><a href="mailto:lamsetwafa.org@gmail.com">✉ lamsetwafa.org@gmail.com</a><a href="tel:+972599626686" dir="ltr">☎ +972 599 626 686</a><p data-i18n="ft_loc">📍 غزة، فلسطين</p></div>
+    </div>
+    <div class="fb" data-i18n="ft_copy">© 2026 متطوعي لمسة وفاء فلسطين · lamsetwafa.org · جميع الحقوق محفوظة</div>
+  </footer>
+
+  <script>
+    (() => {
+      const SITE_LOGO_SRC = "صور/logo.png";
+      document.querySelectorAll("[data-site-logo]").forEach((img) => {
+        if (img.getAttribute("src") !== SITE_LOGO_SRC) img.setAttribute("src", SITE_LOGO_SRC);
+      });
+
+      const preloader = document.getElementById("preloader");
+      const hidePreloader = () => {
+        if (!preloader || preloader.classList.contains("hide")) return;
+        preloader.classList.add("hide");
+        document.body.classList.remove("preloading");
+      };
+      window.addEventListener("load", () => setTimeout(hidePreloader, 1200), { once: true });
+      setTimeout(hidePreloader, 2500);
+
+      const H = document.documentElement;
+      const metaD = document.querySelector('meta[name="description"]');
+      const sp = document.getElementById("sp");
+      const up = document.getElementById("up");
+      const hdr = document.getElementById("siteHeader");
+      const thb = document.getElementById("thb");
+      const themeIcon = document.getElementById("themeIcon");
+      const am = document.getElementById("am");
+      const mdb = document.getElementById("mdb");
+      const pin = document.getElementById("amPin");
+      const langbtn = document.getElementById("langbtn");
+
+      let peekTimer = null;
+      hdr?.addEventListener("pointerenter", () => {
+        hdr.classList.add("header-peek");
+        clearTimeout(peekTimer);
+        peekTimer = setTimeout(() => hdr.classList.remove("header-peek"), 20000);
+      });
+
+      const I18N = {
+        ar: {
+          title: "مركز التبرع الرسمي | متطوعي لمسة وفاء فلسطين",
+          meta: "الموقع الرسمي لمتطوعي لمسة وفاء فلسطين: حملات إغاثية وتعليمية وصحية في قطاع غزة.",
+          logo_alt: "شعار متطوعي لمسة وفاء فلسطين",
+          about_img_alt: "أنشطة متطوعي لمسة وفاء فلسطين مع الأطفال",
+          brand: "متطوعي لمسة وفاء<br>فلسطين",
+          donate_now: "❤ تبرع الآن",
+          about_btn: "تعرّف علينا",
+          badge: "✔ مؤسسة مرخّصة شبابية مجازة من وزارة الشباب والرياضة عام 2013، ترخيص م.ش.ر (9)، وفق قانون الشباب الفلسطيني الذي أُسِّس عام 2011",
+          hero_title: "معاً نصنع <em>الأمل</em><br>يداً بيد نحو العطاء",
+          hero_desc: "متطوعي لمسة وفاء فلسطين: مؤسسة مجتمعية تعمل على توزيع الغذاء والكسوة ودعم الصحة ورعاية الأطفال في قطاع غزة.",
+          chip1: "إيصال ورسالة شكر", chip2: "توثيق بالصور", chip3: "تخصيص التبرع لحملتك",
+          goal_label: "هدف كل مبادرة", stat_ben: "مستفيد", stat_proj: "مشروع منجز", stat_vol: "متطوع", stat_areas: "منطقة مستهدفة",
+          about_h1: "من نحن",
+          about_lead: "مركز متطوعي لمسة وفاء الشبابي هو مركز شبابي مجتمعي تأسس عام 2013 في قطاع غزة، يجمع بين تمكين الشباب وتنمية قدراتهم، وتنفيذ المبادرات الإنسانية والتنموية التي تخدم المجتمع وتستجيب لاحتياجات الأسر والفئات الأكثر احتياجاً.",
+          story_h2: "قصتنا",
+          story_p1: "منذ تأسيس المركز عام 2013، انطلق من قناعة راسخة بأن الشباب هم ركيزة التغيير الإيجابي، وأن العمل التطوعي رسالة وفاء وانتماء ومسؤولية مجتمعية تتجاوز تقديم المساعدة العابرة إلى صناعة أثر حقيقي.",
+          story_p2: "ومع تصاعد التحديات والظروف الإنسانية الصعبة في قطاع غزة، واصل المركز توجيه طاقات الشباب نحو خدمة الناس والوقوف إلى جانب الأسر المتضررة والفئات الأكثر احتياجاً، مع الحفاظ على كرامة الإنسان ووضعه في مقدمة الأولويات، وتوسيع نطاق العمل ليشمل الجوانب الإغاثية والتنموية والصحية والتعليمية والثقافية والرياضية.",
+          info_name_l: "اسم المؤسسة", info_name_v: "مركز متطوعي لمسة وفاء الشبابي",
+          info_year_l: "سنة التأسيس", info_year_v: "2013",
+          info_type_l: "طبيعة العمل", info_type_v: "مركز شبابي مجتمعي تطوعي وتنموي وإغاثي",
+          info_area_l: "النطاق الجغرافي", info_area_v: "قطاع غزة",
+          v_title: "متطوعي لمسة وفاء فلسطين", v_sub: "منذ عام 2013... لمسة عطاء تصنع فرقاً",
+          tab_vm: "الرؤية والرسالة", tab_values: "القيم الجوهرية", tab_goals: "الأهداف", tab_strat: "الأهداف الاستراتيجية",
+          vm_v_t: "الرؤية", vm_v_d: "مجتمع متماسك وفاعل، يمتلك شبابه القدرة على المبادرة وصناعة التغيير الإيجابي، والمشاركة الفاعلة في التنمية المجتمعية والإنسانية.",
+          vm_m_t: "الرسالة", vm_m_d: "ترسيخ ثقافة التطوع والعطاء، وتمكين الشباب وتطوير قدراتهم، وتنفيذ برامج ومبادرات إنسانية وتنموية تسهم في خدمة المجتمع وتحسين حياة الأسر والفئات الأكثر احتياجاً.",
+          val1_t: "الوفاء والانتماء", val1_d: "الالتزام الصادق تجاه المجتمع والإنسان بوصف التطوع مسؤولية لا مجرد مبادرة عابرة.",
+          val2_t: "العطاء والتكافل", val2_d: "الوقوف إلى جانب الأسر المتضررة والفئات الأكثر احتياجاً وتعزيز روح التضامن.",
+          val3_t: "التمكين والمبادرة", val3_d: "تحفيز الشباب على الابتكار والمبادرة وتنمية قدراتهم القيادية والمهنية.",
+          val4_t: "الكرامة الإنسانية", val4_d: "صون كرامة الإنسان وتلبية احتياجاته الأساسية دون تمييز.",
+          val5_t: "الشراكة والاستدامة", val5_d: "بناء علاقات تعاون فاعلة مع المجتمع والداعمين لضمان استمرار الأثر.",
+          val6_t: "المصداقية والمسؤولية", val6_d: "إدارة المبادرات بوضوح ومهنية والعمل على توجيه الدعم لمستحقيه.",
+          g1: "تأهيل الكوادر الشبابية وتنمية قدراتهم وتطوير مهاراتهم العقلية",
+          g2: "إعداد قيادات شبابية مميزة وقوية",
+          g3: "تعزيز ثقافة العمل التطوعي",
+          g4: "تعزيز المشاركة المجتمعية وتقوية قدراتهم",
+          g5: "تنمية ثقافة العمل الجماعي وتنمية روح التعاون المشترك",
+          g6: "البحث والابتكار من أجل التطوير الدائم والمستمر",
+          g7: "خدمة المجتمع وتلبية احتياجاتهم الحياتية",
+          s1: "نشر ثقافة التطوع والمسؤولية المجتمعية بين الشباب.",
+          s2: "تأهيل الشباب وتنمية مهاراتهم الشخصية والمهنية والقيادية لتعزيز جاهزيتهم وسهولة اندماجهم في سوق العمل والمجتمع.",
+          s3: "دعم الأسر المتضررة والفئات الأكثر احتياجاً وتخفيف الأعباء المعيشية عنها عبر مبادرات إنسانية ومجتمعية.",
+          s4: "إشراك الشباب في تصميم وتنفيذ المبادرات التي تستجيب للاحتياجات الفعلية للمجتمع.",
+          s5: "تعزيز استدامة البرامج من خلال تنويع الدعم وتوسيع الشراكات.",
+          areas_title: "ماذا نقدم للشباب والمجتمع؟",
+          a_comm_t: "للمجتمع والأسر المحتاجة",
+          a_comm_d: "مبادرات إغاثية ومجتمعية تسهم في مساندة المتضررين وتلبية الاحتياجات الأساسية وتعزيز التكافل.",
+          a_youth_t: "للشباب",
+          a_youth_d: "مساحات للمبادرة والمشاركة المجتمعية، وبرامج للتدريب والتأهيل وبناء القدرات القيادية والمهنية، ودعم المبادرات والمشاريع الصغيرة.",
+          a_sust_t: "الاستدامة والتطوير",
+          a_sust_d: "يعمل المركز على بناء نموذج عمل مستدام عبر تنويع مصادر الدعم، وتوسيع الشراكات المجتمعية، وتنفيذ حملات تعريفية وإعلامية تستقطب الداعمين وتدعم استمرارية البرامج وتوسيع وصولها إلى مزيد من المستفيدين.",
+          nav_home: "الرئيسية", nav_about: "من نحن", nav_vision: "رؤيتنا", nav_areas: "مجالاتنا", nav_campaigns: "حملاتنا", nav_transparency: "الشفافية", nav_contact: "اتصل بنا",
+          mq: ["وفاء", "أمل", "عطاء", "كرامة", "تضامن", "إنسانية", "أثر"],
+          ft_about_h: "عن المؤسسة", ft_about_p: "متطوعي لمسة وفاء فلسطين مؤسسة مرخّصة شبابية مجازة من وزارة الشباب والرياضة عام 2013 ترخيص م.ش.ر (9).",
+          ft_pol_h: "سياساتنا", ft_priv: "سياسة الخصوصية", ft_terms: "شروط الاستخدام", ft_don_pol: "سياسة التبرع",
+          ft_con_h: "تواصل معنا", ft_loc: "📍 غزة، فلسطين",
+          ft_copy: "© 2026 متطوعي لمسة وفاء فلسطين · lamsetwafa.org · جميع الحقوق محفوظة",
+          lang_btn: "EN", lang_aria: "Switch to English"
+        },
+        en: {
+          title: "Lamset Wafa Volunteers – Palestine | Official Donation Center",
+          meta: "The official website of Lamset Wafa Volunteers – Palestine: relief, education, and health campaigns in the Gaza Strip.",
+          logo_alt: "Lamset Wafa Volunteers Palestine Logo",
+          about_img_alt: "Lamset Wafa Volunteers Palestine children activities",
+          brand: "Lamset Wafa<br>Volunteers",
+          donate_now: "❤ Donate Now",
+          about_btn: "About Us",
+          badge: "✔ Licensed youth foundation approved by the Ministry of Youth & Sports (2013), reg. M.S.R (9), under Palestinian Youth Law (2011)",
+          hero_title: "Together We Create <em>Hope</em><br>Hand in Hand Toward Giving",
+          hero_desc: "Lamset Wafa Volunteers – Palestine: a community organization delivering food, clothing, healthcare, and child support in Gaza.",
+          chip1: "Receipt & Thank-You Note", chip2: "Photo Documentation", chip3: "Dedicated Campaign Giving",
+          goal_label: "Initiative Goal", stat_ben: "Beneficiaries", stat_proj: "Projects", stat_vol: "Volunteers", stat_areas: "Areas Covered",
+          about_h1: "About Us",
+          about_lead: "Lamset Wafa Youth Volunteers Center is a community youth center founded in 2013 in the Gaza Strip, uniting youth empowerment and capacity building with humanitarian and development initiatives serving families in need.",
+          story_h2: "Our Story",
+          story_p1: "Since its founding in 2013, the center has built on the belief that youth are pillars of positive change and that volunteerism is a mission of loyalty and social responsibility that creates lasting impact.",
+          story_p2: "Amid growing humanitarian challenges in Gaza, the center continues to channel youth energy into serving affected families while upholding human dignity and expanding across relief, development, health, education, culture, and sports.",
+          info_name_l: "Organization Name", info_name_v: "Lamset Wafa Youth Volunteers Center",
+          info_year_l: "Founded", info_year_v: "2013",
+          info_type_l: "Nature of Work", info_type_v: "Youth community, volunteer, development & relief center",
+          info_area_l: "Geographic Scope", info_area_v: "Gaza Strip",
+          v_title: "Lamset Wafa Volunteers – Palestine", v_sub: "Since 2013... a touch of giving that makes a difference",
+          tab_vm: "Vision & Mission", tab_values: "Core Values", tab_goals: "Goals", tab_strat: "Strategic Goals",
+          vm_v_t: "Vision", vm_v_d: "A cohesive, active community whose youth have the power to initiate positive change and contribute to social and humanitarian development.",
+          vm_m_t: "Mission", vm_m_d: "Consolidating volunteerism and giving, empowering youth, and delivering humanitarian and development initiatives that improve lives.",
+          val1_t: "Loyalty & Belonging", val1_d: "Sincere commitment to society and humanity as an ongoing responsibility.",
+          val2_t: "Giving & Solidarity", val2_d: "Standing with affected families and strengthening community solidarity.",
+          val3_t: "Empowerment & Initiative", val3_d: "Encouraging youth innovation, leadership, and professional growth.",
+          val4_t: "Human Dignity", val4_d: "Preserving human dignity and meeting basic needs without discrimination.",
+          val5_t: "Partnership & Sustainability", val5_d: "Building lasting partnerships with communities and supporters.",
+          val6_t: "Credibility & Accountability", val6_d: "Managing initiatives transparently and directing aid to those in need.",
+          g1: "Qualifying youth cadres and developing their capacities and mental skills",
+          g2: "Preparing distinguished and strong youth leaders",
+          g3: "Promoting a culture of volunteer work",
+          g4: "Strengthening community participation and capacities",
+          g5: "Developing teamwork and collaborative spirit",
+          g6: "Research and innovation for continuous improvement",
+          g7: "Serving the community and meeting daily needs",
+          s1: "Spreading a culture of volunteerism and social responsibility among youth.",
+          s2: "Qualifying youth and building personal, professional, and leadership skills.",
+          s3: "Supporting affected families and easing living burdens through humanitarian initiatives.",
+          s4: "Engaging youth in designing and executing community-driven initiatives.",
+          s5: "Enhancing program sustainability by diversifying support and expanding partnerships.",
+          areas_title: "What Do We Offer Youth & Community?",
+          a_comm_t: "For Community & Families in Need",
+          a_comm_d: "Relief and community initiatives supporting affected families, meeting basic needs, and strengthening solidarity.",
+          a_youth_t: "For Youth",
+          a_youth_d: "Spaces for initiative and civic participation, training and capacity-building programs, and support for youth projects.",
+          a_sust_t: "Sustainability & Development",
+          a_sust_d: "Building a sustainable model by diversifying funding, expanding partnerships, and running outreach campaigns to sustain impact.",
+          nav_home: "Home", nav_about: "About Us", nav_vision: "Vision", nav_areas: "Areas", nav_campaigns: "Campaigns", nav_transparency: "Transparency", nav_contact: "Contact",
+          mq: ["Loyalty", "Hope", "Giving", "Dignity", "Solidarity", "Humanity", "Impact"],
+          ft_about_h: "About Us", ft_about_p: "Lamset Wafa Volunteers – Palestine is a licensed youth foundation approved in 2013 under reg. M.S.R (9).",
+          ft_pol_h: "Policies", ft_priv: "Privacy Policy", ft_terms: "Terms of Use", ft_don_pol: "Donation Policy",
+          ft_con_h: "Contact Us", ft_loc: "📍 Gaza, Palestine",
+          ft_copy: "© 2026 Lamset Wafa Volunteers Palestine · lamsetwafa.org · All rights reserved",
+          lang_btn: "عربي", lang_aria: "التبديل إلى العربية"
+        }
+      };
+
+      const vTabs = [...document.querySelectorAll(".vision-tab")];
+      const vPanels = Object.fromEntries(
+        [...document.querySelectorAll(".vision-panel")].map((p) => [p.id.replace("home-panel-", ""), p])
+      );
+
+      const activateVisionTab = (key) => {
+        vTabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === key)));
+        Object.entries(vPanels).forEach(([k, p]) => { if (p) p.hidden = k !== key; });
+      };
+      vTabs.forEach((t) => t.addEventListener("click", () => activateVisionTab(t.dataset.tab)));
+
+      const syncThemeIcon = () => {
+        const isDark = H.dataset.mode === "dark";
+        if (themeIcon) {
+          themeIcon.innerHTML = isDark
+            ? '<circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>'
+            : '<path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path>';
+        }
+        thb?.setAttribute("aria-pressed", String(isDark));
+      };
+
+      const setColorMode = (mode) => {
+        const m = mode === "dark" ? "dark" : "light";
+        if (m === "dark") H.dataset.mode = "dark"; else delete H.dataset.mode;
+        try { localStorage.setItem("lw_color_mode", m); } catch (_) {}
+        syncThemeIcon();
+      };
+
+      const applyLang = (lang) => {
+        const l = lang === "en" ? "en" : "ar";
+        const d = I18N[l];
+        H.lang = l; H.dir = l === "en" ? "ltr" : "rtl";
+        document.title = d.title;
+        if (metaD) metaD.content = d.meta;
+        document.querySelectorAll("[data-i18n]").forEach((el) => { if (d[el.dataset.i18n] !== undefined) el.textContent = d[el.dataset.i18n]; });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (d[el.dataset.i18nHtml] !== undefined) el.innerHTML = d[el.dataset.i18nHtml]; });
+        document.querySelectorAll("[data-i18n-alt]").forEach((el) => { if (d[el.dataset.i18nAlt] !== undefined) el.alt = d[el.dataset.i18nAlt]; });
+        document.querySelectorAll("[data-i18n-key]").forEach((el) => {
+          const k = el.dataset.i18nKey;
+          const lb = el.querySelector(".lb");
+          if (lb && d[k]) lb.textContent = d[k];
+          if (d[k]) el.setAttribute("aria-label", d[k]);
+        });
+        const mqTrack = document.getElementById("mqTrack");
+        if (mqTrack) mqTrack.innerHTML = [...d.mq, ...d.mq].map((w) => `<span>${w}</span>`).join("");
+        if (langbtn) { langbtn.textContent = d.lang_btn; langbtn.setAttribute("aria-label", d.lang_aria); }
+        try { localStorage.setItem("lw_lang", l); } catch (_) {}
+      };
+
+      const navLinks = [...document.querySelectorAll(".am-i[href^='#']")];
+      const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      const syncActiveNav = () => {
+        const pos = window.scrollY + 180;
+        let current = sections[0]?.id || "home";
+        for (const sec of sections) { if (sec.offsetTop <= pos) current = sec.id; }
+        document.querySelectorAll(".am-i").forEach((a) => {
+          const href = a.getAttribute("href") || "";
+          a.classList.toggle("on", href === `#${current}`);
+        });
+      };
+
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        const hash = link.getAttribute("href");
+        if (!hash || hash === "#") return;
+        const target = document.querySelector(hash);
+        if (!target) return;
+        e.preventDefault();
+        hidePreloader();
+        const headerH = (hdr?.offsetHeight || 76) + 16;
+        const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH);
+        window.scrollTo({ top, behavior: "auto" });
+        try { history.replaceState(null, "", hash); } catch (_) {}
+        syncActiveNav();
+      });
+
+      const setMode = (mode) => {
+        if (!am) return;
+        am.dataset.mode = mode;
+        document.body.classList.toggle("side-open", mode === "side");
+        try { localStorage.setItem("lw_rail_mode", mode); } catch (_) {}
+      };
+
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (sp) sp.style.width = `${h > 0 ? (y / h) * 100 : 0}%`;
+        if (up) up.classList.toggle("on", y > 400);
+        syncActiveNav();
+      }, { passive: true });
+
+      thb?.addEventListener("click", () => setColorMode(H.dataset.mode === "dark" ? "light" : "dark"));
+      mdb?.addEventListener("click", () => setMode(am?.dataset.mode === "side" ? "rail" : "side"));
+      pin?.addEventListener("click", () => setMode(am?.dataset.mode === "side" ? "rail" : "side"));
+      langbtn?.addEventListener("click", () => applyLang(H.lang === "en" ? "ar" : "en"));
+
+      try {
+        const savedColor = localStorage.getItem("lw_color_mode");
+        if (savedColor === "dark" || savedColor === "light") setColorMode(savedColor);
+        const savedMode = localStorage.getItem("lw_rail_mode");
+        if (savedMode === "rail" || savedMode === "side") setMode(savedMode);
+        const initLang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lw_lang") || "ar";
+        applyLang(initLang);
+      } catch (_) {
+        applyLang("ar");
+      }
+      syncActiveNav();
+    })();
+  </script>
+</body>
+</html>

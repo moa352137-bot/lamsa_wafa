@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f82">
+  <meta name="description" content="الموقع الرسمي لمتطوعي لمسة وفاء فلسطين: حملات إغاثية وتعليمية وصحية في قطاع غزة.">
+  <title>مركز التبرع الرسمي | متطوعي لمسة وفاء فلسطين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --b: #0288d1;
+      --bl: #4fc3f7;
+      --bd: #0b4f82;
+      --hd: #063559;
+      --hh: #031320;
+      --ac: #c46f00;
+      --bg: #f3f9fd;
+      --sf: #ffffff;
+      --t0: #eaf6fd;
+      --t1: #e1f5fe;
+      --bo: #c7e1f2;
+      --gray: #0f2436;
+      --dot: #b9dcf1;
+      --gold: #ffb547;
+      --gold-l: #ffc766;
+      --gold-d: #ffa21f;
+      --gold2: #ffd98a;
+      --ftd: #072f4d;
+      --br: 2, 136, 209;
+      --dr: 11, 79, 130;
+      --gr: 255, 181, 71;
+      --hr: 159, 208, 238;
+      --hdr: linear-gradient(180deg, rgba(243, 249, 253, .92), rgba(255, 255, 255, .74));
+      --glass: rgba(255, 255, 255, .86);
+      --sh: 0 10px 30px rgba(var(--dr), .12);
+      --bdg-bg: linear-gradient(135deg, #0288d1, #38b6f0);
+      --bdg-fg: #ffffff;
+      --bdg-border: rgba(255, 255, 255, .45);
+      --bdg-shadow: 0 10px 24px rgba(2, 136, 209, .32);
+      --ft-light-bg: linear-gradient(180deg, #0f76b8, #0a5a8f);
+      --stat-blend: rgba(255, 255, 255, .64);
+      --warm-tint: rgba(255, 224, 178, .26);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --ease: cubic-bezier(.2, .7, .2, 1);
+      --spring: cubic-bezier(.22, 1.28, .36, 1);
+
+      --fx-ease: cubic-bezier(.22, .61, .36, 1);
+      --fx-fast: 180ms;
+      --fx-med: 300ms;
+      --fx-gold-glow: rgba(255, 181, 71, .26);
+      --fx-blue-glow: rgba(2, 136, 209, .14);
+      --fx-mx: 50%;
+      --fx-my: 50%;
+      color-scheme: light;
+    }
+
+    html[data-mode="dark"] {
+      --b: #29b6f6;
+      --bl: #81d4fa;
+      --bd: #062944;
+      --hd: #b7e9ff;
+      --hh: #ffffff;
+      --ac: #ffc766;
+      --bg: #07131d;
+      --sf: #0d1f2e;
+      --t0: #0a1926;
+      --t1: #102a3f;
+      --bo: #1d3d57;
+      --gray: #e3f4ff;
+      --dot: #1f425d;
+      --ftd: #040d14;
+      --br: 41, 182, 246;
+      --dr: 0, 0, 0;
+      --hr: 41, 182, 246;
+      --hdr: linear-gradient(180deg, rgba(7, 19, 29, .92), rgba(13, 31, 46, .76));
+      --glass: rgba(13, 31, 46, .88);
+      --sh: 0 14px 34px rgba(0, 0, 0, .45);
+      --bdg-bg: linear-gradient(135deg, #0c5d93, #29b6f6);
+      --bdg-fg: #ffffff;
+      --bdg-border: rgba(129, 212, 250, .4);
+      --bdg-shadow: 0 10px 24px rgba(0, 0, 0, .38);
+      --stat-blend: rgba(13, 31, 46, .68);
+      --warm-tint: rgba(255, 181, 71, .12);
+      --fx-gold-glow: rgba(255, 199, 102, .22);
+      --fx-blue-glow: rgba(0, 0, 0, .42);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', 'Inter', Tahoma, sans-serif; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      background: var(--bg);
+      color: var(--hh);
+      line-height: 1.8;
+      overflow-x: clip;
+      padding-right: 88px;
+      transition: background .3s var(--ease), color .3s var(--ease), padding .35s var(--ease);
+    }
+    body.side-open { padding-right: 244px; }
+    body.preloading { overflow: hidden; }
+    section[id], footer[id] { scroll-margin-top: 96px; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    #sp { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--b), var(--gold)); z-index: 3000; pointer-events: none; }
+
+    #preloader {
+      position: fixed; inset: 0; z-index: 5000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(56, 182, 240, .28), transparent 46%),
+        radial-gradient(circle at 50% 50%, #0d69a8 0%, #074675 56%, #032643 100%);
+      transition: opacity .65s var(--ease), visibility .65s var(--ease);
+    }
+    #preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; display: none; }
+    .pre-ring-wrap { position: relative; width: 136px; height: 136px; display: grid; place-items: center; }
+    .pre-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--gold) 0deg 115deg, rgba(255, 255, 255, .14) 115deg 245deg, var(--bl) 245deg 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      animation: preSpin 1.35s linear infinite;
+    }
+    .pre-logo { position: relative; z-index: 1; width: 108px; height: 108px; border-radius: 50%; background: #ffffff; padding: 8px; display: grid; place-items: center; box-shadow: 0 12px 30px rgba(0, 0, 0, .28); }
+    .pre-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .pre-bar { position: relative; width: min(280px, 68vw); height: 3px; border-radius: 999px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+    .pre-bar::after { content: ""; position: absolute; inset: 0; width: 48%; border-radius: 999px; background: linear-gradient(90deg, var(--bl), var(--gold), var(--bl)); animation: preBar 1.45s var(--ease) infinite; }
+    .pre-greet { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; color: #f4faff; font-weight: 800; letter-spacing: .3px; text-shadow: 0 2px 12px rgba(0, 0, 0, .25); }
+    .pre-greet .ar { font-family: 'Reem Kufi', 'Cairo', sans-serif; font-size: 1.45rem; }
+    .pre-greet .sep { color: var(--gold); font-size: 1.1rem; }
+    .pre-greet .en { font-family: 'Poppins', 'Inter', sans-serif; font-size: 1.15rem; color: #e3f4ff; }
+    @keyframes preSpin { to { transform: rotate(360deg); } }
+    @keyframes preBar { 0% { transform: translateX(-110%); } 50% { transform: translateX(120%); } 100% { transform: translateX(230%); } }
+
+    header.site-header {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--hdr); padding: 10px 4%;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 8px 26px rgba(var(--dr), .05);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      min-height: 76px;
+      border-bottom: 1px solid rgba(var(--br), .08);
+    }
+    .hdr-brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; flex-shrink: 1; }
+    .hdr-section-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(var(--br), .1); border: 1px solid rgba(var(--br), .22);
+      color: var(--hd); font-size: .82rem; font-weight: 800; white-space: nowrap;
+      transition: background var(--fx-fast) var(--fx-ease), border-color var(--fx-fast) var(--fx-ease), transform var(--fx-fast) var(--fx-ease);
+    }
+    .hdr-section-pill:hover {
+      background: rgba(var(--br), .16);
+      border-color: rgba(var(--gr), .65);
+      transform: translateY(-1px);
+    }
+    .hdr-nav { display: flex; align-items: center; gap: 4px; margin-inline: 8px; }
+    .hdr-nav a {
+      position: relative;
+      padding: 6px 11px; border-radius: 999px; font-size: .86rem; font-weight: 800;
+      color: var(--hd); white-space: nowrap;
+      transition: background var(--fx-fast) var(--fx-ease), color var(--fx-fast) var(--fx-ease), transform var(--fx-fast) var(--fx-ease);
+    }
+    .hdr-nav a::after {
+      content: "";
+      position: absolute;
+      inset-inline: 10px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--b));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--fx-med) var(--fx-ease);
+    }
+    .hdr-nav a:hover,
+    .hdr-nav a:focus-visible,
+    .hdr-nav a.is-current {
+      background: rgba(var(--br), .14);
+      color: var(--b);
+      transform: translateY(-1px);
+    }
+    .hdr-nav a:hover::after,
+    .hdr-nav a:focus-visible::after,
+    .hdr-nav a.is-current::after {
+      transform: scaleX(1);
+    }
+    @media (max-width: 1120px) { .hdr-nav { display: none; } }
+
+    .logo {
+      display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--hd);
+      font-weight: 900; font-size: .98rem; line-height: 1.22; padding: 4px 6px; border-radius: 999px;
+      margin-inline-end: 6px;
+      transition: transform var(--fx-fast) var(--fx-ease), color var(--fx-fast) var(--fx-ease);
+    }
+    .logo span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .logo img {
+      width: 54px; height: 54px; flex: none; border-radius: 50%; object-fit: contain;
+      background: #fff; border: 2px solid var(--b);
+      transition: transform var(--fx-med) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease), border-color var(--fx-fast) var(--fx-ease);
+    }
+    .logo:hover, .logo:focus-visible { transform: translateY(-1px); }
+    .logo:hover img, .logo:focus-visible img {
+      transform: scale(1.06) rotate(-2deg);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(var(--gr), .24), 0 8px 18px rgba(var(--dr), .16);
+    }
+
+    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .hb {
+      position: relative; overflow: hidden;
+      width: 42px; height: 42px; flex: none; border-radius: 50%;
+      border: 2px solid var(--b); background: var(--sf); color: var(--hd);
+      display: grid; place-items: center; cursor: pointer;
+      transition: transform var(--fx-fast) var(--fx-ease), background var(--fx-fast) var(--fx-ease), color var(--fx-fast) var(--fx-ease), border-color var(--fx-fast) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .hb:hover, .hb:focus-visible {
+      transform: translateY(-2px);
+      background: var(--b); color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 10px 22px rgba(var(--br), .28);
+    }
+    .hb:active { transform: translateY(0) scale(.95); }
+    .hb svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; transition: transform var(--fx-med) var(--fx-ease); }
+    .hb:hover svg { transform: rotate(12deg); }
+
+    .langbtn {
+      position: relative; overflow: hidden;
+      border: 2px solid var(--b); background: var(--sf); color: var(--hd);
+      font-weight: 700; font-size: .88rem; padding: 7px 14px; border-radius: 30px; cursor: pointer; white-space: nowrap;
+      transition: transform var(--fx-fast) var(--fx-ease), background var(--fx-fast) var(--fx-ease), color var(--fx-fast) var(--fx-ease), border-color var(--fx-fast) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .langbtn:hover, .langbtn:focus-visible {
+      transform: translateY(-2px);
+      background: var(--hd); color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 8px 18px rgba(var(--dr), .2);
+    }
+    .langbtn:active { transform: translateY(0) scale(.97); }
+
+    .btn {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+      padding: 10px 22px; border-radius: 30px; font-weight: 800; border: 0; cursor: pointer;
+      background: linear-gradient(135deg, var(--gold-l), var(--gold-d)); color: #0b2a44;
+      box-shadow: 0 8px 20px rgba(var(--gr), .34);
+      transition: transform var(--fx-fast) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease), filter var(--fx-fast) var(--fx-ease), border-color var(--fx-fast) var(--fx-ease), color var(--fx-fast) var(--fx-ease);
+    }
+    .btn::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(180px circle at var(--fx-mx) var(--fx-my), rgba(255, 255, 255, .45), transparent 72%);
+      transition: opacity var(--fx-med) var(--fx-ease);
+    }
+    .btn:hover::before, .btn:focus-visible::before { opacity: 1; }
+    .btn:hover, .btn:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(var(--gr), .44), 0 0 0 1px rgba(255, 255, 255, .35);
+      filter: brightness(1.03);
+    }
+    .btn:active { transform: translateY(0) scale(.98); }
+
+    .btn.bl2 {
+      background: linear-gradient(135deg, var(--b), var(--bl));
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, .35);
+      box-shadow: 0 8px 20px rgba(var(--br), .3);
+    }
+    .btn.bl2::before {
+      background: radial-gradient(180px circle at var(--fx-mx) var(--fx-my), rgba(255, 255, 255, .38), transparent 72%);
+    }
+    .btn.bl2:hover, .btn.bl2:focus-visible {
+      background: linear-gradient(135deg, var(--b), var(--bl));
+      border-color: var(--gold2);
+      color: #ffffff;
+      box-shadow: 0 14px 28px rgba(var(--br), .42);
+    }
+    .btn.sm { padding: 8px 16px; font-size: .9rem; }
+
+    .am { position: fixed; top: 96px; bottom: 20px; right: 14px; width: 72px; z-index: 850; padding: 10px 8px; border-radius: 36px; background: var(--glass); backdrop-filter: blur(14px); border: 1px solid rgba(var(--br), .18); box-shadow: 0 20px 46px rgba(var(--dr), .16); display: flex; flex-direction: column; transition: width .35s var(--ease); direction: rtl; }
+    .am[data-mode="side"] { width: 220px; }
+    .am-list { display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-y: auto; scrollbar-width: none; }
+    .am-i {
+      position: relative; height: 50px; padding: 0 14px; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      color: var(--hd); font-weight: 700; white-space: nowrap;
+      transition: transform var(--fx-fast) var(--fx-ease), background var(--fx-fast) var(--fx-ease), color var(--fx-fast) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .am[data-mode="side"] .am-i { justify-content: flex-start; }
+    .am-i:hover, .am-i:focus-visible {
+      background: rgba(var(--br), .13);
+      color: var(--b);
+      transform: translateX(-3px);
+      box-shadow: inset 0 0 0 1px rgba(var(--gr), .45);
+    }
+    html[dir="ltr"] .am-i:hover, html[dir="ltr"] .am-i:focus-visible { transform: translateX(3px); }
+    .am-i svg { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; transition: transform var(--fx-fast) var(--fx-ease); }
+    .am-i:hover svg { transform: scale(1.08); }
+    .am-i .lb { display: none; font-size: .92rem; }
+    .am[data-mode="side"] .am-i .lb { display: inline; }
+    .am-i.on { background: linear-gradient(135deg, var(--b), var(--bl)); color: #fff; box-shadow: 0 10px 22px rgba(var(--br), .32); }
+    .am-i.dnt { margin-top: auto; background: linear-gradient(135deg, var(--gold-l), var(--gold-d)); color: #0b2a44; }
+    .am-i.dnt:hover, .am-i.dnt:focus-visible { color: #061b2e; box-shadow: 0 12px 24px rgba(var(--gr), .42); }
+    .am-pin {
+      margin-top: 10px; height: 44px; border: 0; border-radius: 20px;
+      background: rgba(var(--br), .1); color: var(--hd); display: grid; place-items: center; cursor: pointer;
+      transition: background var(--fx-fast) var(--fx-ease), color var(--fx-fast) var(--fx-ease), transform var(--fx-fast) var(--fx-ease);
+    }
+    .am-pin:hover, .am-pin:focus-visible { background: rgba(var(--br), .2); color: var(--b); transform: scale(1.03); }
+    .am-pin svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform var(--fx-med) var(--fx-ease); }
+    .am[data-mode="side"] .am-pin svg { transform: rotate(180deg); }
+
+    .hero2 { position: relative; overflow: hidden; background: radial-gradient(circle at 12% 18%, var(--t1), transparent 46%), linear-gradient(180deg, var(--sf), var(--t0)); padding: 64px 5% 110px; }
+    .hw { position: relative; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+    .bdg {
+      position: relative; display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bdg-bg); color: var(--bdg-fg); border: 1px solid var(--bdg-border);
+      box-shadow: var(--bdg-shadow); padding: 9px 18px 9px 22px; border-radius: 16px;
+      font-size: .9rem; font-weight: 800; margin-bottom: 18px;
+      transition: transform var(--fx-fast) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease), border-color var(--fx-fast) var(--fx-ease);
+    }
+    .bdg:hover { transform: translateY(-2px); border-color: var(--gold2); box-shadow: 0 14px 30px rgba(var(--br), .4); }
+    .ht h1 { font-family: 'Reem Kufi', 'Cairo', sans-serif; font-size: clamp(2.2rem, 4.6vw, 3.7rem); line-height: 1.3; margin-bottom: 14px; font-weight: 700; color: var(--hh); }
+    .ht h1 em { font-style: normal; color: var(--b); text-decoration: underline; text-decoration-color: rgba(var(--gr), .65); text-underline-offset: 6px; transition: text-decoration-color var(--fx-med) var(--fx-ease); }
+    .ht:hover h1 em { text-decoration-color: var(--gold); }
+    .ht p { color: var(--gray); font-size: 1.12rem; font-weight: 600; max-width: 540px; margin-bottom: 24px; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+    .chips li {
+      background: var(--sf); border: 1px solid var(--bo); border-radius: 20px;
+      padding: 5px 14px; font-size: .86rem; font-weight: 800; color: var(--hd);
+      transition: transform var(--fx-fast) var(--fx-ease), border-color var(--fx-fast) var(--fx-ease), background var(--fx-fast) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .chips li:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: var(--t0);
+      box-shadow: 0 8px 18px var(--fx-blue-glow);
+    }
+
+    .hv { position: relative; height: 440px; display: grid; place-items: center; }
+    .lg {
+      width: min(360px, 82%); aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 20px;
+      display: grid; place-items: center;
+      box-shadow: 0 0 0 14px rgba(var(--hr), .45), 0 0 0 34px rgba(var(--hr), .2), 0 25px 60px rgba(var(--dr), .22);
+      transition: transform var(--fx-med) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .lg:hover, .lg:focus-visible {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 16px rgba(var(--gr), .35), 0 0 0 36px rgba(var(--hr), .24), 0 28px 66px rgba(var(--dr), .28);
+    }
+    .lg img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; transition: transform var(--fx-med) var(--fx-ease); }
+    .lg:hover img { transform: scale(1.04); }
+
+    .fl, .gcard {
+      position: absolute; background: var(--sf); border: 1px solid var(--bo); border-radius: 18px;
+      padding: 12px 18px; box-shadow: var(--sh);
+      transition: transform var(--fx-med) var(--fx-ease), border-color var(--fx-fast) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .fl:hover, .gcard:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 18px 36px rgba(var(--dr), .2); }
+    .fl { bottom: 24px; inset-inline-end: 4%; text-align: center; }
+    .fl b { display: block; font-size: 1.5rem; color: var(--b); }
+    .gcard { top: 14px; inset-inline-start: 2%; }
+    .gcard small { display: block; font-size: .8rem; color: var(--gray); font-weight: 800; }
+    .gcard b { font-size: 1.4rem; color: var(--hd); }
+
+    .st2 { max-width: 1120px; margin: -56px auto 0; padding: 0 5%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; z-index: 2; }
+    .st2 > div {
+      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, var(--stat-blend), rgba(var(--br), .08));
+      backdrop-filter: blur(12px); border: 1px solid rgba(var(--br), .24);
+      border-radius: 34px; padding: 24px 16px; text-align: center;
+      transition: transform var(--fx-med) var(--fx-ease), border-color var(--fx-med) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .st2 > div::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(240px circle at var(--fx-mx) var(--fx-my), var(--fx-gold-glow), transparent 72%);
+      transition: opacity var(--fx-med) var(--fx-ease);
+    }
+    .st2 > div:hover::before { opacity: 1; }
+    .st2 > div:hover {
+      transform: translateY(-6px);
+      border-color: rgba(var(--gr), .72);
+      box-shadow: 0 18px 36px var(--fx-blue-glow), 0 0 0 1px rgba(var(--gr), .22);
+    }
+    .ic2 {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--sf), var(--t1));
+      display: grid; place-items: center; margin: 0 auto 12px;
+      transition: transform var(--fx-med) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .st2 > div:hover .ic2 { transform: scale(1.08); box-shadow: 0 0 0 4px rgba(var(--gr), .22); }
+    .ic2 svg { width: 26px; height: 26px; stroke: var(--b); fill: none; stroke-width: 1.9; }
+    .st2 h3 { font-size: 2.05rem; font-weight: 900; color: var(--hd); }
+    .st2 p { color: var(--gray); font-weight: 800; }
+
+    .mq { margin-top: 56px; overflow: hidden; background: var(--bdg-bg); color: var(--bdg-fg); padding: 13px 0; }
+    .mq div { display: flex; gap: 28px; width: max-content; animation: mq 36s linear infinite; }
+    .mq:hover div { animation-play-state: paused; }
+    .mq span { font-weight: 800; white-space: nowrap; transition: color var(--fx-fast) var(--fx-ease), transform var(--fx-fast) var(--fx-ease); }
+    .mq span:hover { color: var(--gold2); transform: translateY(-1px); }
+    @keyframes mq { to { transform: translateX(50%); } }
+
+    .about-sec, .vision-sec, .areas-home-sec, .campaigns-sec, .tr-home-sec, .contact-sec {
+      padding: 78px 5% 84px;
+      border-top: 1px solid rgba(var(--br), .14);
+    }
+    .about-wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 46px; align-items: center; }
+    .about-frame {
+      width: 100%; max-width: 460px; aspect-ratio: 1 / 1; border-radius: 24px; overflow: hidden;
+      background: var(--sf); border: 6px solid rgba(var(--hr), .55);
+      transition: transform var(--fx-med) var(--fx-ease), border-color var(--fx-med) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .about-frame:hover { transform: translateY(-4px); border-color: rgba(var(--gr), .75); box-shadow: 0 22px 44px var(--fx-blue-glow); }
+    .about-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 460ms var(--fx-ease); }
+    .about-frame:hover img { transform: scale(1.045); }
+
+    .info-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .info-card {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+      background: linear-gradient(160deg, var(--stat-blend), rgba(var(--br), .08));
+      border: 1px solid rgba(var(--br), .24); border-radius: 28px; padding: 22px 24px;
+      transition: transform var(--fx-med) var(--fx-ease), border-color var(--fx-med) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .info-card small { display: block; width: 100%; font-size: .88rem; color: var(--b); font-weight: 900; line-height: 1.4; margin: 0; }
+    .info-card strong { display: block; width: 100%; font-size: 1.06rem; color: var(--hh); font-weight: 900; line-height: 1.55; margin: 0; }
+    .info-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(220px circle at var(--fx-mx) var(--fx-my), var(--fx-gold-glow), transparent 72%);
+      transition: opacity var(--fx-med) var(--fx-ease);
+    }
+    .info-card:hover::before, .info-card:focus-visible::before { opacity: 1; }
+    .info-card:hover, .info-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgba(var(--gr), .72);
+      box-shadow: 0 16px 32px var(--fx-blue-glow);
+    }
+    .info-ic { width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--t1); display: grid; place-items: center; margin-bottom: 4px; transition: transform var(--fx-fast) var(--fx-ease); }
+    .info-card:hover .info-ic { transform: scale(1.08); }
+    .info-ic svg { width: 22px; height: 22px; stroke: var(--b); fill: none; stroke-width: 1.9; }
+
+    .vision-wrap, .areas-wrap, .campaigns-wrap, .tr-home-wrap, .contact-wrap { max-width: 1180px; margin: 0 auto; }
+    .vision-head, .areas-head, .campaigns-head, .tr-home-head, .contact-head { text-align: center; margin-bottom: 34px; }
+    .vision-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: fit-content; max-width: 100%; margin: 0 auto 42px; padding: 6px; border-radius: 999px; background: var(--glass); border: 1px solid rgba(var(--br), .2); }
+    .vision-tab {
+      border: 0; background: transparent; color: var(--hd); font-weight: 800; padding: 11px 24px; border-radius: 999px; cursor: pointer;
+      transition: background var(--fx-fast) var(--fx-ease), color var(--fx-fast) var(--fx-ease), transform var(--fx-fast) var(--fx-ease);
+    }
+    .vision-tab:hover:not([aria-selected="true"]), .vision-tab:focus-visible:not([aria-selected="true"]) {
+      background: rgba(var(--br), .12);
+      color: var(--b);
+      transform: translateY(-1px);
+    }
+    .vision-tab[aria-selected="true"] { background: linear-gradient(135deg, var(--b), var(--bl)); color: #fff; box-shadow: 0 8px 18px rgba(var(--br), .25); }
+
+    .v-grid-2, .v-grid-strat, .areas-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .v-grid-3, .tr-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+    .v-card, .area-card, .tr-mini-card, .v-strat-card, .contact-item {
+      position: relative; overflow: hidden;
+      transition: transform var(--fx-med) var(--fx-ease), border-color var(--fx-med) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .v-card, .area-card, .tr-mini-card {
+      background: linear-gradient(155deg, var(--stat-blend), var(--warm-tint) 58%, rgba(var(--br), .08));
+      border: 1px solid rgba(var(--br), .24); border-radius: 28px; padding: 28px 26px;
+    }
+    .v-strat-card { display: flex; align-items: center; gap: 18px; background: var(--sf); border: 1px solid rgba(var(--br), .24); border-radius: 24px; padding: 22px; }
+
+    .v-card::before, .area-card::before, .tr-mini-card::before, .v-strat-card::before, .contact-item::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(240px circle at var(--fx-mx) var(--fx-my), var(--fx-gold-glow), transparent 72%);
+      transition: opacity var(--fx-med) var(--fx-ease);
+    }
+    .v-card:hover::before, .area-card:hover::before, .tr-mini-card:hover::before, .v-strat-card:hover::before, .contact-item:hover::before { opacity: 1; }
+    .v-card:hover, .area-card:hover, .tr-mini-card:hover, .v-strat-card:hover, .contact-item:hover {
+      transform: translateY(-5px);
+      border-color: rgba(var(--gr), .72);
+      box-shadow: 0 18px 36px var(--fx-blue-glow), 0 0 0 1px rgba(var(--gr), .2);
+    }
+    .v-strat-badge { width: 44px; height: 44px; border-radius: 50%; background: var(--b); color: #fff; font-weight: 900; display: grid; place-items: center; flex: none; transition: transform var(--fx-fast) var(--fx-ease), background var(--fx-fast) var(--fx-ease); }
+    .v-strat-card:hover .v-strat-badge { transform: scale(1.08); background: var(--hd); }
+    .full-span { grid-column: 1 / -1; }
+
+    .filters-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 26px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      border: 1px solid var(--bo); background: var(--sf); color: var(--hd);
+      font-weight: 800; font-size: .9rem; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+      transition: transform var(--fx-fast) var(--fx-ease), background var(--fx-fast) var(--fx-ease), color var(--fx-fast) var(--fx-ease), border-color var(--fx-fast) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .filter-btn:hover:not(.is-active), .filter-btn:focus-visible:not(.is-active) {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      color: var(--b);
+      box-shadow: 0 8px 18px var(--fx-blue-glow);
+    }
+    .filter-btn.is-active { background: linear-gradient(135deg, var(--b), var(--bl)); color: #fff; border-color: transparent; box-shadow: 0 8px 18px rgba(var(--br), .25); }
+
+    .search-input {
+      min-width: 240px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--bo);
+      background: var(--sf); color: var(--hh); font-weight: 700; outline: none;
+      transition: border-color var(--fx-fast) var(--fx-ease), box-shadow var(--fx-fast) var(--fx-ease);
+    }
+    .search-input:hover { border-color: rgba(var(--gr), .75); }
+    .search-input:focus { border-color: var(--b); box-shadow: 0 0 0 3px rgba(var(--br), .18); }
+
+    .featured-campaign {
+      position: relative;
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 0;
+      background: var(--sf); border: 1px solid var(--bo); border-radius: 28px;
+      overflow: hidden; box-shadow: var(--sh); margin-bottom: 26px;
+      transition: transform var(--fx-med) var(--fx-ease), border-color var(--fx-med) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .featured-campaign:hover { transform: translateY(-4px); border-color: rgba(var(--gr), .75); box-shadow: 0 22px 44px var(--fx-blue-glow); }
+    .featured-media { position: relative; min-height: 300px; background: var(--t0); overflow: hidden; }
+    .featured-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 480ms var(--fx-ease); }
+    .featured-campaign:hover .featured-media img { transform: scale(1.045); }
+    .featured-body { padding: 26px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+
+    .campaigns-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .campaign-card {
+      position: relative;
+      background: var(--sf); border: 1px solid var(--bo); border-radius: 26px;
+      overflow: hidden; box-shadow: var(--sh); display: flex; flex-direction: column;
+      transition: transform var(--fx-med) var(--fx-ease), border-color var(--fx-med) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease);
+    }
+    .campaign-card::before {
+      content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+      background: radial-gradient(240px circle at var(--fx-mx) var(--fx-my), var(--fx-gold-glow), transparent 72%);
+      transition: opacity var(--fx-med) var(--fx-ease);
+    }
+    .campaign-card:hover::before { opacity: 1; }
+    .campaign-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(var(--gr), .75);
+      box-shadow: 0 20px 42px var(--fx-blue-glow), 0 0 0 1px rgba(var(--gr), .22);
+    }
+    .campaign-media { position: relative; height: 205px; background: var(--t0); overflow: hidden; }
+    .campaign-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 460ms var(--fx-ease); }
+    .campaign-card:hover .campaign-media img { transform: scale(1.055); }
+    .badge-cat {
+      position: absolute; top: 12px; inset-inline-end: 12px; z-index: 3;
+      background: rgba(6, 53, 89, .88); color: #fff;
+      font-weight: 800; font-size: .8rem; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      transition: transform var(--fx-fast) var(--fx-ease), background var(--fx-fast) var(--fx-ease);
+    }
+    .campaign-card:hover .badge-cat, .featured-campaign:hover .badge-cat { transform: translateY(-1px); background: var(--hd); }
+    .campaign-content { position: relative; z-index: 3; padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .campaign-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .campaign-tag { display: inline-flex; padding: 4px 12px; border-radius: 999px; background: rgba(var(--br), .12); color: var(--hd); font-size: .8rem; font-weight: 800; }
+    .campaign-card h3, .featured-body h3 { font-size: 1.18rem; color: var(--hh); font-weight: 900; }
+    .campaign-card p, .featured-body p { color: var(--gray); font-size: .94rem; font-weight: 600; flex: 1; }
+    .campaign-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .empty-campaigns { grid-column: 1 / -1; background: var(--sf); border: 1px dashed var(--bo); border-radius: 24px; padding: 34px 22px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+
+    .detail-hero-img { width: 100%; max-height: 350px; object-fit: cover; border-radius: 18px; border: 1px solid var(--bo); }
+    .detail-hero-img.is-logo {
+      width: 196px; height: 196px; max-height: none; margin: 4px auto; padding: 14px;
+      object-fit: contain; border-radius: 50%; background: #fff;
+      border: 6px solid rgba(var(--hr), .55);
+      box-shadow: 0 0 0 10px rgba(var(--hr), .22), 0 18px 40px rgba(var(--dr), .22);
+    }
+    .detail-thumbs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .detail-thumb { width: 84px; height: 64px; object-fit: cover; border-radius: 12px; border: 2px solid transparent; cursor: pointer; opacity: .75; transition: transform var(--fx-fast) var(--fx-ease), opacity var(--fx-fast) var(--fx-ease), border-color var(--fx-fast) var(--fx-ease); }
+    .detail-thumb:hover { opacity: 1; transform: translateY(-2px); border-color: var(--gold); }
+    .detail-thumb.active { border-color: var(--b); opacity: 1; }
+    .detail-story { color: var(--gray); font-weight: 600; white-space: pre-line; }
+    .detail-impact-title { font-size: 1.05rem; font-weight: 900; color: var(--hd); }
+    .detail-impact-list { padding-inline-start: 20px; list-style: disc; display: grid; gap: 6px; color: var(--hh); font-weight: 700; }
+
+    .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .contact-item { background: var(--sf); border: 1px solid var(--bo); border-radius: 22px; padding: 20px 22px; box-shadow: var(--sh); }
+    .contact-item small { display: block; color: var(--gray); font-weight: 800; }
+    .contact-item strong, .contact-item a { font-size: 1.02rem; font-weight: 900; color: var(--hd); transition: color var(--fx-fast) var(--fx-ease); }
+    .contact-item a:hover { color: var(--b); }
+
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 2000; background: rgba(3, 19, 32, .62); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: min(760px, 100%); max-height: 90vh; overflow-y: auto; background: var(--sf); border: 1px solid var(--bo); border-radius: 26px; padding: 26px; box-shadow: var(--sh); display: flex; flex-direction: column; gap: 16px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-close {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--bo); background: transparent;
+      color: var(--hd); font-weight: 900; cursor: pointer;
+      transition: background var(--fx-fast) var(--fx-ease), color var(--fx-fast) var(--fx-ease), transform var(--fx-fast) var(--fx-ease), border-color var(--fx-fast) var(--fx-ease);
+    }
+    .modal-close:hover, .modal-close:focus-visible { background: var(--hd); color: #fff; border-color: var(--gold); transform: rotate(90deg); }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .fab {
+      position: fixed;
+      left: 10px;
+      right: auto;
+      bottom: calc(18px + var(--safe-bottom));
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      direction: ltr;
+    }
+    .fab a, .fab button {
+      border: 0; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .2); cursor: pointer;
+      transition: transform var(--fx-fast) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease), filter var(--fx-fast) var(--fx-ease);
+    }
+    .fab a:hover, .fab button:hover, .fab a:focus-visible, .fab button:focus-visible {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, .28);
+      filter: brightness(1.05);
+    }
+    .fab .wa { width: 52px; height: 52px; border-radius: 50%; background: #25d366; }
+    .fab .bot-fab {
+      width: auto; min-width: 156px; height: 58px; padding: 0 18px; gap: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--bd), var(--b), var(--bl));
+      color: #ffffff;
+      border: 2px solid var(--gold);
+      box-shadow: 0 14px 32px rgba(var(--dr), .36), 0 0 0 4px rgba(var(--gr), .22);
+      font-weight: 900; font-size: .98rem; letter-spacing: .2px;
+      animation: lamsaPulse 2.8s ease-in-out infinite;
+    }
+    .fab .bot-fab .bot-badge {
+      background: var(--gold); color: #06253d;
+      font-size: .72rem; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+    }
+    @keyframes lamsaPulse {
+      0%, 100% { box-shadow: 0 14px 32px rgba(var(--dr), .36), 0 0 0 4px rgba(var(--gr), .22); }
+      50% { box-shadow: 0 16px 38px rgba(var(--dr), .44), 0 0 0 9px rgba(var(--gr), .08); }
+    }
+    .fab .up { width: 50px; height: 50px; border-radius: 50%; background: var(--sf); opacity: 0; pointer-events: none; transition: opacity .25s, transform var(--fx-fast) var(--fx-ease), box-shadow var(--fx-med) var(--fx-ease); }
+    .fab .up.on { opacity: 1; pointer-events: auto; }
+    .fab svg { width: 24px; height: 24px; flex: none; }
+
+    .lamsa-panel {
+      position: fixed;
+      left: 10px;
+      right: auto;
+      bottom: calc(208px + var(--safe-bottom));
+      z-index: 1400;
+      width: min(390px, calc(100vw - 20px)); max-height: min(520px, 72vh);
+      background: var(--sf); border: 1px solid var(--bo); border-radius: 24px;
+      box-shadow: 0 22px 48px rgba(var(--dr), .28);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .lamsa-panel.open { display: flex; }
+    .lamsa-head {
+      padding: 12px 16px; background: linear-gradient(135deg, var(--bd), var(--b)); color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .lamsa-head strong { font-size: 1rem; font-weight: 900; }
+    .lamsa-head small { display: block; font-size: .76rem; opacity: .92; }
+    .lamsa-close {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35);
+      background: rgba(255, 255, 255, .14); color: #fff; font-weight: 900; cursor: pointer;
+    }
+    .lamsa-suggestions {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 8px 12px; background: var(--sf);
+      border-bottom: 1px solid var(--bo);
+    }
+    .lamsa-chip {
+      border: 1px solid var(--bo); background: var(--t0); color: var(--hd);
+      border-radius: 999px; padding: 5px 11px; font-size: .78rem; font-weight: 800;
+      cursor: pointer; transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+    .lamsa-chip:hover, .lamsa-chip:focus-visible {
+      background: var(--b); color: #fff; border-color: var(--b); transform: translateY(-1px);
+    }
+    .lamsa-msgs {
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      overflow-y: auto; flex: 1; background: var(--t0);
+    }
+    .lamsa-msg {
+      padding: 10px 13px; border-radius: 16px; font-size: .9rem; font-weight: 700;
+      white-space: pre-wrap; line-height: 1.65; max-width: 92%;
+    }
+    .lamsa-msg.user { background: var(--b); color: #fff; align-self: flex-start; border-bottom-right-radius: 4px; }
+    .lamsa-msg.bot { background: var(--sf); color: var(--hh); border: 1px solid var(--bo); align-self: flex-end; border-bottom-left-radius: 4px; }
+    .lamsa-msg small { display: block; margin-top: 6px; font-size: .76rem; color: var(--b); font-weight: 800; }
+    .lamsa-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .lamsa-donate-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 14px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-l), var(--gold-d));
+      color: #0b2a44; font-weight: 900; font-size: .84rem;
+      box-shadow: 0 6px 14px rgba(var(--gr), .3);
+    }
+    .lamsa-form {
+      display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--bo); background: var(--sf);
+    }
+    .lamsa-form input {
+      flex: 1; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--bo);
+      background: var(--bg); color: var(--hh); font-weight: 700; outline: none;
+    }
+    .lamsa-form input:focus { border-color: var(--b); }
+
+    footer { background: var(--ft-light-bg); color: #e2f2fc; padding: 54px 5% 22px; }
+    .fg { display: grid; grid-template-columns: 1.35fr 1.2fr 1fr; gap: 32px; margin-bottom: 24px; align-items: start; }
+    .fg h4 { margin-bottom: 10px; font-size: 1.05rem; font-weight: 900; color: #ffffff; }
+    .fg a {
+      position: relative; display: block; width: fit-content; margin-top: 8px;
+      transition: color var(--fx-fast) var(--fx-ease), transform var(--fx-fast) var(--fx-ease);
+    }
+    .fg a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px;
+      background: var(--gold); transform: scaleX(0); transform-origin: right;
+      transition: transform var(--fx-med) var(--fx-ease);
+    }
+    .fg a:hover, .fg a:focus-visible { color: var(--gold2); transform: translateX(-3px); }
+    html[dir="ltr"] .fg a:hover, html[dir="ltr"] .fg a:focus-visible { transform: translateX(3px); }
+    .fg a:hover::after, .fg a:focus-visible::after { transform: scaleX(1); }
+    .ft-links-cols { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 6px 28px; }
+    .ft-contact-stack { display: flex; flex-direction: column; gap: 4px; }
+    .ft-contact-stack p { margin-top: 8px; }
+    .fg .ft-note { font-size: .84rem; opacity: .92; margin-top: 8px; line-height: 1.65; }
+    .fb { text-align: center; border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 16px; font-size: .86rem; }
+
+    @media (max-width: 960px) {
+      .featured-campaign { grid-template-columns: 1fr; }
+      .campaigns-grid { grid-template-columns: 1fr 1fr; }
+      .contact-cards { grid-template-columns: 1fr 1fr; }
+      .fg { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      body, body.side-open { padding-right: 0; }
+      .hdr-section-pill { display: none; }
+      .hw, .about-wrap, .st2, .info-grid, .v-grid-2, .v-grid-3, .v-grid-strat, .areas-grid, .campaigns-grid, .tr-mini-grid, .contact-cards, .fg { grid-template-columns: 1fr; }
+      .am { top: auto; bottom: calc(10px + var(--safe-bottom)); left: 10px; right: 10px; width: auto !important; height: 60px; border-radius: 28px; flex-direction: row; padding: 5px; }
+      .am-list { flex-direction: row; justify-content: space-around; align-items: center; }
+      .am-i .lb, .am-pin { display: none !important; }
+      footer { padding-bottom: calc(138px + var(--safe-bottom)); }
+      .fab { left: 10px; right: auto; bottom: calc(78px + var(--safe-bottom)); gap: 8px; align-items: flex-start; }
+      .fab .up { width: 42px; height: 42px; }
+      .fab .wa { width: 44px; height: 44px; }
+      .fab .bot-fab { min-width: 0; height: 44px; padding: 0 13px; gap: 6px; font-size: .84rem; animation: none; }
+      .fab .bot-fab svg { width: 19px; height: 19px; }
+      .fab .bot-fab .bot-badge { display: none; }
+      .lamsa-panel { left: 10px; right: auto; bottom: calc(216px + var(--safe-bottom)); width: calc(100vw - 20px); max-height: min(56vh, 420px); }
+    }
+    @media (max-width: 640px) {
+      header.site-header { padding: 8px 12px; gap: 8px; min-height: 64px; }
+      .logo { gap: 8px; padding: 2px; margin-inline-end: 8px; }
+      .logo img { width: 42px; height: 42px; }
+      .logo span { font-size: .84rem; line-height: 1.15; }
+      .hdr-actions { gap: 6px; }
+      .hb { width: 36px; height: 36px; }
+      .hb svg { width: 17px; height: 17px; }
+      .langbtn { padding: 5px 10px; font-size: .8rem; }
+      .btn { padding: 8px 13px; font-size: .82rem; }
+    }
+    @media (max-width: 460px) {
+      .logo span { display: none; }
+      .logo { margin-inline-end: 10px; }
+    }
+  </style>
+</head>
+<body class="preloading">
+  <div id="preloader" role="status" aria-live="polite" aria-label="أهلاً وسهلاً · Welcome">
+    <div class="pre-ring-wrap">
+      <div class="pre-ring" aria-hidden="true"></div>
+      <div class="pre-logo"><img data-site-logo src="صور/logo.png" alt="شعار متطوعي لمسة وفاء فلسطين" data-i18n-alt="logo_alt"></div>
+    </div>
+    <div class="pre-bar" aria-hidden="true"></div>
+    <div class="pre-greet"><span class="ar">أهلاً وسهلاً</span><span class="sep" aria-hidden="true">·</span><span class="en">Welcome</span></div>
+  </div>
+
+  <div id="sp"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="hdr-brand-group">
+      <a href="#home" class="logo">
+        <img data-site-logo src="صور/logo.png" alt="شعار متطوعي لمسة وفاء فلسطين" data-i18n-alt="logo_alt">
+        <span data-i18n-html="brand">متطوعي لمسة وفاء<br>فلسطين</span>
+      </a>
+      <span class="hdr-section-pill" id="activeSectionLabel" aria-live="polite">الرئيسية</span>
+    </div>
+    <nav class="hdr-nav" aria-label="التنقل الرئيسي">
+      <a href="#home" data-i18n="nav_home">الرئيسية</a>
+      <a href="#about" data-i18n="nav_about">من نحن</a>
+      <a href="#team" data-i18n="nav_vision">رؤيتنا</a>
+      <a href="#areas" data-i18n="nav_areas">مجالاتنا</a>
+      <a href="#campaigns" data-i18n="nav_campaigns">حملاتنا</a>
+      <a href="#transparency" data-i18n="nav_transparency">الشفافية</a>
+      <a href="#contact" data-i18n="nav_contact">اتصل بنا</a>
+    </nav>
+    <div class="hdr-actions">
+      <button type="button" class="hb" id="thb" aria-label="تبديل الوضع الداكن والفاتح" aria-pressed="false">
+        <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path></svg>
+      </button>
+      <button type="button" class="hb" id="mdb" aria-label="تبديل نمط القائمة">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      </button>
+      <button type="button" class="langbtn" id="langbtn" aria-label="Switch to English">EN</button>
+      <a href="https://donate.stripe.com/14A00jgbxbU72820do5c400" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="donate_now">❤ تبرع الآن</a>
+    </div>
+  </header>
+
+  <aside class="am" id="am" data-mode="rail" aria-label="القائمة الجانبية">
+    <nav class="am-list">
+      <a class="am-i on" href="#home" data-i18n-key="nav_home">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>
+        <span class="lb">الرئيسية</span>
+      </a>
+      <a class="am-i" href="#about" data-i18n-key="nav_about">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.5 0 4 1.7 4.5 4.5"/></svg>
+        <span class="lb">من نحن</span>
+      </a>
+      <a class="am-i" href="#team" data-i18n-key="nav_vision">
+        <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="lb">رؤيتنا</span>
+      </a>
+      <a class="am-i" href="#areas" data-i18n-key="nav_areas">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span class="lb">مجالاتنا</span>
+      </a>
+      <a class="am-i" href="#campaigns" data-i18n-key="nav_campaigns">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>
+        <span class="lb">حملاتنا</span>
+      </a>
+      <a class="am-i" href="#transparency" data-i18n-key="nav_transparency">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <span class="lb">الشفافية</span>
+      </a>
+      <a class="am-i" href="#contact" data-i18n-key="nav_contact">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span class="lb">اتصل بنا</span>
+      </a>
+      <a class="am-i dnt" href="https://donate.stripe.com/14A00jgbxbU72820do5c400" target="_blank" rel="noopener noreferrer" data-i18n-key="donate_now">
+        <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8"/><path d="M12 8S10 3 7.5 4.5 8 8 12 8zm0 0s2-5 4.5-3.5S16 8 12 8z"/></svg>
+        <span class="lb">تبرع الآن</span>
+      </a>
+    </nav>
+    <button type="button" class="am-pin" id="amPin" aria-label="تثبيت أو طي القائمة">
+      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </aside>
+
+  <main>
+    <section class="hero2" id="home">
+      <div class="hw">
+        <div class="ht">
+          <span class="bdg" data-i18n="badge">✔ مؤسسة مرخّصة شبابية مجازة من وزارة الشباب والرياضة عام 2013، ترخيص م.ش.ر (9)، وفق قانون الشباب الفلسطيني الذي أُسِّس عام 2011</span>
+          <h1 data-i18n-html="hero_title">معاً نصنع <em>الأمل</em><br>يداً بيد نحو العطاء</h1>
+          <p data-i18n="hero_desc">متطوعي لمسة وفاء فلسطين: مؤسسة مجتمعية تعمل على توزيع الغذاء والكسوة ودعم الصحة ورعاية الأطفال في قطاع غزة.</p>
+          <div class="row">
+            <a href="#campaigns" class="btn" data-i18n="campaigns_btn">استعرض الحملات</a>
+            <a href="#about" class="btn bl2" data-i18n="about_btn">تعرّف علينا</a>
+          </div>
+          <ul class="chips">
+            <li data-i18n="chip1">إيصال ورسالة شكر</li>
+            <li data-i18n="chip2">توثيق بالصور</li>
+            <li data-i18n="chip3">تخصيص التبرع لحملتك</li>
+          </ul>
+        </div>
+        <div class="hv">
+          <div class="lg" tabindex="0" role="img" aria-label="شعار متطوعي لمسة وفاء فلسطين">
+            <img data-site-logo id="hi1" src="صور/logo.png" alt="شعار متطوعي لمسة وفاء فلسطين" data-i18n-alt="logo_alt">
+          </div>
+          <div class="fl"><b>20,000</b><span data-i18n="stat_ben">مستفيد</span></div>
+          <div class="gcard">
+            <div><small data-i18n="goal_label">هدف كل مبادرة</small><b id="gv">$100,000</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="st2" aria-label="إحصائيات المؤسسة">
+      <div><div class="ic2"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/></svg></div><h3>20,000</h3><p data-i18n="stat_ben">مستفيد</p></div>
+      <div><div class="ic2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></div><h3>100</h3><p data-i18n="stat_proj">مشروع منجز</p></div>
+      <div><div class="ic2"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></div><h3>1,000</h3><p data-i18n="stat_vol">متطوع</p></div>
+      <div><div class="ic2"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0112 0c0 5.4-6 11-6 11z"/></svg></div><h3>20</h3><p data-i18n="stat_areas">منطقة مستهدفة</p></div>
+    </section>
+
+    <div class="mq" aria-hidden="true">
+      <div id="mqTrack">
+        <span>وفاء</span><span>أمل</span><span>عطاء</span><span>كرامة</span><span>تضامن</span><span>إنسانية</span><span>أثر</span>
+        <span>وفاء</span><span>أمل</span><span>عطاء</span><span>كرامة</span><span>تضامن</span><span>إنسانية</span><span>أثر</span>
+      </div>
+    </div>
+
+    <section class="about-sec" id="about" aria-labelledby="aboutHeading">
+      <div class="about-wrap">
+        <div class="about-copy">
+          <h2 id="aboutHeading" data-i18n="about_h1">من نحن</h2>
+          <p class="about-lead" data-i18n="about_lead">مركز متطوعي لمسة وفاء الشبابي هو مركز شبابي مجتمعي تأسس عام 2013 في قطاع غزة، يجمع بين تمكين الشباب وتنمية قدراتهم، وتنفيذ المبادرات الإنسانية والتنموية التي تخدم المجتمع وتستجيب لاحتياجات الأسر والفئات الأكثر احتياجاً.</p>
+          <h3 data-i18n="story_h2">قصتنا</h3>
+          <p data-i18n="story_p1">منذ تأسيس المركز عام 2013، انطلق من قناعة راسخة بأن الشباب هم ركيزة التغيير الإيجابي، وأن العمل التطوعي رسالة وفاء وانتماء ومسؤولية مجتمعية تتجاوز تقديم المساعدة العابرة إلى صناعة أثر حقيقي.</p>
+          <p data-i18n="story_p2">ومع تصاعد التحديات والظروف الإنسانية الصعبة في قطاع غزة، واصل المركز توجيه طاقات الشباب نحو خدمة الناس والوقوف إلى جانب الأسر المتضررة والفئات الأكثر احتياجاً، مع الحفاظ على كرامة الإنسان ووضعه في مقدمة الأولويات، وتوسيع نطاق العمل ليشمل الجوانب الإغاثية والتنموية والصحية والتعليمية والثقافية والرياضية.</p>
+          <div class="info-grid">
+            <div class="info-card" tabindex="0"><div class="info-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg></div><small data-i18n="info_name_l">اسم المؤسسة</small><strong data-i18n="info_name_v">مركز متطوعي لمسة وفاء الشبابي</strong></div>
+            <div class="info-card" tabindex="0"><div class="info-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/></svg></div><small data-i18n="info_year_l">سنة التأسيس</small><strong data-i18n="info_year_v">2013</strong></div>
+            <div class="info-card" tabindex="0"><div class="info-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></div><small data-i18n="info_type_l">طبيعة العمل</small><strong data-i18n="info_type_v">مركز شبابي مجتمعي تطوعي وتنموي وإغاثي</strong></div>
+            <div class="info-card" tabindex="0"><div class="info-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0112 0c0 5.4-6 11-6 11z"/></svg></div><small data-i18n="info_area_l">النطاق الجغرافي</small><strong data-i18n="info_area_v">قطاع غزة</strong></div>
+          </div>
+        </div>
+        <div class="about-media">
+          <div class="about-frame">
+            <img src="صور/kids.jfif" alt="أنشطة متطوعي لمسة وفاء فلسطين مع الأطفال" data-i18n-alt="about_img_alt" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='صور/about-kids.png';}">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vision-sec" id="team" aria-labelledby="visionHeading">
+      <div class="vision-wrap">
+        <header class="vision-head">
+          <h2 id="visionHeading" data-i18n="v_title">متطوعي لمسة وفاء فلسطين</h2>
+          <p class="vision-sub" data-i18n="v_sub">منذ عام 2013... لمسة عطاء تصنع فرقاً</p>
+        </header>
+        <div class="vision-tabs" role="tablist" aria-label="محاور الرؤية">
+          <button type="button" class="vision-tab" role="tab" id="home-tab-vm" aria-controls="home-panel-vm" aria-selected="true" data-tab="vm" data-i18n="tab_vm">الرؤية والرسالة</button>
+          <button type="button" class="vision-tab" role="tab" id="home-tab-values" aria-controls="home-panel-values" aria-selected="false" data-tab="values" data-i18n="tab_values">القيم الجوهرية</button>
+          <button type="button" class="vision-tab" role="tab" id="home-tab-goals" aria-controls="home-panel-goals" aria-selected="false" data-tab="goals" data-i18n="tab_goals">الأهداف</button>
+          <button type="button" class="vision-tab" role="tab" id="home-tab-strat" aria-controls="home-panel-strat" aria-selected="false" data-tab="strat" data-i18n="tab_strat">الأهداف الاستراتيجية</button>
+        </div>
+        <div class="vision-panel" id="home-panel-vm" role="tabpanel" aria-labelledby="home-tab-vm">
+          <div class="v-grid-2">
+            <article class="v-card"><h3 data-i18n="vm_v_t">الرؤية</h3><p data-i18n="vm_v_d">مجتمع متماسك وفاعل، يمتلك شبابه القدرة على المبادرة وصناعة التغيير الإيجابي، والمشاركة الفاعلة في التنمية المجتمعية والإنسانية.</p></article>
+            <article class="v-card"><h3 data-i18n="vm_m_t">الرسالة</h3><p data-i18n="vm_m_d">ترسيخ ثقافة التطوع والعطاء، وتمكين الشباب وتطوير قدراتهم، وتنفيذ برامج ومبادرات إنسانية وتنموية تسهم في خدمة المجتمع وتحسين حياة الأسر والفئات الأكثر احتياجاً.</p></article>
+          </div>
+        </div>
+        <div class="vision-panel" id="home-panel-values" role="tabpanel" aria-labelledby="home-tab-values" hidden>
+          <div class="v-grid-3">
+            <article class="v-card"><h4 data-i18n="val1_t">الوفاء والانتماء</h4><p data-i18n="val1_d">الالتزام الصادق تجاه المجتمع والإنسان بوصف التطوع مسؤولية لا مجرد مبادرة عابرة.</p></article>
+            <article class="v-card"><h4 data-i18n="val2_t">العطاء والتكافل</h4><p data-i18n="val2_d">الوقوف إلى جانب الأسر المتضررة والفئات الأكثر احتياجاً وتعزيز روح التضامن.</p></article>
+            <article class="v-card"><h4 data-i18n="val3_t">التمكين والمبادرة</h4><p data-i18n="val3_d">تحفيز الشباب على الابتكار والمبادرة وتنمية قدراتهم القيادية والمهنية.</p></article>
+            <article class="v-card"><h4 data-i18n="val4_t">الكرامة الإنسانية</h4><p data-i18n="val4_d">صون كرامة الإنسان وتلبية احتياجاته الأساسية دون تمييز.</p></article>
+            <article class="v-card"><h4 data-i18n="val5_t">الشراكة والاستدامة</h4><p data-i18n="val5_d">بناء علاقات تعاون فاعلة مع المجتمع والداعمين لضمان استمرار الأثر.</p></article>
+            <article class="v-card"><h4 data-i18n="val6_t">المصداقية والمسؤولية</h4><p data-i18n="val6_d">إدارة المبادرات بوضوح ومهنية والعمل على توجيه الدعم لمستحقيه.</p></article>
+          </div>
+        </div>
+        <div class="vision-panel" id="home-panel-goals" role="tabpanel" aria-labelledby="home-tab-goals" hidden>
+          <div class="v-grid-3">
+            <article class="v-card"><h4 data-i18n="g1">تأهيل الكوادر الشبابية وتنمية قدراتهم وتطوير مهاراتهم العقلية</h4></article>
+            <article class="v-card"><h4 data-i18n="g2">إعداد قيادات شبابية مميزة وقوية</h4></article>
+            <article class="v-card"><h4 data-i18n="g3">تعزيز ثقافة العمل التطوعي</h4></article>
+            <article class="v-card"><h4 data-i18n="g4">تعزيز المشاركة المجتمعية وتقوية قدراتهم</h4></article>
+            <article class="v-card"><h4 data-i18n="g5">تنمية ثقافة العمل الجماعي وتنمية روح التعاون المشترك</h4></article>
+            <article class="v-card"><h4 data-i18n="g6">البحث والابتكار من أجل التطوير الدائم والمستمر</h4></article>
+            <article class="v-card"><h4 data-i18n="g7">خدمة المجتمع وتلبية احتياجاتهم الحياتية</h4></article>
+          </div>
+        </div>
+        <div class="vision-panel" id="home-panel-strat" role="tabpanel" aria-labelledby="home-tab-strat" hidden>
+          <div class="v-grid-strat">
+            <article class="v-strat-card"><span class="v-strat-badge">1</span><p data-i18n="s1">نشر ثقافة التطوع والمسؤولية المجتمعية بين الشباب.</p></article>
+            <article class="v-strat-card"><span class="v-strat-badge">2</span><p data-i18n="s2">تأهيل الشباب وتنمية مهاراتهم الشخصية والمهنية والقيادية لتعزيز جاهزيتهم وسهولة اندماجهم في سوق العمل والمجتمع.</p></article>
+            <article class="v-strat-card"><span class="v-strat-badge">3</span><p data-i18n="s3">دعم الأسر المتضررة والفئات الأكثر احتياجاً وتخفيف الأعباء المعيشية عنها عبر مبادرات إنسانية ومجتمعية.</p></article>
+            <article class="v-strat-card"><span class="v-strat-badge">4</span><p data-i18n="s4">إشراك الشباب في تصميم وتنفيذ المبادرات التي تستجيب للاحتياجات الفعلية للمجتمع.</p></article>
+            <article class="v-strat-card full-span"><span class="v-strat-badge">5</span><p data-i18n="s5">تعزيز استدامة البرامج من خلال تنويع الدعم وتوسيع الشراكات.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="areas-home-sec" id="areas" aria-labelledby="areasHomeHeading">
+      <div class="areas-wrap">
+        <header class="areas-head"><h2 id="areasHomeHeading" data-i18n="areas_title">ماذا نقدم للشباب والمجتمع؟</h2></header>
+        <div class="areas-grid">
+          <article class="area-card"><h3 data-i18n="a_comm_t">للمجتمع والأسر المحتاجة</h3><p data-i18n="a_comm_d">مبادرات إغاثية ومجتمعية تسهم في مساندة المتضررين وتلبية الاحتياجات الأساسية وتعزيز التكافل.</p></article>
+          <article class="area-card"><h3 data-i18n="a_youth_t">للشباب</h3><p data-i18n="a_youth_d">مساحات للمبادرة والمشاركة المجتمعية، وبرامج للتدريب والتأهيل وبناء القدرات القيادية والمهنية، ودعم المبادرات والمشاريع الصغيرة.</p></article>
+          <article class="area-card full-span"><h3 data-i18n="a_sust_t">الاستدامة والتطوير</h3><p data-i18n="a_sust_d">يعمل المركز على بناء نموذج عمل مستدام عبر تنويع مصادر الدعم، وتوسيع الشراكات المجتمعية، وتنفيذ حملات تعريفية وإعلامية تستقطب الداعمين وتدعم استمرارية البرامج وتوسيع وصولها إلى مزيد من المستفيدين.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="campaigns-sec" id="campaigns" aria-labelledby="campaignsHeading">
+      <div class="campaigns-wrap">
+        <header class="campaigns-head">
+          <h2 id="campaignsHeading" data-i18n="camp_title">حملاتنا الإغاثية والتنموية</h2>
+          <p class="vision-sub" data-i18n="camp_sub">اختر الحملة التي ترغب بدعمها مباشرة عبر بوابة Stripe</p>
+        </header>
+        <div class="filters-bar">
+          <div class="filter-pills" role="tablist" aria-label="تصنيف الحملات">
+            <button type="button" class="filter-btn is-active" data-cat="all" data-i18n="cat_all">الكل</button>
+            <button type="button" class="filter-btn" data-cat="children" data-i18n="cat_children">الأطفال والأيتام</button>
+            <button type="button" class="filter-btn" data-cat="food" data-i18n="cat_food">الطعام</button>
+            <button type="button" class="filter-btn" data-cat="relief" data-i18n="cat_relief">الإغاثة</button>
+            <button type="button" class="filter-btn" data-cat="health" data-i18n="cat_health">الصحة</button>
+            <button type="button" class="filter-btn" data-cat="education" data-i18n="cat_education">التعليم</button>
+          </div>
+          <input type="search" id="campaignSearch" class="search-input" placeholder="ابحث عن حملة..." data-i18n-placeholder="search_ph">
+        </div>
+        <section class="featured-campaign" id="featuredCampaign" aria-label="الحملة المميزة"></section>
+        <div class="campaigns-grid" id="campaignsGrid"></div>
+      </div>
+    </section>
+
+    <section class="tr-home-sec" id="transparency" aria-labelledby="transparencyHomeHeading">
+      <div class="tr-home-wrap">
+        <header class="tr-home-head">
+          <h2 id="transparencyHomeHeading" data-i18n="tr_title">الشفافية والمصداقية</h2>
+          <p class="vision-sub" data-i18n="tr_sub">نلتزم أمام كل متبرع بالوضوح في كل خطوة</p>
+        </header>
+        <div class="tr-mini-grid">
+          <article class="tr-mini-card"><h3 data-i18n="tr1_t">مؤسسة مرخّصة</h3><p data-i18n="tr1_d">مرخّصة برقم م.ش.ر (9) ومؤسسة منذ عام 2013م.</p></article>
+          <article class="tr-mini-card"><h3 data-i18n="tr2_t">تخصيص التبرع</h3><p data-i18n="tr2_d">يُصرف تبرعك على الحملة التي اخترتها وفق أهدافها المعلنة.</p></article>
+          <article class="tr-mini-card"><h3 data-i18n="tr3_t">توثيق ميداني</h3><p data-i18n="tr3_d">ننشر صوراً وتقارير توثق تنفيذ الحملات بعد كل توزيع.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-sec" id="contact" aria-labelledby="contactHeading">
+      <div class="contact-wrap">
+        <header class="contact-head">
+          <h2 id="contactHeading" data-i18n="contact_title">اتصل بنا</h2>
+          <p class="vision-sub" data-i18n="contact_sub">تواصل مع فريق متطوعي لمسة وفاء فلسطين مباشرة</p>
+        </header>
+        <div class="contact-cards">
+          <div class="contact-item"><small data-i18n="c_phone_l">الهاتف / واتساب</small><a href="tel:+972599626686" dir="ltr">+972 599 626 686</a></div>
+          <div class="contact-item"><small data-i18n="c_mail_l">البريد الإلكتروني</small><a href="mailto:lamsetwafa.org@gmail.com">lamsetwafa.org@gmail.com</a></div>
+          <div class="contact-item"><small data-i18n="c_loc_l">المقر</small><strong data-i18n="ft_loc">📍 غزة، فلسطين</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="detailsTitle"></h2>
+        <button type="button" class="modal-close" id="closeDetails" aria-label="إغلاق" data-i18n-aria="close_aria">×</button>
+      </div>
+      <img id="detailsHeroImg" class="detail-hero-img" src="" alt="">
+      <div class="detail-thumbs" id="detailsThumbs"></div>
+      <div class="detail-story" id="detailsStory"></div>
+      <h3 class="detail-impact-title" id="detailsImpactTitle">مساهمتك تعني</h3>
+      <ul class="detail-impact-list" id="detailsImpactList"></ul>
+      <div class="modal-actions">
+        <a href="https://donate.stripe.com/14A00jgbxbU72820do5c400" target="_blank" rel="noopener noreferrer" class="btn" id="detailsDonateBtn" data-i18n="donate_btn">تبرع</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة بوت «لمسة» المرتبطة بـ /api/chat -->
+  <section class="lamsa-panel" id="lamsaPanel" aria-label="محادثة بوت لمسة" data-i18n-aria="bot_panel_aria">
+    <div class="lamsa-head">
+      <div>
+        <strong data-i18n="bot_name">لمسة</strong>
+        <small data-i18n="bot_sub">مساعد المؤسسة الرسمي</small>
+      </div>
+      <button type="button" class="lamsa-close" id="closeLamsa" aria-label="إغلاق البوت" data-i18n-aria="bot_close_aria">×</button>
+    </div>
+    <div class="lamsa-suggestions" id="lamsaSuggestions" role="group" aria-label="الأسئلة المقترحة"></div>
+    <div class="lamsa-msgs" id="lamsaMsgs">
+      <div class="lamsa-msg bot" id="lamsaWelcome" data-i18n="bot_welcome">أهلاً بك، أنا «لمسة». أسألني عن سياسات التبرع، معلومات المؤسسة، أو الحملات المعتمدة.</div>
+    </div>
+    <form class="lamsa-form" id="lamsaForm">
+      <input type="text" id="lamsaInput" placeholder="اكتب سؤالك هنا..." data-i18n-placeholder="bot_ph" autocomplete="off" required>
+      <button type="submit" class="btn sm" id="lamsaSend" data-i18n="bot_send">إرسال</button>
+    </form>
+  </section>
+
+  <div class="fab">
+    <button class="up" id="up" type="button" aria-label="العودة للأعلى" data-i18n-aria="up_aria" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0b4f82" stroke-width="2.4"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <a class="wa" href="https://wa.me/972599626686" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب" data-i18n-aria="wa_aria">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3zm4.6 12.4c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .5.4l.8 1.9c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-.9c.2-.3.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+    </a>
+    <button class="bot-fab" id="openLamsa" type="button" aria-label="فتح بوت لمسة" aria-expanded="false" aria-controls="lamsaPanel" title="اسأل بوت لمسة" data-i18n-aria="bot_open_aria" data-i18n-title="bot_title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <rect x="4" y="7" width="16" height="12" rx="4"/>
+        <path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/>
+      </svg>
+      <span data-i18n="bot_fab_label">بوت لمسة</span>
+      <span class="bot-badge" data-i18n="bot_badge">اسألني</span>
+    </button>
+  </div>
+
+  <footer id="siteFooter">
+    <div class="fg">
+      <div>
+        <h4 data-i18n="ft_about_h">عن المؤسسة</h4>
+        <p data-i18n="ft_about_p">متطوعي لمسة وفاء فلسطين مؤسسة مرخّصة شبابية مجازة من وزارة الشباب والرياضة عام 2013 ترخيص م.ش.ر (9).</p>
+        <p class="ft-note" data-i18n="ft_policy_summary">نحترم خصوصيتك ولا نخزّن بيانات البطاقات (تُعالَج عبر Stripe). نجمع بيانات التواصل والحملة للإيصال والرد، ولا نبيعها. يُوجَّه التبرع لحملته أو لمبادرة مماثلة عند الفائض، مع توثيق واسترداد للأخطاء خلال مدة معقولة. لا نطلب بيانات بطاقة أو كلمات مرور عبر البريد أو الهاتف، وقد تتغير أرقام الحملات حسب الميدان.</p>
+      </div>
+      <div>
+        <h4 data-i18n="ft_pol_h">روابط وسياسات</h4>
+        <div class="ft-links-cols">
+          <div>
+            <a href="#about" data-i18n="nav_about">من نحن</a>
+            <a href="#areas" data-i18n="nav_areas">مجالاتنا</a>
+            <a href="#campaigns" data-i18n="nav_campaigns">حملاتنا</a>
+            <a href="#transparency" data-i18n="nav_transparency">الشفافية</a>
+            <a href="#siteFooter" data-policy-doc="privacy" data-i18n="pol_privacy">سياسة الخصوصية</a>
+          </div>
+          <div>
+            <a href="#siteFooter" data-policy-doc="terms" data-i18n="pol_terms">شروط الاستخدام</a>
+            <a href="#siteFooter" data-policy-doc="donation" data-i18n="pol_donation">سياسة التبرع</a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-contact-stack">
+        <h4 data-i18n="nav_contact">اتصل بنا</h4>
+        <a href="mailto:lamsetwafa.org@gmail.com">✉ lamsetwafa.org@gmail.com</a>
+        <a href="tel:+972599626686" dir="ltr">☎ +972 599 626 686</a>
+        <p data-i18n="ft_loc">📍 غزة، فلسطين</p>
+      </div>
+    </div>
+    <div class="fb" data-i18n="ft_copy">© 2026 متطوعي لمسة وفاء فلسطين · lamsetwafa.org · جميع الحقوق محفوظة</div>
+  </footer>
+
+  <script>
+    (() => {
+      const STRIPE_URL = "https://donate.stripe.com/14A00jgbxbU72820do5c400";
+      const LAMSA_API_BASE = "";
+
+      const STORAGE_KEYS = { theme: "lw_color_mode", rail: "lw_rail_mode", lang: "lw_lang", preloader: "lw_pre_seen" };
+      const H = document.documentElement;
+      const preloader = document.getElementById("preloader");
+      const hdr = document.getElementById("siteHeader");
+      const activeLabel = document.getElementById("activeSectionLabel");
+      const sp = document.getElementById("sp");
+      const up = document.getElementById("up");
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reducedMotion) {
+        const fxSelector = [
+          ".btn", ".st2 > div", ".info-card", ".v-card", ".area-card",
+          ".tr-mini-card", ".v-strat-card", ".contact-item", ".campaign-card"
+        ].join(",");
+
+        document.addEventListener("pointermove", (e) => {
+          const el = e.target.closest(fxSelector);
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const x = ((e.clientX - r.left) / r.width) * 100;
+          const y = ((e.clientY - r.top) / r.height) * 100;
+          el.style.setProperty("--fx-mx", `${x.toFixed(1)}%`);
+          el.style.setProperty("--fx-my", `${y.toFixed(1)}%`);
+        }, { passive: true });
+
+        document.addEventListener("pointerleave", (e) => {
+          const el = e.target.closest?.(fxSelector);
+          if (!el) return;
+          el.style.setProperty("--fx-mx", "50%");
+          el.style.setProperty("--fx-my", "50%");
+        }, true);
+
+        document.addEventListener("focusin", (e) => {
+          const el = e.target.closest?.(fxSelector);
+          if (!el) return;
+          el.style.setProperty("--fx-mx", "50%");
+          el.style.setProperty("--fx-my", "35%");
+        });
+      }
+
+      const CAMPAIGNS = [
+        {
+          id: "child-hope",
+          cat: "children",
+          featured: true,
+          images: ["صور/طفل يستنى أمل.jfif"],
+          ar: {
+            tag: "الأطفال والأيتام",
+            title: "طفل يستنى أمل",
+            desc: "طفل ينتظر مقعداً يتعلّم فيه، ويداً تطمئنه، وفرصة ليعيش طفولته.",
+            story: "في كل خيمة ومركز إيواء طفلٌ ينتظر. ينتظر مقعداً يتعلّم فيه، ودفتراً يكتب عليه اسمه، ويداً حانية تطمئنه حين يشتدّ عليه الخوف. ومن هؤلاء الأطفال من فقد سنده الأول، أباً كان أو أماً، فصار الأمل الذي ينتظره أكبر من عمره.\n\nحملة «طفل يستنى أمل» تقول لهذا الطفل: لستَ وحدك. نقف إلى جانب الأيتام والأطفال المحتاجين بحلقات التعليم داخل مراكز الإيواء، وبالمستلزمات الدراسية، وبأنشطة ترفيهية تعيد إلى وجوههم الابتسامة، يقدّمها متطوعون من أبناء المجتمع يؤمنون بأن الطفولة حق لا يسقط في الأزمات.",
+            impact: [
+              "مقعد تعليم وأدوات دراسية لطفل ينتظر فرصته.",
+              "ابتسامة ونشاط يعيد إليه شيئاً من طفولته.",
+              "رعاية تشعره بأن في هذا العالم من يسأل عنه.",
+              "حين تمنح طفلاً أملاً، فأنت تساهم في بناء مستقبل كامل."
+            ]
+          },
+          en: {
+            tag: "Children & Orphans",
+            title: "A Child Waiting for Hope",
+            desc: "A child waiting for a seat to learn, a reassuring hand, and a chance at childhood.",
+            story: "In every tent and shelter, a child is waiting for a seat to learn, a notebook, and reassurance.\n\nThe campaign supports orphans and children in need with learning circles, school supplies, and activities led by community volunteers.",
+            impact: [
+              "A learning seat and school supplies for a child.",
+              "Activities that restore part of their childhood.",
+              "Care that shows someone stands with them.",
+              "Giving hope helps build a full future."
+            ]
+          }
+        },
+        {
+          id: "health-clinics",
+          cat: "health",
+          images: ["صور/حملة الرعاية الصحية.jfif"],
+          ar: {
+            tag: "الصحة",
+            title: "حملة الرعاية الصحية: دعم العيادات",
+            desc: "صحة الإنسان أول ما يُحمى، وآخر ما يمكن تأجيله.",
+            story: "في ظروف يتعب فيها كل شيء، تبقى الحاجة إلى العلاج أشدّ الحاجات إلحاحاً. أدوية أساسية قد تنقص، ومستلزمات طبية قد تنفد، وعيادات مجتمعية تعمل بإمكانات محدودة لتخدم أعداداً تفوق طاقتها، وخلف كل حالة إنسان ينتظر من يمدّ له يده.\n\nتهدف حملة الرعاية الصحية إلى دعم العيادات والمراكز الطبية المجتمعية، وتوفير المستلزمات والأدوية الأساسية للفئات الأكثر احتياجاً: الأطفال وكبار السن والمرضى المزمنين، بمشاركة شباب متطوعين من طلبة الطب والتمريض والتخصصات الصحية.",
+            impact: [
+              "دواء يصل إلى من يحتاجه في وقته.",
+              "عيادة تستمر في استقبال المرضى بدل أن تُغلق أبوابها.",
+              "دعم لجيل شاب يؤمن بأن الطب رسالة إنسانية.",
+              "كل تبرع يخفف ألماً، وربما ينقذ حياة."
+            ]
+          },
+          en: {
+            tag: "Health",
+            title: "Healthcare Campaign: Clinic Support",
+            desc: "Human health comes first and cannot be delayed.",
+            story: "Supporting community clinics with essential medications and supplies for children, elders, and chronic patients.",
+            impact: [
+              "Medicine reaches patients on time.",
+              "Clinics stay open for patients.",
+              "Supporting medical and nursing volunteers.",
+              "Every donation eases pain and may save a life."
+            ]
+          }
+        },
+        {
+          id: "winter-blankets",
+          cat: "relief",
+          images: ["صور/حملة دفء الشتاء.jfif"],
+          ar: {
+            tag: "الإغاثة",
+            title: "حملة دفء الشتاء: توزيع البطانيات",
+            desc: "بطانية واحدة قد تكون الفرق بين ليلة باردة وليلة آمنة.",
+            story: "حين يحلّ الشتاء على غزة لا يأتي بالمطر وحده، بل ببرد ينفذ من جدران الخيام وأسقف الملاجئ، ويمسّ أول ما يمسّ الأطفال وكبار السن والمرضى. وفي كثير من البيوت المؤقتة لا توجد أغطية تكفي، فتقضي أسر كاملة لياليها متلاصقة بحثاً عن دفء يتقاسمه الجميع.\n\nمن هنا جاءت حملة دفء الشتاء. يخرج متطوعو لمسة وفاء إلى الأسر النازحة والمحتاجة ويسلّمون كل أسرة بطانيات سميكة مغلّفة بعناية، ليصلوا إلى من أنهكهم البرد ولا يجدون من يسأل عنهم.",
+            impact: [
+              "ليلة أدفأ لطفل ينام على أرض باردة.",
+              "راحة لأم تقلق على صغارها كلما اشتدّ الهواء.",
+              "وصول المساعدة إلى مستحقيها عبر متطوعين من أبناء المجتمع.",
+              "بطانية واحدة لا تغيّر العالم، لكنها قد تغيّر ليلة كاملة في حياة أسرة."
+            ]
+          },
+          en: {
+            tag: "Relief",
+            title: "Winter Warmth: Blanket Distribution",
+            desc: "One blanket can be the difference between a cold night and a safe one.",
+            story: "Distributing thick blankets to displaced families and shelters across Gaza.",
+            impact: [
+              "A warmer night for a child.",
+              "Peace of mind for mothers in cold weather.",
+              "Direct delivery by local volunteers.",
+              "Changing a full night for a family."
+            ]
+          }
+        },
+        {
+          id: "community-bakeries",
+          cat: "food",
+          images: ["صور/مشروع الأفران المجتمعية.jfif"],
+          ar: {
+            tag: "الطعام",
+            title: "مشروع الأفران المجتمعية: الخبز والطعام الخيري",
+            desc: "رغيف دافئ ووجبة ساخنة تصل إلى مائدة من فقد أبسط مقومات الحياة.",
+            story: "الخبز في غزة ليس مجرد طعام. هو أول ما تبحث عنه الأسرة النازحة في صباحها، وآخر ما يجتمع حوله أفرادها في مساءاتها. ومع صعوبة الظروف صار رغيف الخبز الطازج حلماً بعيداً لأسر كثيرة في شمال القطاع.\n\nفي مشروع الأفران المجتمعية تشتعل الأفران بأيدي متطوعين يعجنون ويخبزون ويوزّعون على الأهالي النازحين والمحتاجين خبزاً ومعجنات طازجة.",
+            impact: [
+              "وجبة دافئة لأسرة تنتظرها منذ الفجر.",
+              "دعم تشغيل الأفران والتكية يوماً بعد يوم.",
+              "كرامة في العطاء، فالطعام يصل طازجاً ومحترَماً.",
+              "ساهم في أن يبقى الفرن مشتعلاً، وأن يصل الدفء إلى مائدة جائعة."
+            ]
+          },
+          en: {
+            tag: "Food",
+            title: "Community Bakeries: Bread & Charity Meals",
+            desc: "Warm bread and hot meals reaching families in need.",
+            story: "Volunteers bake and distribute fresh bread and pastries to displaced families.",
+            impact: [
+              "Warm meals for families waiting since dawn.",
+              "Sustaining daily bakery operations.",
+              "Dignified fresh food delivery.",
+              "Keeping ovens running."
+            ]
+          }
+        },
+        {
+          id: "takeya-meals",
+          cat: "food",
+          images: ["صور/تكية لمسة وفاء فلسطين.jfif"],
+          ar: {
+            tag: "الطعام",
+            title: "تكية لمسة وفاء فلسطين: وجبات للأسر النازحة",
+            desc: "وجبة ساخنة تصل إلى أسرة في مركز إيواء.",
+            story: "في مراكز الإيواء تنتظر الأسر وجبة تُشعرها بأن أحداً يسأل عنها. وحين تقلّ الإمكانات وتغيب المطابخ، تصبح الوجبة الساخنة أكثر من طعام: هي طمأنينة ليوم كامل.\n\nتعمل تكية لمسة وفاء فلسطين على تجهيز وجبات الطعام وتوزيعها على الأسر النازحة في مراكز الإيواء بقطاع غزة، بأيدي متطوعين يحرصون على أن تصل كل وجبة مرتّبة ومحترِمة لمن يستلمها.",
+            impact: [
+              "وجبة ساخنة لأسرة نازحة في مركز إيواء.",
+              "دعم تجهيز الوجبات وتوزيعها بانتظام.",
+              "كرامة في العطاء، فالطعام يصل مرتّباً ومحترَماً.",
+              "وجبة واحدة قد تكون الفرق بين يوم صعب ويوم يُحتمل."
+            ]
+          },
+          en: {
+            tag: "Food",
+            title: "Lamset Wafa Takeya: Meals for Displaced Families",
+            desc: "Hot meals delivered to families in shelters.",
+            story: "Preparing and distributing dignified hot meals in Gaza shelters.",
+            impact: [
+              "Hot meals for displaced families.",
+              "Regular meal preparation and delivery.",
+              "Dignified distribution by volunteers.",
+              "Easing a difficult day."
+            ]
+          }
+        },
+        {
+          id: "continuous-education",
+          cat: "education",
+          images: ["صور/التعليم المستمر في مراكز الإيواء.jfif"],
+          ar: {
+            tag: "التعليم",
+            title: "التعليم المستمر في مراكز الإيواء",
+            desc: "حتى لا ينقطع الطفل عن التعلّم رغم النزوح.",
+            story: "حين ينقطع الأطفال عن مدارسهم، لا يضيع الدرس وحده، بل يضيع شيء من الأمان والروتين الذي يحتاجه كل طفل ليشعر أن الحياة تمضي.\n\nتنفّذ دائرة التعليم المستمر وخدمة المجتمع حلقات لتدريس المرحلة الأساسية في مراكز الإيواء، بمتطوعين ومتطوعات يجلسون مع الأطفال ويعلّمونهم الحروف والأرقام والكتابة، ويعيدون إليهم عادة الدفتر والقلم.",
+            impact: [
+              "مقعد تعليم وأدوات دراسية لطفل مهجّر.",
+              "استمرار حلقات التعليم داخل مراكز الإيواء.",
+              "دعم متطوعين يؤمنون بأن التعليم حق لا يسقط في الأزمات.",
+              "قلم ودفتر… قد يكونان أول خطوة نحو مستقبل جديد."
+            ]
+          },
+          en: {
+            tag: "Education",
+            title: "Continuous Education in Shelters",
+            desc: "Keeping children learning despite displacement.",
+            story: "Basic literacy and numeracy circles inside shelters led by volunteer educators.",
+            impact: [
+              "Learning seat and supplies for displaced children.",
+              "Sustaining shelter learning circles.",
+              "Supporting volunteer teachers.",
+              "A first step toward a new future."
+            ]
+          }
+        },
+        {
+          id: "medical-kits",
+          cat: "health",
+          images: ["صور/الحقائب الطبية.jfif"],
+          ar: {
+            tag: "الصحة",
+            title: "الحقائب الطبية: مستلزمات جاهزة للتوزيع",
+            desc: "حقيبة تحمل المستلزمات الطبية الأساسية إلى من يحتاجها.",
+            story: "في ظروف الأزمات، يصبح وجود المستلزمات الطبية الأساسية في متناول اليد فرقاً حقيقياً بين ألم يطول وعلاج يصل في وقته.\n\nيعمل متطوعو الفريق على تجهيز حقائب طبية تضم مستلزمات وأدوية أساسية، وترتيبها وتغليفها ليتم توزيعها على من يحتاجها، بمشاركة شباب من التخصصات الصحية.",
+            impact: [
+              "مستلزمات طبية أساسية تصل إلى من يحتاجها.",
+              "دعم تجهيز الحقائب وتوزيعها.",
+              "مشاركة الشباب المتطوعين من التخصصات الصحية في الخدمة.",
+              "حقيبة واحدة قد تحمل بين أدواتها فرصة للشفاء."
+            ]
+          },
+          en: {
+            tag: "Health",
+            title: "Medical Kits: Ready for Distribution",
+            desc: "Essential medical kits packed for those in need.",
+            story: "Health volunteers prepare and package essential medical kits for urgent distribution.",
+            impact: [
+              "Essential medical supplies reach patients.",
+              "Supporting kit assembly and distribution.",
+              "Engaging health-specialty volunteers.",
+              "A chance for healing in every kit."
+            ]
+          }
+        }
+      ];
+
+      const POLICY_DOCS = {
+        privacy: {
+          ar: {
+            title: "سياسة الخصوصية",
+            story: "نجمع الاسم والبريد والهاتف ومبلغ التبرع والحملة والرسالة للتواصل والإيصال والتقارير المجمّعة.\nلا نبيع البيانات ولا نخزّن بيانات البطاقات (تُعالَج عبر Stripe). لطلب التعديل أو الحذف: lamsetwafa.org@gmail.com.",
+            impact: ["حماية خصوصية المتبرع", "معالجة آمنة عبر Stripe", "إمكانية طلب تصحيح أو حذف البيانات"]
+          },
+          en: {
+            title: "Privacy Policy",
+            story: "We collect name, email, phone, amount, campaign, and message for receipts and aggregated reports.\nNo data is sold and card data is not stored (processed via Stripe). Requests: lamsetwafa.org@gmail.com.",
+            impact: ["Donor privacy protection", "Secure Stripe processing", "Correction or deletion requests"]
+          }
+        },
+        terms: {
+          ar: {
+            title: "شروط الاستخدام",
+            story: "الموقع للتعريف بالمؤسسة وحملاتها والتبرع أو التطوع أو التواصل.\nيلتزم المستخدم بصحة البيانات وعدم إساءة الاستخدام أو محاولة الاختراق. المحتوى مملوك للمؤسسة، وقد تتغير أرقام الحملات حسب الظروف الميدانية.",
+            impact: ["الالتزام بالقوانين وأهداف المؤسسة", "حماية حقوق المحتوى والشعار", "للاستفسار: lamsetwafa.org@gmail.com"]
+          },
+          en: {
+            title: "Terms of Use",
+            story: "For organizational info, campaigns, donations, volunteering, and contact.\nAccurate data and lawful use are required; content is owned by the organization and figures may shift.",
+            impact: ["Lawful and respectful use", "Intellectual property protection", "Contact: lamsetwafa.org@gmail.com"]
+          }
+        },
+        donation: {
+          ar: {
+            title: "سياسة التبرع",
+            story: "يُوجَّه التبرع لحملته المعلنة، وعند الفائض أو تعذّر التنفيذ يُحوَّل لحملة مماثلة مع الإعلان.\nنؤكد الدفع ونرسل شكر وإيصالاً وتوثيقاً، وننظر في طلبات الاسترداد عند الخطأ خلال مدة معقولة.\nلا نطلب بيانات بطاقة أو كلمات مرور عبر البريد أو الهاتف.",
+            impact: ["تخصيص واضح للأثر", "توثيق وإيصال رسمي", "حماية المتبرع من الاحتيال"]
+          },
+          en: {
+            title: "Donation Policy",
+            story: "Funds go to the selected campaign or a similar one if surplus/blocked, with notice.\nConfirmation, receipts, documentation, and reasonable error refunds apply. Never share cards/passwords by email or phone.",
+            impact: ["Dedicated allocation", "Receipts & field proof", "Anti-phishing donor protection"]
+          }
+        }
+      };
+
+      const I18N = {
+        ar: {
+          title: "مركز التبرع الرسمي | متطوعي لمسة وفاء فلسطين",
+          logo_alt: "شعار متطوعي لمسة وفاء فلسطين",
+          about_img_alt: "أنشطة متطوعي لمسة وفاء فلسطين مع الأطفال",
+          brand: "متطوعي لمسة وفاء<br>فلسطين",
+          donate_now: "❤ تبرع الآن", campaigns_btn: "استعرض الحملات", about_btn: "تعرّف علينا",
+          badge: "✔ مؤسسة مرخّصة شبابية مجازة من وزارة الشباب والرياضة عام 2013، ترخيص م.ش.ر (9)، وفق قانون الشباب الفلسطيني الذي أُسِّس عام 2011",
+          hero_title: "معاً نصنع <em>الأمل</em><br>يداً بيد نحو العطاء",
+          hero_desc: "متطوعي لمسة وفاء فلسطين: مؤسسة مجتمعية تعمل على توزيع الغذاء والكسوة ودعم الصحة ورعاية الأطفال في قطاع غزة.",
+          chip1: "إيصال ورسالة شكر", chip2: "توثيق بالصور", chip3: "تخصيص التبرع لحملتك",
+          goal_label: "هدف كل مبادرة", stat_ben: "مستفيد", stat_proj: "مشروع منجز", stat_vol: "متطوع", stat_areas: "منطقة مستهدفة",
+          about_h1: "من نحن",
+          about_lead: "مركز متطوعي لمسة وفاء الشبابي هو مركز شبابي مجتمعي تأسس عام 2013 في قطاع غزة، يجمع بين تمكين الشباب وتنمية قدراتهم، وتنفيذ المبادرات الإنسانية والتنموية التي تخدم المجتمع وتستجيب لاحتياجات الأسر والفئات الأكثر احتياجاً.",
+          story_h2: "قصتنا",
+          story_p1: "منذ تأسيس المركز عام 2013، انطلق من قناعة راسخة بأن الشباب هم ركيزة التغيير الإيجابي، وأن العمل التطوعي رسالة وفاء وانتماء ومسؤولية مجتمعية تتجاوز تقديم المساعدة العابرة إلى صناعة أثر حقيقي.",
+          story_p2: "ومع تصاعد التحديات والظروف الإنسانية الصعبة في قطاع غزة، واصل المركز توجيه طاقات الشباب نحو خدمة الناس والوقوف إلى جانب الأسر المتضررة والفئات الأكثر احتياجاً، مع الحفاظ على كرامة الإنسان ووضعه في مقدمة الأولويات، وتوسيع نطاق العمل ليشمل الجوانب الإغاثية والتنموية والصحية والتعليمية والثقافية والرياضية.",
+          info_name_l: "اسم المؤسسة", info_name_v: "مركز متطوعي لمسة وفاء الشبابي",
+          info_year_l: "سنة التأسيس", info_year_v: "2013",
+          info_type_l: "طبيعة العمل", info_type_v: "مركز شبابي مجتمعي تطوعي وتنموي وإغاثي",
+          info_area_l: "النطاق الجغرافي", info_area_v: "قطاع غزة",
+          v_title: "متطوعي لمسة وفاء فلسطين", v_sub: "منذ عام 2013... لمسة عطاء تصنع فرقاً",
+          tab_vm: "الرؤية والرسالة", tab_values: "القيم الجوهرية", tab_goals: "الأهداف", tab_strat: "الأهداف الاستراتيجية",
+          vm_v_t: "الرؤية", vm_v_d: "مجتمع متماسك وفاعل، يمتلك شبابه القدرة على المبادرة وصناعة التغيير الإيجابي، والمشاركة الفاعلة في التنمية المجتمعية والإنسانية.",
+          vm_m_t: "الرسالة", vm_m_d: "ترسيخ ثقافة التطوع والعطاء، وتمكين الشباب وتطوير قدراتهم، وتنفيذ برامج ومبادرات إنسانية وتنموية تسهم في خدمة المجتمع وتحسين حياة الأسر والفئات الأكثر احتياجاً.",
+          val1_t: "الوفاء والانتماء", val1_d: "الالتزام الصادق تجاه المجتمع والإنسان بوصف التطوع مسؤولية لا مجرد مبادرة عابرة.",
+          val2_t: "العطاء والتكافل", val2_d: "الوقوف إلى جانب الأسر المتضررة والفئات الأكثر احتياجاً وتعزيز روح التضامن.",
+          val3_t: "التمكين والمبادرة", val3_d: "تحفيز الشباب على الابتكار والمبادرة وتنمية قدراتهم القيادية والمهنية.",
+          val4_t: "الكرامة الإنسانية", val4_d: "صون كرامة الإنسان وتلبية احتياجاته الأساسية دون تمييز.",
+          val5_t: "الشراكة والاستدامة", val5_d: "بناء علاقات تعاون فاعلة مع المجتمع والداعمين لضمان استمرار الأثر.",
+          val6_t: "المصداقية والمسؤولية", val6_d: "إدارة المبادرات بوضوح ومهنية والعمل على توجيه الدعم لمستحقيه.",
+          g1: "تأهيل الكوادر الشبابية وتنمية قدراتهم وتطوير مهاراتهم العقلية", g2: "إعداد قيادات شبابية مميزة وقوية", g3: "تعزيز ثقافة العمل التطوعي", g4: "تعزيز المشاركة المجتمعية وتقوية قدراتهم", g5: "تنمية ثقافة العمل الجماعي وتنمية روح التعاون المشترك", g6: "البحث والابتكار من أجل التطوير الدائم والمستمر", g7: "خدمة المجتمع وتلبية احتياجاتهم الحياتية",
+          s1: "نشر ثقافة التطوع والمسؤولية المجتمعية بين الشباب.", s2: "تأهيل الشباب وتنمية مهاراتهم الشخصية والمهنية والقيادية لتعزيز جاهزيتهم وسهولة اندماجهم في سوق العمل والمجتمع.", s3: "دعم الأسر المتضررة والفئات الأكثر احتياجاً وتخفيف الأعباء المعيشية عنها عبر مبادرات إنسانية ومجتمعية.", s4: "إشراك الشباب في تصميم وتنفيذ المبادرات التي تستجيب للاحتياجات الفعلية للمجتمع.", s5: "تعزيز استدامة البرامج من خلال تنويع الدعم وتوسيع الشراكات.",
+          areas_title: "ماذا نقدم للشباب والمجتمع؟",
+          a_comm_t: "للمجتمع والأسر المحتاجة", a_comm_d: "مبادرات إغاثية ومجتمعية تسهم في مساندة المتضررين وتلبية الاحتياجات الأساسية وتعزيز التكافل.",
+          a_youth_t: "للشباب", a_youth_d: "مساحات للمبادرة والمشاركة المجتمعية، وبرامج للتدريب والتأهيل وبناء القدرات القيادية والمهنية، ودعم المبادرات والمشاريع الصغيرة.",
+          a_sust_t: "الاستدامة والتطوير", a_sust_d: "يعمل المركز على بناء نموذج عمل مستدام عبر تنويع مصادر الدعم، وتوسيع الشراكات المجتمعية، وتنفيذ حملات تعريفية وإعلامية تستقطب الداعمين وتدعم استمرارية البرامج وتوسيع وصولها إلى مزيد من المستفيدين.",
+          camp_title: "حملاتنا الإغاثية والتنموية", camp_sub: "اختر الحملة التي ترغب بدعمها مباشرة عبر بوابة Stripe",
+          cat_all: "الكل", cat_children: "الأطفال والأيتام", cat_food: "الطعام", cat_relief: "الإغاثة", cat_health: "الصحة", cat_education: "التعليم",
+          search_ph: "ابحث عن حملة...", details_btn: "التفاصيل", donate_btn: "تبرع", impact_title: "مساهمتك تعني",
+          empty_msg: "لا توجد حملات مطابقة لبحثك أو التصنيف الحالي.", reset_filters: "عرض جميع الحملات",
+          tr_title: "الشفافية والمصداقية", tr_sub: "نلتزم أمام كل متبرع بالوضوح في كل خطوة",
+          tr1_t: "مؤسسة مرخّصة", tr1_d: "مرخّصة برقم م.ش.ر (9) ومؤسسة منذ عام 2013م.",
+          tr2_t: "تخصيص التبرع", tr2_d: "يُصرف تبرعك على الحملة التي اخترتها وفق أهدافها المعلنة.",
+          tr3_t: "توثيق ميداني", tr3_d: "ننشر صوراً وتقارير توثق تنفيذ الحملات بعد كل توزيع.",
+          contact_title: "اتصل بنا", contact_sub: "تواصل مع فريق متطوعي لمسة وفاء فلسطين مباشرة",
+          c_phone_l: "الهاتف / واتساب", c_mail_l: "البريد الإلكتروني", c_loc_l: "المقر",
+          nav_home: "الرئيسية", nav_about: "من نحن", nav_vision: "رؤيتنا", nav_areas: "مجالاتنا", nav_campaigns: "حملاتنا", nav_transparency: "الشفافية", nav_contact: "اتصل بنا",
+          mq: ["وفاء", "أمل", "عطاء", "كرامة", "تضامن", "إنسانية", "أثر"],
+          ft_about_h: "عن المؤسسة", ft_about_p: "متطوعي لمسة وفاء فلسطين مؤسسة مرخّصة شبابية مجازة من وزارة الشباب والرياضة عام 2013 ترخيص م.ش.ر (9).",
+          ft_policy_summary: "نحترم خصوصيتك ولا نخزّن بيانات البطاقات (تُعالَج عبر Stripe). نجمع بيانات التواصل والحملة للإيصال والرد، ولا نبيعها. يُوجَّه التبرع لحملته أو لمبادرة مماثلة عند الفائض، مع توثيق واسترداد للأخطاء خلال مدة معقولة. لا نطلب بيانات بطاقة أو كلمات مرور عبر البريد أو الهاتف، وقد تتغير أرقام الحملات حسب الميدان.",
+          ft_pol_h: "روابط وسياسات", ft_loc: "📍 غزة، فلسطين",
+          pol_privacy: "سياسة الخصوصية", pol_terms: "شروط الاستخدام", pol_donation: "سياسة التبرع",
+          ft_copy: "© 2026 متطوعي لمسة وفاء فلسطين · lamsetwafa.org · جميع الحقوق محفوظة",
+          close_aria: "إغلاق", up_aria: "العودة للأعلى", wa_aria: "تواصل عبر واتساب",
+          bot_name: "لمسة", bot_sub: "مساعد المؤسسة الرسمي",
+          bot_welcome: "أهلاً بك، أنا «لمسة». أسألني عن سياسات التبرع، معلومات المؤسسة، أو الحملات المعتمدة.",
+          bot_ph: "اكتب سؤالك هنا...", bot_send: "إرسال",
+          bot_fab_label: "بوت لمسة", bot_badge: "اسألني", bot_title: "اسأل بوت لمسة",
+          bot_open_aria: "فتح بوت لمسة", bot_close_aria: "إغلاق البوت", bot_panel_aria: "محادثة بوت لمسة",
+          bot_source_prefix: "المصدر: ", bot_no_perm: "ليس لدي صلاحيات لهذا السؤال", bot_net_err: "تعذّر الاتصال بخادم بوت لمسة حالياً.", bot_sug_aria: "الأسئلة المقترحة",
+          lang_btn: "EN", lang_aria: "Switch to English"
+        },
+        en: {
+          title: "Lamset Wafa Volunteers – Palestine | Official Donation Center",
+          logo_alt: "Lamset Wafa Volunteers Palestine Logo",
+          about_img_alt: "Lamset Wafa Volunteers Palestine children activities",
+          brand: "Lamset Wafa<br>Volunteers",
+          donate_now: "❤ Donate Now", campaigns_btn: "Explore Campaigns", about_btn: "About Us",
+          badge: "✔ Licensed youth foundation approved by the Ministry of Youth & Sports (2013), reg. M.S.R (9), under Palestinian Youth Law (2011)",
+          hero_title: "Together We Create <em>Hope</em><br>Hand in Hand Toward Giving",
+          hero_desc: "Lamset Wafa Volunteers – Palestine: a community organization delivering food, clothing, healthcare, and child support in Gaza.",
+          chip1: "Receipt & Thank-You Note", chip2: "Photo Documentation", chip3: "Dedicated Campaign Giving",
+          goal_label: "Initiative Goal", stat_ben: "Beneficiaries", stat_proj: "Projects", stat_vol: "Volunteers", stat_areas: "Areas Covered",
+          about_h1: "About Us",
+          about_lead: "Lamset Wafa Youth Volunteers Center is a community youth center founded in 2013 in the Gaza Strip, uniting youth empowerment and capacity building with humanitarian and development initiatives serving families in need.",
+          story_h2: "Our Story",
+          story_p1: "Since its founding in 2013, the center has built on the belief that youth are pillars of positive change and that volunteerism is a mission of loyalty and social responsibility that creates lasting impact.",
+          story_p2: "Amid growing humanitarian challenges in Gaza, the center continues to channel youth energy into serving affected families while upholding human dignity and expanding across relief, development, health, education, culture, and sports.",
+          info_name_l: "Organization Name", info_name_v: "Lamset Wafa Youth Volunteers Center",
+          info_year_l: "Founded", info_year_v: "2013",
+          info_type_l: "Nature of Work", info_type_v: "Youth community, volunteer, development & relief center",
+          info_area_l: "Geographic Scope", info_area_v: "Gaza Strip",
+          v_title: "Lamset Wafa Volunteers – Palestine", v_sub: "Since 2013... a touch of giving that makes a difference",
+          tab_vm: "Vision & Mission", tab_values: "Core Values", tab_goals: "Goals", tab_strat: "Strategic Goals",
+          vm_v_t: "Vision", vm_v_d: "A cohesive, active community whose youth have the power to initiate positive change and contribute to social and humanitarian development.",
+          vm_m_t: "Mission", vm_m_d: "Consolidating volunteerism and giving, empowering youth, and delivering humanitarian and development initiatives that improve lives.",
+          val1_t: "Loyalty & Belonging", val1_d: "Sincere commitment to society and humanity as an ongoing responsibility.",
+          val2_t: "Giving & Solidarity", val2_d: "Standing with affected families and strengthening community solidarity.",
+          val3_t: "Empowerment & Initiative", val3_d: "Encouraging youth innovation, leadership, and professional growth.",
+          val4_t: "Human Dignity", val4_d: "Preserving human dignity and meeting basic needs without discrimination.",
+          val5_t: "Partnership & Sustainability", val5_d: "Building lasting partnerships with communities and supporters.",
+          val6_t: "Credibility & Accountability", val6_d: "Managing initiatives transparently and directing aid to those in need.",
+          g1: "Qualifying youth cadres and developing their capacities and mental skills", g2: "Preparing distinguished and strong youth leaders", g3: "Promoting a culture of volunteer work", g4: "Strengthening community participation and capacities", g5: "Developing teamwork and collaborative spirit", g6: "Research and innovation for continuous improvement", g7: "Serving the community and meeting daily needs",
+          s1: "Spreading a culture of volunteerism and social responsibility among youth.", s2: "Qualifying youth and building personal, professional, and leadership skills.", s3: "Supporting affected families and easing living burdens through humanitarian initiatives.", s4: "Engaging youth in designing and executing community-driven initiatives.", s5: "Enhancing program sustainability by diversifying support and expanding partnerships.",
+          areas_title: "What Do We Offer Youth & Community?",
+          a_comm_t: "For Community & Families in Need", a_comm_d: "Relief and community initiatives supporting affected families, meeting basic needs, and strengthening solidarity.",
+          a_youth_t: "For Youth", a_youth_d: "Spaces for initiative and civic participation, training and capacity-building programs, and support for youth projects.",
+          a_sust_t: "Sustainability & Development", a_sust_d: "Building a sustainable model by diversifying funding, expanding partnerships, and running outreach campaigns to sustain impact.",
+          camp_title: "Relief & Development Campaigns", camp_sub: "Choose a campaign to support directly via Stripe",
+          cat_all: "All", cat_children: "Children & Orphans", cat_food: "Food", cat_relief: "Relief", cat_health: "Health", cat_education: "Education",
+          search_ph: "Search campaigns...", details_btn: "Details", donate_btn: "Donate", impact_title: "Your Contribution Means",
+          empty_msg: "No campaigns match your current search or category.", reset_filters: "Show All Campaigns",
+          tr_title: "Transparency & Credibility", tr_sub: "Committed to clarity with every donor at every step",
+          tr1_t: "Licensed Foundation", tr1_d: "Licensed under reg. M.S.R (9) and founded in 2013.",
+          tr2_t: "Dedicated Allocation", tr2_d: "Your donation goes to the campaign you choose per its stated goals.",
+          tr3_t: "Field Documentation", tr3_d: "We publish photos and reports documenting each distribution.",
+          contact_title: "Contact Us", contact_sub: "Reach out to the Lamset Wafa Volunteers team directly",
+          c_phone_l: "Phone / WhatsApp", c_mail_l: "Email", c_loc_l: "Location",
+          nav_home: "Home", nav_about: "About Us", nav_vision: "Vision", nav_areas: "Areas", nav_campaigns: "Campaigns", nav_transparency: "Transparency", nav_contact: "Contact",
+          mq: ["Loyalty", "Hope", "Giving", "Dignity", "Solidarity", "Humanity", "Impact"],
+          ft_about_h: "About Us", ft_about_p: "Lamset Wafa Volunteers – Palestine is a licensed youth foundation approved in 2013 under reg. M.S.R (9).",
+          ft_policy_summary: "We respect your privacy and do not store card data (processed via Stripe). Contact and campaign details are used for receipts and replies, never sold. Donations go to their campaign or a similar one if needed, with documentation and error refunds within a reasonable period. We never ask for cards or passwords by email/phone; figures may vary.",
+          ft_pol_h: "Links & Policies", ft_loc: "📍 Gaza, Palestine",
+          pol_privacy: "Privacy Policy", pol_terms: "Terms of Use", pol_donation: "Donation Policy",
+          ft_copy: "© 2026 Lamset Wafa Volunteers Palestine · lamsetwafa.org · All rights reserved",
+          close_aria: "Close", up_aria: "Back to top", wa_aria: "Contact via WhatsApp",
+          bot_name: "Lamsa", bot_sub: "Official Organization Assistant",
+          bot_welcome: "Welcome, I'm Lamsa. Ask me about donation policies, organization info, or approved campaigns.",
+          bot_ph: "Type your question here...", bot_send: "Send",
+          bot_fab_label: "Lamsa Bot", bot_badge: "Ask me", bot_title: "Ask Lamsa Bot",
+          bot_open_aria: "Open Lamsa Bot", bot_close_aria: "Close bot", bot_panel_aria: "Lamsa Bot chat",
+          bot_source_prefix: "Source: ", bot_no_perm: "I do not have permission to answer this question.", bot_net_err: "Unable to reach the Lamsa Bot server right now.", bot_sug_aria: "Suggested questions",
+          lang_btn: "عربي", lang_aria: "التبديل إلى العربية"
+        }
+      };
+
+      let activeCat = "all";
+      let searchQuery = "";
+      let lastTriggerEl = null;
+
+      const renderCampaigns = () => {
+        const lang = H.lang === "en" ? "en" : "ar";
+        const d = I18N[lang];
+        const featuredEl = document.getElementById("featuredCampaign");
+        const grid = document.getElementById("campaignsGrid");
+        if (!grid) return;
+
+        const filtered = CAMPAIGNS.filter((c) => {
+          const matchCat = activeCat === "all" || c.cat === activeCat;
+          const text = `${c.ar.title} ${c.en.title} ${c.ar.desc} ${c.en.desc}`.toLowerCase();
+          return matchCat && (!searchQuery || text.includes(searchQuery.toLowerCase()));
+        });
+
+        const featured = filtered.find((c) => c.featured) || (activeCat === "all" && !searchQuery ? CAMPAIGNS[0] : null);
+        if (featured && featuredEl) {
+          const info = featured[lang];
+          featuredEl.style.display = "grid";
+          featuredEl.innerHTML = `
+            <div class="featured-body">
+              <div class="campaign-top">
+                <span class="campaign-tag">${info.tag}</span>
+              </div>
+              <h3>${info.title}</h3>
+              <p>${info.desc}</p>
+              <div class="campaign-actions">
+                <a href="${STRIPE_URL}" target="_blank" rel="noopener noreferrer" class="btn sm" style="flex:1">${d.donate_btn}</a>
+                <button type="button" class="btn bl2 sm" data-open-details="${featured.id}" style="flex:1">${d.details_btn}</button>
+              </div>
+            </div>
+            <div class="featured-media">
+              <span class="badge-cat">${info.tag}</span>
+              <img src="${featured.images[0]}" alt="${info.title}" onerror="this.src='صور/logo.png'">
+            </div>
+          `;
+        } else if (featuredEl) {
+          featuredEl.style.display = "none";
+        }
+
+        const list = filtered.filter((c) => !featured || c.id !== featured.id);
+        if (!list.length && !featured) {
+          grid.innerHTML = `
+            <div class="empty-campaigns">
+              <p style="font-weight:800;color:var(--hd)">${d.empty_msg}</p>
+              <button type="button" class="btn sm" id="resetCampaignFilters">${d.reset_filters}</button>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = list.map((c) => {
+          const info = c[lang];
+          return `
+            <article class="campaign-card">
+              <div class="campaign-media">
+                <span class="badge-cat">${info.tag}</span>
+                <img src="${c.images[0]}" alt="${info.title}" onerror="this.src='صور/logo.png'">
+              </div>
+              <div class="campaign-content">
+                <h3>${info.title}</h3>
+                <p>${info.desc}</p>
+                <div class="campaign-actions">
+                  <a href="${STRIPE_URL}" target="_blank" rel="noopener noreferrer" class="btn sm" style="flex:1">${d.donate_btn}</a>
+                  <button type="button" class="btn bl2 sm" data-open-details="${c.id}" style="flex:1">${d.details_btn}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      };
+
+      const hidePreloader = () => {
+        if (!preloader || preloader.classList.contains("hide")) return;
+        preloader.classList.add("hide");
+        document.body.classList.remove("preloading");
+        try { sessionStorage.setItem(STORAGE_KEYS.preloader, "1"); } catch (_) {}
+      };
+
+      let seenInSession = false;
+      try { seenInSession = sessionStorage.getItem(STORAGE_KEYS.preloader) === "1"; } catch (_) {}
+      if (seenInSession) {
+        hidePreloader();
+      } else {
+        window.addEventListener("load", () => setTimeout(hidePreloader, 1200), { once: true });
+        setTimeout(hidePreloader, 3500);
+      }
+
+      const tabs = [...document.querySelectorAll(".vision-tab")];
+      const panels = Object.fromEntries([...document.querySelectorAll(".vision-panel")].map((p) => [p.id.replace("home-panel-", ""), p]));
+      tabs.forEach((tab) => tab.addEventListener("click", () => {
+        const key = tab.dataset.tab;
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== key; });
+      }));
+
+      const thb = document.getElementById("thb");
+      const themeIcon = document.getElementById("themeIcon");
+      const setTheme = (mode) => {
+        const isDark = mode === "dark";
+        if (isDark) H.dataset.mode = "dark"; else delete H.dataset.mode;
+        if (themeIcon) {
+          themeIcon.innerHTML = isDark
+            ? '<circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>'
+            : '<path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path>';
+        }
+        thb?.setAttribute("aria-pressed", String(isDark));
+        try { localStorage.setItem(STORAGE_KEYS.theme, isDark ? "dark" : "light"); } catch (_) {}
+      };
+      thb?.addEventListener("click", () => setTheme(H.dataset.mode === "dark" ? "light" : "dark"));
+
+      const am = document.getElementById("am");
+      const setRailMode = (mode) => {
+        if (!am) return;
+        am.dataset.mode = mode;
+        document.body.classList.toggle("side-open", mode === "side");
+        try { localStorage.setItem(STORAGE_KEYS.rail, mode); } catch (_) {}
+      };
+      document.getElementById("mdb")?.addEventListener("click", () => setRailMode(am?.dataset.mode === "side" ? "rail" : "side"));
+      document.getElementById("amPin")?.addEventListener("click", () => setRailMode(am?.dataset.mode === "side" ? "rail" : "side"));
+
+      const applyLang = (lang) => {
+        const l = lang === "en" ? "en" : "ar";
+        const d = I18N[l];
+        H.lang = l; H.dir = l === "en" ? "ltr" : "rtl";
+        document.title = d.title;
+        document.querySelectorAll("[data-i18n]").forEach((el) => { if (d[el.dataset.i18n] !== undefined) el.textContent = d[el.dataset.i18n]; });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (d[el.dataset.i18nHtml] !== undefined) el.innerHTML = d[el.dataset.i18nHtml]; });
+        document.querySelectorAll("[data-i18n-alt]").forEach((el) => { if (d[el.dataset.i18nAlt] !== undefined) el.alt = d[el.dataset.i18nAlt]; });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { if (d[el.dataset.i18nPlaceholder] !== undefined) el.placeholder = d[el.dataset.i18nPlaceholder]; });
+        document.querySelectorAll("[data-i18n-aria]").forEach((el) => { if (d[el.dataset.i18nAria] !== undefined) el.setAttribute("aria-label", d[el.dataset.i18nAria]); });
+        document.querySelectorAll("[data-i18n-title]").forEach((el) => { if (d[el.dataset.i18nTitle] !== undefined) el.setAttribute("title", d[el.dataset.i18nTitle]); });
+        document.querySelectorAll("[data-i18n-key]").forEach((el) => {
+          const lb = el.querySelector(".lb");
+          if (lb && d[el.dataset.i18nKey]) lb.textContent = d[el.dataset.i18nKey];
+        });
+        const mqTrack = document.getElementById("mqTrack");
+        if (mqTrack) mqTrack.innerHTML = [...d.mq, ...d.mq].map((w) => `<span>${w}</span>`).join("");
+        const langbtn = document.getElementById("langbtn");
+        if (langbtn) { langbtn.textContent = d.lang_btn; langbtn.setAttribute("aria-label", d.lang_aria); }
+        try { localStorage.setItem(STORAGE_KEYS.lang, l); } catch (_) {}
+        renderLamsaSuggestions(l);
+        renderCampaigns();
+      };
+      document.getElementById("langbtn")?.addEventListener("click", () => applyLang(H.lang === "en" ? "ar" : "en"));
+
+      const resetCampaignFilters = () => {
+        activeCat = "all";
+        searchQuery = "";
+        const searchEl = document.getElementById("campaignSearch");
+        if (searchEl) searchEl.value = "";
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.cat === "all"));
+        renderCampaigns();
+      };
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+          renderCampaigns();
+        });
+      });
+      document.getElementById("campaignSearch")?.addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim();
+        renderCampaigns();
+      });
+
+      const detailsModal = document.getElementById("detailsModal");
+
+      const closeDetailsModal = () => {
+        detailsModal?.classList.remove("open");
+        if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+          lastTriggerEl.focus();
+          lastTriggerEl = null;
+        }
+      };
+
+      const openDetailsFor = (id, triggerEl) => {
+        const campaign = CAMPAIGNS.find((c) => c.id === id);
+        if (!campaign) return;
+        if (triggerEl) lastTriggerEl = triggerEl;
+        const lang = H.lang === "en" ? "en" : "ar";
+        const info = campaign[lang];
+        document.getElementById("detailsTitle").textContent = info.title;
+        const heroImg = document.getElementById("detailsHeroImg");
+        heroImg.classList.remove("is-logo");
+        heroImg.src = campaign.images[0];
+        heroImg.alt = info.title;
+        heroImg.onerror = () => { heroImg.src = "صور/logo.png"; };
+        document.getElementById("detailsThumbs").innerHTML = campaign.images.map((src, i) => `
+          <img src="${src}" alt="${info.title}" class="detail-thumb ${i === 0 ? "active" : ""}" data-thumb="${src}" onerror="this.src='صور/logo.png'">
+        `).join("");
+        document.getElementById("detailsStory").textContent = info.story;
+        document.getElementById("detailsImpactTitle").textContent = I18N[lang].impact_title;
+        document.getElementById("detailsImpactList").innerHTML = info.impact.map((item) => `<li>${item}</li>`).join("");
+        detailsModal.classList.add("open");
+        document.getElementById("closeDetails")?.focus();
+      };
+
+      const openPolicyDoc = (key, triggerEl) => {
+        const doc = POLICY_DOCS[key];
+        if (!doc) return;
+        if (triggerEl) lastTriggerEl = triggerEl;
+        const lang = H.lang === "en" ? "en" : "ar";
+        const info = doc[lang];
+        document.getElementById("detailsTitle").textContent = info.title;
+        const heroImg = document.getElementById("detailsHeroImg");
+        heroImg.classList.add("is-logo");
+        heroImg.src = "صور/logo.png";
+        heroImg.alt = info.title;
+        heroImg.onerror = () => { heroImg.src = "صور/logo.png"; };
+        document.getElementById("detailsThumbs").innerHTML = "";
+        document.getElementById("detailsStory").textContent = info.story;
+        document.getElementById("detailsImpactTitle").textContent = I18N[lang].impact_title;
+        document.getElementById("detailsImpactList").innerHTML = info.impact.map((item) => `<li>${item}</li>`).join("");
+        detailsModal.classList.add("open");
+        document.getElementById("closeDetails")?.focus();
+      };
+
+      const lamsaPanel = document.getElementById("lamsaPanel");
+      const openLamsaBtn = document.getElementById("openLamsa");
+      const closeLamsaBtn = document.getElementById("closeLamsa");
+      const lamsaForm = document.getElementById("lamsaForm");
+      const lamsaInput = document.getElementById("lamsaInput");
+      const lamsaMsgs = document.getElementById("lamsaMsgs");
+      const lamsaSuggestions = document.getElementById("lamsaSuggestions");
+
+      const SUGGESTED_QUESTIONS = {
+        ar: [
+          "من أنتم؟",
+          "ما هي سياساتكم؟",
+          "ما هي أبرز حملاتكم؟",
+          "كيف يمكنني التبرع؟",
+          "كيف أتواصل مع المركز؟"
+        ],
+        en: [
+          "Who are you guys?",
+          "What are your policies?",
+          "What are your main campaigns?",
+          "How can I donate?",
+          "How can I contact the center?"
+        ]
+      };
+
+      const renderLamsaSuggestions = (lang) => {
+        if (!lamsaSuggestions) return;
+        const l = lang === "en" ? "en" : "ar";
+        const d = I18N[l];
+        lamsaSuggestions.setAttribute("aria-label", d.bot_sug_aria);
+        lamsaSuggestions.innerHTML = "";
+        (SUGGESTED_QUESTIONS[l] || SUGGESTED_QUESTIONS.ar).forEach((q) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "lamsa-chip";
+          btn.textContent = q;
+          btn.addEventListener("click", () => {
+            if (!lamsaInput) return;
+            lamsaInput.value = q;
+            lamsaForm?.requestSubmit();
+          });
+          lamsaSuggestions.appendChild(btn);
+        });
+      };
+
+      const appendLamsaMsg = (cls, text, actions = [], isEnglishQuestion = false) => {
+        if (!lamsaMsgs) return;
+        const lang = H.lang === "en" ? "en" : "ar";
+        const el = document.createElement("div");
+        el.className = `lamsa-msg ${cls}`;
+        el.textContent = text;
+        if (cls === "bot" && Array.isArray(actions) && actions.length) {
+          const wrap = document.createElement("div");
+          wrap.className = "lamsa-actions";
+          actions.forEach((btn) => {
+            if (!btn || !btn.url) return;
+            const a = document.createElement("a");
+            a.href = btn.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.className = "lamsa-donate-btn";
+            a.textContent = isEnglishQuestion ? (btn.label_en || "Donate") : (lang === "en" ? (btn.label_en || "Donate") : (btn.label_ar || "تبرع"));
+            wrap.appendChild(a);
+          });
+          if (wrap.childNodes.length) el.appendChild(wrap);
+        }
+        lamsaMsgs.appendChild(el);
+        lamsaMsgs.scrollTop = lamsaMsgs.scrollHeight;
+      };
+
+      const toggleLamsa = (forceOpen) => {
+        if (!lamsaPanel || !openLamsaBtn) return;
+        const next = typeof forceOpen === "boolean" ? forceOpen : !lamsaPanel.classList.contains("open");
+        lamsaPanel.classList.toggle("open", next);
+        openLamsaBtn.setAttribute("aria-expanded", String(next));
+        if (next) lamsaInput?.focus();
+      };
+
+      openLamsaBtn?.addEventListener("click", () => toggleLamsa());
+      closeLamsaBtn?.addEventListener("click", () => toggleLamsa(false));
+
+      const lamsaSessionId = (() => {
+        try {
+          let id = sessionStorage.getItem("lw_lamsa_sid");
+          if (!id) {
+            id = `s_${Math.random().toString(36).slice(2, 12)}`;
+            sessionStorage.setItem("lw_lamsa_sid", id);
+          }
+          return id;
+        } catch (_) {
+          return "guest";
+        }
+      })();
+
+      lamsaForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const question = lamsaInput?.value.trim() || "";
+        if (!question) return;
+        const lang = H.lang === "en" ? "en" : "ar";
+        const hasLatin = /[a-z]/i.test(question);
+        const hasArabic = /[\u0600-\u06FF]/.test(question);
+        const effectiveLang = hasLatin && !hasArabic ? "en" : (hasArabic && !hasLatin ? "ar" : lang);
+        const d = I18N[effectiveLang];
+        const isEnglishQuestion = effectiveLang === "en";
+        appendLamsaMsg("user", question);
+        lamsaInput.value = "";
+        lamsaInput.disabled = true;
+
+        try {
+          const res = await fetch(`${LAMSA_API_BASE}/api/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question, lang: effectiveLang, session_id: lamsaSessionId })
+          });
+          if (!res.ok) throw new Error("HTTP");
+          const data = await res.json();
+          appendLamsaMsg("bot", data.answer || d.bot_no_perm, data.actions || [], isEnglishQuestion);
+        } catch (_) {
+          appendLamsaMsg("bot", d.bot_net_err);
+        } finally {
+          lamsaInput.disabled = false;
+          lamsaInput.focus();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("#resetCampaignFilters")) return resetCampaignFilters();
+        const policyLink = e.target.closest("[data-policy-doc]");
+        if (policyLink) {
+          e.preventDefault();
+          return openPolicyDoc(policyLink.dataset.policyDoc, policyLink);
+        }
+        const detailsBtn = e.target.closest("[data-open-details]");
+        if (detailsBtn) return openDetailsFor(detailsBtn.dataset.openDetails, detailsBtn);
+        const thumb = e.target.closest("[data-thumb]");
+        if (thumb) {
+          const heroImg = document.getElementById("detailsHeroImg");
+          heroImg.classList.remove("is-logo");
+          heroImg.src = thumb.dataset.thumb;
+          document.querySelectorAll(".detail-thumb").forEach((t) => t.classList.toggle("active", t === thumb));
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (detailsModal?.classList.contains("open")) closeDetailsModal();
+          else if (lamsaPanel?.classList.contains("open")) toggleLamsa(false);
+        }
+      });
+
+      document.getElementById("closeDetails")?.addEventListener("click", closeDetailsModal);
+      detailsModal?.addEventListener("click", (e) => { if (e.target === detailsModal) closeDetailsModal(); });
+
+      const railLinks = [...document.querySelectorAll(".am-i[href^='#']")];
+      const hdrLinks = [...document.querySelectorAll(".hdr-nav a[href^='#']")];
+      const trackedSections = railLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      const syncActiveSection = () => {
+        const threshold = scrollY + 190;
+        let currentId = trackedSections[0]?.id || "home";
+        for (const sec of trackedSections) {
+          if (sec.offsetTop <= threshold) currentId = sec.id;
+        }
+        railLinks.forEach((a) => {
+          const active = a.getAttribute("href") === `#${currentId}`;
+          a.classList.toggle("on", active);
+          if (active && activeLabel) activeLabel.textContent = a.querySelector(".lb")?.textContent?.trim() || "";
+        });
+        hdrLinks.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === `#${currentId}`));
+      };
+
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link || link.hasAttribute("data-policy-doc")) return;
+        const hash = link.getAttribute("href");
+        const target = hash && hash !== "#" ? document.querySelector(hash) : null;
+        if (!target) return;
+        e.preventDefault();
+        hidePreloader();
+        const top = Math.max(0, target.getBoundingClientRect().top + scrollY - ((hdr?.offsetHeight || 76) + 14));
+        window.scrollTo({ top, behavior: "smooth" });
+      });
+
+      window.addEventListener("scroll", () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        if (sp) sp.style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
+        up?.classList.toggle("on", scrollY > 400);
+        syncActiveSection();
+      }, { passive: true });
+
+      try {
+        setTheme(localStorage.getItem(STORAGE_KEYS.theme) === "dark" ? "dark" : "light");
+        setRailMode(localStorage.getItem(STORAGE_KEYS.rail) === "side" ? "side" : "rail");
+        applyLang(new URLSearchParams(location.search).get("lang") || localStorage.getItem(STORAGE_KEYS.lang) || "ar");
+      } catch (_) {}
+      renderLamsaSuggestions(H.lang === "en" ? "en" : "ar");
+      syncActiveSection();
+    })();
+  </script>
+</body>
+</html>
